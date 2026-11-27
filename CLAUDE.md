@@ -13,6 +13,7 @@ Webová psychoterapeutická aplikace. Uživatel vybere jádrový pocit → dosta
 - Repo: `https://github.com/haryzek/cesta` (username `haryzek`, repo `cesta`)
 - Pages: `https://haryzek.github.io/cesta/`
 - GitHub slouží jako záloha a remote pracovní prostředí, není to veřejně sdílený projekt.
+- **Celek Štěstí naproti** (strategie, business, data z Analytics/Ads/Console přes Windsor) žije v `E:\_dev\stestinaproti` (od 27. 11. 2026, vlastní CLAUDE.md). Appka se tam nestěhuje; strategie a promo se z nápadníku postupně přesunou tam.
 
 **S Bobem pracujeme přes dashboard nápadníku** (od 19. 11. 2026). Je to naše společná paměť a Bob ji má roztaženou na monitoru. Proto: **na začátku sezení přečti `local/TODO-napadnik.md`**; každou novou úlohu, nápad nebo rozhodnutí do něj **hned zapiš**; když něco dotáhneš, **rovnou to tam odškrtni** (✅, u opakovaných 🔁) nebo uprav stav, ať Bob v dashboardu vidí aktuální stav bez ptaní. Bob v dashboardu taky mění stavy a pořadí — před každou úpravou souboru ho čti znovu.
 
