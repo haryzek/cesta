@@ -151,7 +151,7 @@ Krácení řídí prompt `local/_prompty/clanky_kraceni_prompt.md`: originál do
 
 - **`schemas`** — tři schémata podle priority (váhy 3, 2, 1), slouží doporučování.
 - **`reading_time`** — v ostré verzi ho počítá admin z délky textu.
-- **`quality`** — kvalita/užitečnost na škále 1–5 (pětky se zobrazují v záložce „Redakce").
+- **`quality`** — kvalita/užitečnost na škále 1–5 (pětky se u Článků zobrazují v pilulce „Výběr redakce“; u Cvičení mají pětku všechna).
 - **`slug`** — v ostré verzi ho admin generuje z titulku.
 
 **Tagování (přetagováno 11. 9. 2026):** logika se oproti otázkám a inspiracím **otáčí** — uživatel v Článcích hledá stav jménem („mám úzkost / paniku / OCD, co si o tom přečíst"), takže **„Stavy a potíže" jsou primární**. Pořadí podle priority: 1. stav/potíž (nebo emoce, když je článek o ní), 2.–3. co článek učí (`přerámování myšlenek`, `expozice`, `tělo`…) nebo cíl z „Chci pracovat na", zbytek tie-break. 3–6 tagů, průměr 4,75. Tag jen když je článek **o tom**, ne když se toho dotýká; tagováno z těla, ne z titulku. Přidané tagy: `psychoterapie` a `léky` (klastr „jít si pro pomoc" — 10 resp. 5 článků, dřív bez klikacího cíle), `perfekcionismus` (8), `psychické obrany` (pětidílný seriál), `tlak na výkon`, `prokrastinace`, `kontrola`, `sebelítost` (rezervy pro budoucí obsah, dnes 1–4 výskyty), `sebepoškozování` (zatím bez obsahu, vědomě).
@@ -497,13 +497,13 @@ Napříč sekcemi se opakují tři tvary:
 
 ### Filtrování obsahových sekcí (Cvičení, Otázky, Inspirace, Články)
 
-- **Obsah první, filtr druhý.** Po vstupu je rovnou vidět seznam; u Cvičení a Článků je od 18. 11. 2026 výchozí „Redakce“, u vět „Nejnovější“. Žádná tagová brána, žádné tlačítko „Zobrazit".
-- **Submenu:** (Redakce — jen Cvičení a Články, první a výchozí) / Nejnovější / Pro vás (jen když existuje profil) / tlačítko Filtr hned vedle; **u vět (Inspirace, Otázky) vpravo u okraje přepínač karty / seznam** — viz „Proud karet".
+- **Obsah první, filtr druhý.** Po vstupu je rovnou vidět seznam; u Cvičení je výchozí „Oddíly“ (pořadí cvičebnice), u Článků od 9. 12. 2026 „Nejnovější“ (všechny), u vět „Nejnovější“. Žádná tagová brána, žádné tlačítko „Zobrazit".
+- **Submenu:** (Oddíly — jen Cvičení, první a výchozí) / Nejnovější / (Výběr redakce — jen Články, za Nejnovějšími; přejmenováno z „Redakce“ 9. 12. 2026, Bob: slovo pro uživatele nesrozumitelné) / Pro vás (jen když existuje profil) / tlačítko Filtr hned vedle; **u vět (Inspirace, Otázky) vpravo u okraje přepínač karty / seznam** — viz „Proud karet".
 - **Filtr** je jedno tlačítko → rozbalí panel: nahoře keyword pole, pod ním pilulky — nejdřív `duration` (jen Cvičení), pak tagy. Bez nadpisů „Štítky"/„Délka", délku odliší accentový tón a mono písmo. **Od 24. 11. 2026 na dva kroky:** panel přes celou obrazovku (`viewFilterPanel`, `.mc-fsheet`: nahoře Filtr a křížek, rolovací tělo, dole přilepená lišta **Zrušit filtry** + **Zobrazit (N)** s živým počtem výsledků, při nule „Nic neodpovídá“ a vypnuté). Výběr se propisuje hned, panel jen zakrývá; Zobrazit (i křížek a klávesa s lupou v klíčovém slově) panel zavře a ukáže výsledky od začátku. Scroll panelu přežije klik na pilulku. Všechna hledací pole mají `enterkeyhint="search"` (lupa na klávesnici = zavřít klávesnici) a viewport `interactive-widget=resizes-content` — lišta Zobrazit zůstane nad klávesnicí (v Miowebu meta neplatí). **Štítky po skupinách** (od 25. 11. 2026): nahoře „Kolik mám času“ (délka cvičení), pod tím skupiny slovníku s nadpisem a vlastní jemnou barvou pilulek (vybraná sytá): S čím zápasím · Co prožívám · Čím si pomůžu · Já a druzí · Na čem chci pracovat (vždy poslední). Mapu tag → skupina generuje `local/data_wip/build_tag_groups.py` do `data/tag_groups.json` (17. soubor v `data/`, v `sw.js` precache, `VERSION` mc-v4); názvy a barvy jsou v `cesta.html` (`TAG_GROUPS_UI`, `--g-*`). Tag mimo skupiny by spadl do „Další“. **Stejný vzor u výběru jádrových pocitů** (od 25. 11. 2026, `fabPair`): dole vlevo „Zrušit výběr“ (s Vrátit v toastu), vpravo pod pravým palcem „Přerámovat (N)“ — v bráně Jádrové pocity, pod strachem i pod bolístkou; točící šipka a počítadlo v hledání pocitů zmizely. „Zrušit filtry / výběr“ (`.mc-clear`): v klidu obrys jako pilulky, aktivní bílé pozadí.
 - **Klíčové slovo hledá v obsahu:** název / titulek, text věty, perex, autor citátu a štítky (autor a štítky od 25. 11. 2026); plný text článků a postupů vědomě ne (běžná slova by vrátila skoro všechno). Toleruje skloňování (kmen = slovo bez 2 posledních písmen, kratší bez 1: „motivace“ najde i „motivací“), víc slov musí sedět všechna. **Psaní nepřekresluje pole:** ve filtru se jen za živa přepíše Zobrazit (N) (`MC.kwInput`), ostatní hledání (pocity, strachy, bolístky, tělo) překreslí seznam až po 250 ms pauze (`MC.typed`) — dřív výměna pole pod rukou rozbíjela klávesnici na Androidu (zadrhávání při mazání). Testy volají handlery napřímo (`MC.rfSearch`, `MC.secKw`). **Tagy i délky se sčítají (OR), keyword se s nimi násobí (AND).** Víc zaškrtnutých tagů = širší výběr, ne užší; položka projde, když sedí na kterýkoli z nich. Původně byly tagy AND, ale u pár tagů na položku to vracelo skoro vždycky prázdno. Keyword zůstává AND — ten zužuje záměrně. Délka je multiple-choice stejně jako tagy.
 - **OR říká, co projde; priorita tagů v datech říká pořadí (12. 9. 2026).** Každý zaškrtnutý tag přičte položce váhu podle své pozice v jejím `tags`: `TAG_VAHY = [6, 5, 4, 3, 2, 1]` (první tag 6, šestý a další 1). Řadí se skóre ↓ → počet shod ↓ → `added_at` ↓ → `id`. Zaškrtnu `strach` + `tělo` → nahoře cvičení, kde jsou to témata, dole ta, co se strachu dotýkají na tie-breaku. Bez zaškrtnutého tagu se nic nemění (Nejnovější je Nejnovější); v Redakci s tagem přebije skóre náhodné pořadí. `TAG_VAHY` je jediná laditelná konstanta filtru — lineární je bezpečný start, strmější (`[8,5,3,2,1,1]`) by nechal dominovat první tag.
 - Panel drží stav; zavření panelu filtr nemaže. Ikona filtru ukazuje počet aktivních filtrů (keyword se počítá jako jeden).
-- **`quality` není ve filtru** — „ukaž mi to nejlepší" pokrývá submenu Redakce. Quality je kurátorský nástroj, ne uživatelský ovladač.
+- **`quality` není ve filtru** — „ukaž mi to nejlepší" pokrývá u Článků submenu Výběr redakce. Quality je kurátorský nástroj, ne uživatelský ovladač.
 - Naznačený řádek doporučených tagů (viz sekce níže) je **budoucí rozšíření**, ne MVP — vyžaduje kurátorskou údržbu, kterou zatím nemáme.
 - `duration` (cvičení) a `reading_time` (články) zůstávají v datech pod svými jmény; v UI se zobrazují jednotně jako čas (ikonka hodin + „X min").
 
@@ -620,9 +620,9 @@ dokud existuje klastr s nevyčerpaným seznamem:
 
 ### Články
 
-Submenu: Redakce / Nejnovější / Filtr (Pro vás až s profilem; řádek doporučených tagů je budoucnost).
+Submenu: Nejnovější / Výběr redakce / Filtr (Pro vás až s profilem; řádek doporučených tagů je budoucnost).
 
-- **Redakce** (výchozí od 18. 11. 2026): perexy článků s `quality` = 5, náhodné pořadí zamíchané jednou za návštěvu (srdíčko ho nepřemíchá). V „jen oblíbené“ se nefiltruje.
+- **Výběr redakce** (do 9. 12. 2026 „Redakce“ a výchozí; dnes výchozí Nejnovější): perexy článků s `quality` = 5, náhodné pořadí zamíchané jednou za návštěvu (srdíčko ho nepřemíchá). V „jen oblíbené“ se nefiltruje.
 - **Nejnovější:** perexy od nejnovějších.
 - **Pro vás:** jen pokud existuje profil uživatele; doporučené články podle priority (viz doporučování).
 
@@ -630,7 +630,7 @@ Radiobutton „Nepřečtené" filtruje jen nepřečtené články. Přečtené s
 
 ### Cvičení
 
-Submenu: Nejnovější / Redakce / Pro vás (stejná logika jako mikročlánky). Ve výchozím zobrazení seznam tagů rozdělený do kategorií (viz výše).
+Submenu: Oddíly (výchozí, pořadí cvičebnice po oddílech s řádkem skoků) / Nejnovější / Filtr. Ve výchozím zobrazení seznam tagů rozdělený do kategorií (viz výše).
 
 **Detail cvičení** (dotažen k SPEC 12. 9. 2026, společný pro sekci Cvičení i Moje cesta): tag pilulky nad názvem → název → řádek **„Oddíl 04 · Relaxace a pocit bezpečí ›“** (most do Moje cesta) → tabbar **Postup / Info / Teorie / Praxe** (čtyři tlačítka: vybrané tmavé, nevybrané bílé s rámečkem a tečkou; Postup výchozí; tab jen když má obsah; nad Info / Teorie / Praxe se název oddílu neopakuje, od 24. 11. 2026) → pod Postupem **box náročnosti** (Trvání `duration` · Praxe `frequency / training_period` · Náročnost jako barevná pilulka nízká/střední/vysoká, oddělená svislou linkou přes celou výšku boxu; návrh `local/_design/box_náročnosti.jpg`) → **box řetězu** (když `chain_id`) → **box upozornění** (když `warning`) → kroky (body vždy začíná `## Než začneme`) → **přílohy** (`attachments`, 16 cvičení — karta s titulkem a markdown tělem) → journal-card.
 
@@ -691,7 +691,7 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 - **Brána před hlubokými cvičeními** (`DEEP_EX` = ex_0064, ex_0065): místo obsahu karta přes celou stránku — sami jen 3–5 z 10, co sami ne, checkbox, nebo „Raději něco lehčího ›“. Při každém otevření.
 - **Návrat po skoku do jiné sekce** (`MC.cross`, zásobník `RET`): návod z Cvičení / Moje cesty / O appce, „Otevřít První pomoc“, „Oddíl ›“ z cvičení, lehčí cvičení — Zpět (gesto i tlačítko „← Zpět“) vede tam, odkud člověk přišel, i se scrollem.
 - **Návodné karty** jednou za sekci: Otázky („Otázky k zamyšlení“), Inspirace („Jak číst“), nad Cvičeními „Jak cvičit“ (`TUTOR_SEC`); statická šedá ruka se šipkou doleva místo animovaného palce. Kvrdlání první karty při každém vstupu.
-- **Cvičení v Redakci** po oddílech s nadpisy a řádkem skoků; **Moje cesta**: velká zelená čísla oddílů, počet cvičení červeně, v seznamu cvičení „náročnost“ + čas, řetěz jen v detailu.
+- **Cvičení v Oddílech** (dřív „Redakce“) po oddílech s nadpisy a řádkem skoků; **Moje cesta**: velká zelená čísla oddílů, počet cvičení červeně, v seznamu cvičení „náročnost“ + čas, řetěz jen v detailu.
 - **Placka vlna 2**: Rodičovská linka 606 021 021 u bolístek o dětech.
 - **Sekce „Přerámování myšlenek“** (název sekce; uvnitř krátké „Přerámování“).
 - **Důležité kontakty** (26. 11. 2026): `data/contacts.json` (`group` top / center / chat, zdroj `local/kontakty/kontakty.md`, build `build_contacts.py`), v menu pod První pomocí a zeleným boxem nahoře v První pomoci. Roleta se seznamem krajů, kraj = samostatná stránka se Zpět (naposledy otevřený je tučně), nejdůležitější čísla, roleta chatů; čísla `tel:`, adresy do mapy.

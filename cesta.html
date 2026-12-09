@@ -1079,8 +1079,8 @@
   var CONTENT = {
     crisis:       { dataKey:"crisis",       store:"crisis",       label:"První pomoc",       render:"doclist", titleField:"name", alpha:false, search:false },
     body:         { dataKey:"body",         store:"body",         label:"Tělesné příznaky",  render:"doclist", titleField:"name", alpha:true,  search:true  },
-    exercises:    { dataKey:"exercises",    store:"exercises",    label:"Cvičení",           render:"cards",   titleField:"name",  timeField:"duration",     redakce:true, redakceOrder:"journey", info:true },
-    articles:     { dataKey:"articles",     store:"articles",     label:"Články",            render:"cards",   titleField:"title", timeField:"reading_time", redakce:true, readable:true },
+    exercises:    { dataKey:"exercises",    store:"exercises",    label:"Cvičení",           render:"cards",   titleField:"name",  timeField:"duration",     redakce:true, redakceOrder:"journey", redakceLabel:"Oddíly", redakceDefault:true, info:true },
+    articles:     { dataKey:"articles",     store:"articles",     label:"Články",            render:"cards",   titleField:"title", timeField:"reading_time", redakce:true, redakceLabel:"Výběr redakce", redakceStar:true, readable:true },
     inspirations: { dataKey:"inspirations", store:"inspirations", label:"Inspirace",         render:"quotes",  redakce:false },
     questions:    { dataKey:"questions",    store:"questions",    label:"Otázky",            render:"quotes",  redakce:false }
   };
@@ -1192,8 +1192,8 @@
     detail:null     // { type, id, tab:"body"|"info"|"theory"|"practice", chainOpen }
   };
   function secState(key){
-    // Výchozí režim: Redakce, kde ji sekce má (od 18. 11. 2026), jinak Nejnovější.
-    if(!state.sec[key]) state.sec[key]={ mode:(CONTENT[key]&&CONTENT[key].redakce)?"edit":"new", filterOpen:false, kw:"", tags:[], durs:[], diffs:[], search:"" };
+    // Výchozí režim: Oddíly u Cvičení (redakceDefault), jinak Nejnovější (Články od 9. 12. 2026 ukazují všechny).
+    if(!state.sec[key]) state.sec[key]={ mode:(CONTENT[key]&&CONTENT[key].redakceDefault)?"edit":"new", filterOpen:false, kw:"", tags:[], durs:[], diffs:[], search:"" };
     return state.sec[key];
   }
 
@@ -2350,8 +2350,11 @@
     if(cfg.render==="quotes") return viewQuotes(key);
     var h=secHead(key,cfg.label,null);
     h+='<div class="mc-submenu">';
-    if(cfg.redakce) h+='<button class="'+(s.mode==="edit"?"active":"")+'" onclick="MC.secMode(\''+key+'\',\'edit\')">Redakce</button>';
-    h+='<button class="'+(s.mode==="new"?"active":"")+'" onclick="MC.secMode(\''+key+'\',\'new\')">Nejnovější</button>';
+    // Režim „edit“ = kurátorské pořadí: u Cvičení „Oddíly“ (pořadí cvičebnice, první a výchozí),
+    // u Článků „Výběr redakce“ (quality 5, za Nejnovějšími). Z „Redakce“ přejmenováno 9. 12. 2026 (Bob).
+    var bEdit=cfg.redakce?'<button class="'+(s.mode==="edit"?"active":"")+'" onclick="MC.secMode(\''+key+'\',\'edit\')">'+esc(cfg.redakceLabel||"Výběr redakce")+'</button>':'';
+    var bNew='<button class="'+(s.mode==="new"?"active":"")+'" onclick="MC.secMode(\''+key+'\',\'new\')">Nejnovější</button>';
+    h+=cfg.redakceDefault?bEdit+bNew:bNew+bEdit;
     var fc=activeFilterCount(key);
     h+='<button class="mc-filter-btn '+(s.filterOpen?"active":"")+'" onclick="MC.secFilter(\''+key+'\')">'+IC.filter+'Filtr'+(fc>0?'<span class="fc">'+fc+'</span>':'')+'</button>';
     var items=contentList(key);
@@ -2366,7 +2369,7 @@
     h+='<ul class="mc-cards">';
     // Jak cvičit (25. 11. 2026): jednou při prvním vstupu do Cvičení, karta nahoře nad seznamem.
     if(key==="exercises"&&!secTutorDone("exercises")) h+='<li class="mc-soft mc-intro"><div class="sc-soft-t">Jak cvičit</div><ul class="mc-intro-list">'+
-      '<li>V Redakci jsou cvičení v pořadí cvičebnice. Začněte nahoře, u relaxace.</li>'+
+      '<li>V Oddílech jdou cvičení v pořadí, ve kterém na sebe navazují. Začněte nahoře, u relaxace.</li>'+
       '<li>Jedno cvičení opakované víckrát dá víc než deset vyzkoušených.</li>'+
       '<li>U každého cvičení vidíte náročnost a čas, na konci je deník.</li></ul>'+
       '<div class="sc-actions"><button class="mc-fab" onclick="MC.exIntroOk()">Rozumím</button><button class="mc-fab ghost" onclick="MC.cross(\'open\',\'guide\')">Celý návod ›</button></div></li>';
@@ -2444,8 +2447,8 @@
     if(it.tags&&it.tags.length) h+=tagRow(it.tags,2);
     h+='<div class="mc-card-meta">';
     if(cfg.timeField) h+=minutes(it[cfg.timeField]);
-    // Štítek Redakce jen mimo režim Redakce — tam je jasné, kde jsem.
-    if(cfg.redakce&&it.quality===5&&secState(key).mode!=="edit") h+='<span class="m" style="color:var(--accent)">'+IC.star+'Redakce</span>';
+    // Štítek Výběr redakce jen u Článků a mimo samotný výběr (cvičení mají quality 5 všechna, nic by neříkal).
+    if(cfg.redakceStar&&it.quality===5&&secState(key).mode!=="edit") h+='<span class="m" style="color:var(--accent)">'+IC.star+'Výběr redakce</span>';
     if(isTop(store,it.id)) h+='<span class="m mc-top">'+IC.star+'Top</span>';
     h+='</div>';
     h+=adminBar(store,it.id)+heartBtn(store,it.id,on,true)+'</li>';
@@ -2754,7 +2757,7 @@
     "* **Nevadí, když vám věta zpočátku nepřijde pravdivá.** Nový pohled často potřebuje čas.",
     "* **Méně je víc.** Po deseti kartách se appka zeptá, jestli to pro dnešek stačí. Klidně to tak berte.",
     "## Cvičení",
-    "* V **Redakci** jdou cvičení v pořadí, ve kterém na sebe navazují, od jednoduchých dechových cvičení po náročnější.",
+    "* V **Oddílech** jdou cvičení v pořadí, ve kterém na sebe navazují, od jednoduchých dechových cvičení po náročnější.",
     "* Pod názvem cvičení je odkaz na jeho **oddíl**. Taby **Info, Teorie a Praxe** platí pro celý oddíl, proto se u cvičení ze stejného oddílu opakují.",
     "* **Víc než délka pomáhá pravidelnost.** Krátké cvičení každý den udělá víc než dlouhé jednou za měsíc.",
     "* Na konci cvičení najdete **otázky do deníku**. Odpovědi si zapisujte, třeba do sešitu. Časem uvidíte, co se mění.",
