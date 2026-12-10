@@ -1,0 +1,1894 @@
+[
+  {
+    "id": "crs_0001",
+    "type": "bundle",
+    "bundles": [
+      "video"
+    ],
+    "title": "Videolekce",
+    "sort_order": 1,
+    "order_url": "https://stestinaproti.cz/terapeuticky-program-pro-telo-mysl-a-dusi-nabidka/videolekce/",
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0002",
+    "type": "bundle",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "E-knihy a audioknihy",
+    "sort_order": 2,
+    "order_url": "https://stestinaproti.cz/terapeuticky-program-pro-telo-mysl-a-dusi-nabidka/e-knihy-a-audioknihy/",
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0003",
+    "type": "bundle",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Relaxace a meditace",
+    "sort_order": 3,
+    "order_url": "https://stestinaproti.cz/terapeuticky-program-pro-telo-mysl-a-dusi-nabidka/relaxace-a-meditace/",
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0004",
+    "type": "bundle",
+    "bundles": [
+      "cvicebnice"
+    ],
+    "title": "Cvičebnice a pracovní listy",
+    "sort_order": 4,
+    "order_url": "https://stestinaproti.cz/terapeuticky-program-pro-telo-mysl-a-dusi-nabidka/cvicebnice-a-pracovni-listy/",
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0005",
+    "type": "bundle",
+    "bundles": [
+      "spanek"
+    ],
+    "title": "Spánek",
+    "sort_order": 5,
+    "order_url": "https://stestinaproti.cz/terapeuticky-program-pro-telo-mysl-a-dusi-nabidka/bonusove-materialy/",
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0006",
+    "type": "group",
+    "parent": "crs_0001",
+    "bundles": [
+      "video"
+    ],
+    "title": "První pomoc při úzkosti, panické atace a depresivní náladě",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0007",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nastavením mysli proti úzkosti a panické atace",
+    "duration": 4,
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0008",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak určitě nedýchat",
+    "duration": 7,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0009",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jaká technika dýchání zabírá při úzkosti a panické atace",
+    "duration": 5,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0010",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Progresivní svalová relaxace",
+    "duration": 8,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0011",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak vyzrát nad negativními myšlenkami",
+    "duration": 14,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0012",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak přesvědčit sama sebe",
+    "duration": 7,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0013",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Když tělo hýbe duší",
+    "duration": 3,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0014",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Svižná chůze, malý velký zázrak",
+    "duration": 8,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0015",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Zaměření plné všímavosti směrem dovnitř",
+    "duration": 4,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0016",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Není důvod k panice",
+    "duration": 10,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0017",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "První pomoc při panické atace",
+    "duration": 8,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0018",
+    "type": "video",
+    "parent": "crs_0006",
+    "bundles": [
+      "video"
+    ],
+    "title": "Přehlídka výzbroje proti úzkosti a panické atace",
+    "duration": 13,
+    "sort_order": 12,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0019",
+    "type": "group",
+    "parent": "crs_0001",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak úspěšně překonat panickou ataku a panickou poruchu",
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0020",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Co je panická ataka a jak probíhá?",
+    "duration": 5,
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0021",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Co je panická porucha a jak probíhá?",
+    "duration": 5,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0022",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Co se ve mně děje při panice? (neurobiologie paniky)",
+    "duration": 6,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0023",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Bezprostřední příčiny panické ataky",
+    "duration": 8,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0024",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Původ panické poruchy",
+    "duration": 7,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0025",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Není důvod k panice",
+    "duration": 10,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0026",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak fungují automatické negativní myšlenky při panice",
+    "duration": 3,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0027",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak zastavit negativní myšlenky",
+    "duration": 11,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0028",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "První pomoc při panické atace",
+    "duration": 8,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0029",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Farmakoterapie panické poruchy",
+    "duration": 4,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0030",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Léčba benzodiazepiny při panické poruše",
+    "duration": 4,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0031",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Léčba antidepresivy při panické poruše",
+    "duration": 5,
+    "sort_order": 12,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0032",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Kognitivně-behaviorální terapie panické poruchy",
+    "duration": 4,
+    "sort_order": 13,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0033",
+    "type": "video",
+    "parent": "crs_0019",
+    "bundles": [
+      "video"
+    ],
+    "title": "Psychoterapie panické poruchy",
+    "duration": 3,
+    "sort_order": 14,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0034",
+    "type": "group",
+    "parent": "crs_0001",
+    "bundles": [
+      "video"
+    ],
+    "title": "Účinná relaxace ztlumí úzkosti, paniku i depresi",
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0035",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Svalová relaxace obecně",
+    "duration": 4,
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0036",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Autogenní trénink",
+    "duration": 3,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0037",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Rychlá aplikovaná relaxace – úvod",
+    "duration": 5,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0038",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Aplikovaná relaxace – postup",
+    "duration": 5,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0039",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik aplikované relaxace – stupeň 1",
+    "duration": 4,
+    "sort_order": 5,
+    "stage": "1",
+    "ex_ids": [
+      "ex_0013"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0040",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik aplikované relaxace – stupeň 2",
+    "duration": 4,
+    "sort_order": 6,
+    "stage": "2",
+    "ex_ids": [
+      "ex_0014"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0041",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik aplikované relaxace – stupeň 3",
+    "duration": 5,
+    "sort_order": 7,
+    "stage": "3",
+    "ex_ids": [
+      "ex_0015"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0042",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik aplikované relaxace – stupeň 4",
+    "duration": 5,
+    "sort_order": 8,
+    "stage": "4",
+    "ex_ids": [
+      "ex_0016"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0043",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik aplikované relaxace – stupeň 5",
+    "duration": 3,
+    "sort_order": 9,
+    "stage": "5",
+    "ex_ids": [
+      "ex_0017"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0044",
+    "type": "video",
+    "parent": "crs_0034",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik aplikované relaxace – stupeň 6",
+    "duration": 4,
+    "sort_order": 10,
+    "stage": "6",
+    "ex_ids": [
+      "ex_0018"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0045",
+    "type": "group",
+    "parent": "crs_0001",
+    "bundles": [
+      "video"
+    ],
+    "title": "Expoziční terapie fobií a vyhýbavého chování",
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0046",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Vyhýbavé chování a agorafobie",
+    "duration": 6,
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0047",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Úvod k expoziční terapii",
+    "duration": 5,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0048",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Proč expoziční terapie funguje",
+    "duration": 5,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0049",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Typy expoziční terapie",
+    "duration": 5,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0050",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Přímá expozice in vivo",
+    "duration": 6,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0051",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Expoziční terapie zaplavením",
+    "duration": 2,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0052",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Jak správně sestavit žebříček zátěžových situací (arachnofobie)",
+    "duration": 4,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0053",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Příklad harmonogramu expozice",
+    "duration": 4,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0054",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Shrnutí expoziční terapie a pár tipů",
+    "duration": 6,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0055",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Co je systematická desenzitizace?",
+    "duration": 5,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0056",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Příprava na systematickou desenzitizaci (krok 1-2)",
+    "duration": 4,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0057",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Příprava na systematickou desenzitizaci (krok 3)",
+    "duration": 4,
+    "sort_order": 12,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0058",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Průběh vlastní systematické desenzitizace",
+    "duration": 7,
+    "sort_order": 13,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0059",
+    "type": "video",
+    "parent": "crs_0045",
+    "bundles": [
+      "video"
+    ],
+    "title": "Systematická desenzitizace – shrnutí",
+    "duration": 3,
+    "sort_order": 14,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0060",
+    "type": "group",
+    "parent": "crs_0001",
+    "bundles": [
+      "video"
+    ],
+    "title": "Zbavte se obav z tělesných příznaků (interoceptivní expozice)",
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0061",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Co je interoceptivní expozice při panické poruše",
+    "duration": 3,
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0062",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Bezpečné provádění interoceptivní expozice",
+    "duration": 3,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0063",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Kontrolované dýchání a jeho význam",
+    "duration": 3,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0064",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Dechový trénink – postup",
+    "duration": 4,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0065",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Expozice hyperventilaci – úvod",
+    "duration": 3,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0066",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Nácvik expozice hyperventilaci",
+    "duration": 3,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0067",
+    "type": "video",
+    "parent": "crs_0060",
+    "bundles": [
+      "video"
+    ],
+    "title": "Další typy interoceptivní expozice",
+    "duration": 4,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0068",
+    "type": "group",
+    "parent": "crs_0002",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Kompletní výzbroj proti úzkosti, panické atace a depresi",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0069",
+    "type": "pdf",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Kompletní výzbroj proti úzkosti, panické atace a depresi (e-kniha)",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0070",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Přehlídka výzbroje proti úzkosti a panické atace",
+    "duration": 13,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0071",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Není důvod k panice",
+    "duration": 10,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0072",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "První pomoc při panické atace",
+    "duration": 7,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0073",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Progresivní svalová relaxace",
+    "duration": 8,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0074",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jak vyzrát nad negativními myšlenkami",
+    "duration": 13,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0075",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Nastavením mysli proti úzkosti a panické atace",
+    "duration": 4,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0076",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jak určitě nedýchat",
+    "duration": 7,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0077",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jaká technika dýchání zabírá při úzkosti a panické atace",
+    "duration": 5,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0078",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Zaměření plné všímavosti směrem dovnitř",
+    "duration": 4,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0079",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jak přesvědčit sama sebe",
+    "duration": 7,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0080",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Když tělo hýbe duší",
+    "duration": 3,
+    "sort_order": 12,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0081",
+    "type": "audiobook",
+    "parent": "crs_0068",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Svižná chůze, malý velký zázrak",
+    "duration": 8,
+    "sort_order": 13,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0082",
+    "type": "group",
+    "parent": "crs_0002",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Překonej paniku. Porozumíte a dodáte si sílu",
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0083",
+    "type": "pdf",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Překonej paniku. Porozumíte a dodáte si sílu (e-kniha)",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0084",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Co je panická ataka a jak probíhá?",
+    "duration": 4,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0085",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Co je panická porucha a jak probíhá?",
+    "duration": 4,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0086",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Co se ve mně děje při panice? (neurobiologie paniky)",
+    "duration": 5,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0087",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Antidepresiva při panické poruše",
+    "duration": 5,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0088",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Benzodiazepiny při panické poruše",
+    "duration": 4,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0089",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Farmakoterapie panické poruchy",
+    "duration": 3,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0090",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Kognitivně-behaviorální terapie panické poruchy",
+    "duration": 4,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0091",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Psychoterapie panické poruchy",
+    "duration": 3,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0092",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jak fungují automatické negativní myšlenky",
+    "duration": 3,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0093",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jak zastavit negativní myšlenky",
+    "duration": 11,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0094",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Bezprostřední příčiny panické ataky",
+    "duration": 7,
+    "sort_order": 12,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0095",
+    "type": "audiobook",
+    "parent": "crs_0082",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Původ panické poruchy",
+    "duration": 7,
+    "sort_order": 13,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0096",
+    "type": "group",
+    "parent": "crs_0002",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Účinná relaxace ztlumí úzkosti, paniku i depresi",
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0097",
+    "type": "pdf",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Účinná relaxace ztlumí úzkosti, paniku i depresi (e-kniha)",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0098",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Svalová relaxace obecně",
+    "duration": 4,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0099",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Autogenní trénink",
+    "duration": 3,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0100",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Rychlá aplikovaná relaxace – úvod",
+    "duration": 5,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0101",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – postup",
+    "duration": 4,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0102",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – stupeň 1",
+    "duration": 4,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0103",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – stupeň 2",
+    "duration": 4,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0104",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – stupeň 3",
+    "duration": 4,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0105",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – stupeň 4",
+    "duration": 5,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0106",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – stupeň 5",
+    "duration": 3,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0107",
+    "type": "audiobook",
+    "parent": "crs_0096",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Aplikovaná relaxace – stupeň 6",
+    "duration": 4,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0108",
+    "type": "group",
+    "parent": "crs_0002",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Konec mé fobie. Průvodce expoziční terapií",
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0109",
+    "type": "pdf",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Konec mé fobie. Průvodce expoziční terapií (e-kniha)",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0110",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Vyhýbavé chování a agorafobie",
+    "duration": 6,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0111",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Úvod k expoziční terapii",
+    "duration": 5,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0112",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Typy expoziční terapie",
+    "duration": 4,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0113",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Přímá expozice in vivo",
+    "duration": 6,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0114",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Proč expoziční terapie funguje",
+    "duration": 5,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0115",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Expoziční terapie zaplavením",
+    "duration": 2,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0116",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Příklad harmonogramu expozice",
+    "duration": 4,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0117",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Jak sestavit žebříček zátěžových situací",
+    "duration": 3,
+    "sort_order": 9,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0118",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Shrnutí expoziční terapie a pár tipů",
+    "duration": 6,
+    "sort_order": 10,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0119",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Co je systematická desenzitizace?",
+    "duration": 5,
+    "sort_order": 11,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0120",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Příprava na systematickou desenzitizaci (krok 1-2)",
+    "duration": 4,
+    "sort_order": 12,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0121",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Příprava na systematickou desenzitizaci (krok 3)",
+    "duration": 3,
+    "sort_order": 13,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0122",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Vlastní průběh systematické desenzitizace",
+    "duration": 7,
+    "sort_order": 14,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0123",
+    "type": "audiobook",
+    "parent": "crs_0108",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Systematická desenzitizace – shrnutí",
+    "duration": 3,
+    "sort_order": 15,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0124",
+    "type": "group",
+    "parent": "crs_0002",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Uklidněte své tělo. Jak na interoceptivní expozici",
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0125",
+    "type": "pdf",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Uklidněte své tělo. Jak na interoceptivní expozici (e-kniha)",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0126",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Co je interoceptivní expozice při panické poruše",
+    "duration": 3,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0127",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Bezpečné provádění interoceptivní expozice",
+    "duration": 3,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0128",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Kontrolované dýchání a jeho význam",
+    "duration": 3,
+    "sort_order": 4,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0129",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Dechový trénink – postup",
+    "duration": 4,
+    "sort_order": 5,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0130",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Expozice hyperventilaci – úvod",
+    "duration": 3,
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0131",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Nácvik expozice hyperventilaci",
+    "duration": 3,
+    "sort_order": 7,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0132",
+    "type": "audiobook",
+    "parent": "crs_0124",
+    "bundles": [
+      "knihy"
+    ],
+    "title": "Další typy interoceptivní expozice",
+    "duration": 4,
+    "sort_order": 8,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0133",
+    "type": "pdf",
+    "parent": "crs_0002",
+    "bundles": [],
+    "free": true,
+    "title": "Co nám brání? Bariéry a bloky v naší hlavě (e-kniha zdarma)",
+    "sort_order": 6,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0134",
+    "type": "group",
+    "parent": "crs_0003",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Základní relaxace",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0135",
+    "type": "audio",
+    "parent": "crs_0134",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Jacobsonova progresivní svalová relaxace",
+    "duration": 35,
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0136",
+    "type": "audio",
+    "parent": "crs_0134",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Autogenní trénink",
+    "duration": 31,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0137",
+    "type": "audio",
+    "parent": "crs_0134",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Mindfulness meditace",
+    "duration": 30,
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0138",
+    "type": "group",
+    "parent": "crs_0003",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Nácvik aplikované relaxace podle harmonogramu",
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0139",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "free": true,
+    "title": "Týden 1 · Stupeň 1a · Jacobsonova PSR s několika napínáními",
+    "duration": 28,
+    "sort_order": 1,
+    "stage": "1a",
+    "ex_ids": [
+      "ex_0013"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0140",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 2–3 · Stupeň 1b · Jacobsonova PSR s jedním napínáním",
+    "duration": 16,
+    "sort_order": 2,
+    "stage": "1b",
+    "ex_ids": [
+      "ex_0013"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0141",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 4–5 · Stupeň 2 · Wolpeho zkrácená PSR bez napínání",
+    "duration": 9,
+    "sort_order": 3,
+    "stage": "2",
+    "ex_ids": [
+      "ex_0014"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0142",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 6 · Stupeň 3a · Podmíněná relaxace, dvě kola s Wolpeho PSR",
+    "duration": 20,
+    "sort_order": 4,
+    "stage": "3a",
+    "ex_ids": [
+      "ex_0015"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0143",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 7 · Stupeň 3b · Ráno: podmíněná relaxace, jedno kolo s Wolpeho PSR",
+    "duration": 14,
+    "sort_order": 5,
+    "stage": "3b",
+    "ex_ids": [
+      "ex_0015"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0144",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 7 · Stupeň 3b · Večer: podmíněná relaxace, jedno kolo samotná",
+    "duration": 6,
+    "sort_order": 6,
+    "stage": "3b",
+    "ex_ids": [
+      "ex_0015"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0145",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 8 · Stupeň 4 · Diferencovaná relaxace s podmíněnou, s návodem",
+    "duration": 19,
+    "sort_order": 7,
+    "stage": "4",
+    "ex_ids": [
+      "ex_0016"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0146",
+    "type": "audio",
+    "parent": "crs_0138",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Týden 8 · Stupeň 4 · Diferencovaná relaxace s podmíněnou, bez návodu",
+    "duration": 16,
+    "sort_order": 8,
+    "stage": "4",
+    "ex_ids": [
+      "ex_0016"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0147",
+    "type": "group",
+    "parent": "crs_0003",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Doplňky k harmonogramu",
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0148",
+    "type": "audio",
+    "parent": "crs_0147",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Podmíněná relaxace, dvě kola, s návodem",
+    "duration": 13,
+    "sort_order": 1,
+    "stage": "3a",
+    "ex_ids": [
+      "ex_0015"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0149",
+    "type": "audio",
+    "parent": "crs_0147",
+    "bundles": [
+      "relax"
+    ],
+    "title": "Podmíněná relaxace, dvě kola, bez návodu",
+    "duration": 12,
+    "sort_order": 2,
+    "stage": "3a",
+    "ex_ids": [
+      "ex_0015"
+    ],
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0150",
+    "type": "pdf",
+    "parent": "crs_0004",
+    "bundles": [
+      "cvicebnice"
+    ],
+    "title": "Má cesta k sobě – cvičebnice s pracovními listy",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0151",
+    "type": "pdf",
+    "parent": "crs_0004",
+    "also": [
+      "crs_0138"
+    ],
+    "bundles": [
+      "cvicebnice",
+      "relax"
+    ],
+    "title": "Pracovní listy: harmonogram nácviku aplikované relaxace a záznamové archy",
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0152",
+    "type": "pdf",
+    "parent": "crs_0004",
+    "bundles": [
+      "cvicebnice"
+    ],
+    "title": "Pracovní listy: spánkový deník a Epworthova škála spavosti",
+    "sort_order": 3,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0153",
+    "type": "pdf",
+    "parent": "crs_0005",
+    "bundles": [
+      "spanek"
+    ],
+    "title": "Návrat spánku – aneb dejte sbohem nespavosti (e-kniha)",
+    "sort_order": 1,
+    "added_at": "2026-12-10"
+  },
+  {
+    "id": "crs_0154",
+    "type": "audio",
+    "parent": "crs_0005",
+    "also": [
+      "crs_0134"
+    ],
+    "bundles": [
+      "spanek",
+      "relax"
+    ],
+    "title": "Usínání v člunu na jezeře",
+    "duration": 15,
+    "sort_order": 2,
+    "added_at": "2026-12-10"
+  }
+]
