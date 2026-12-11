@@ -1131,7 +1131,8 @@
     inspirations:"inspirations.json", questions:"questions.json", articles:"articles.json",
     tag_groups:"tag_groups.json",  // {tag: skupina}, generuje local/data_wip/build_tag_groups.py ze slovníku
     contacts:"contacts.json",      // Důležité kontakty (26. 11. 2026), build local/kontakty/build_contacts.py
-    course:"course.json"           // katalog kurzu (V1); načítá se jen s window.MC_LOGIN (viz load)
+    course:"course.json",          // katalog kurzu (V1); načítá se jen s window.MC_LOGIN (viz load)
+    paths:"paths.json"             // program Zklidnění úzkosti (V1 F5), build local/program/build_program.py; jen s MC_LOGIN
   };
   // Náročnost cvičení → tón pilulky (viz .mc-diff)
   var DIFF_CLASS = { "nízká":"low", "střední":"mid", "vysoká":"high" };
@@ -1524,7 +1525,7 @@
     if(r.headers.get("X-MC-Source")==="cache") DATA_INFO.cache=true;
   }
   function load(){
-    var keys=Object.keys(FILES).filter(function(k){ return k!=="course"||LOGIN; });
+    var keys=Object.keys(FILES).filter(function(k){ return (k!=="course"&&k!=="paths")||LOGIN; });
     Promise.all(keys.map(function(k){
       return fetch(MC_BASE+FILES[k],{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(FILES[k]+" → HTTP "+r.status); noteData(r); return r.json(); });
     })).then(function(arrs){

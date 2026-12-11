@@ -1,0 +1,309 @@
+[
+ {
+  "id": "path_0001",
+  "type": "path",
+  "title": "Zklidnění úzkosti",
+  "subtitle": "Nácvik aplikované relaxace za 13 týdnů",
+  "intro": "Na úzkost a paniku platí tělo, které umí rychle a spolehlivě povolit. Tahle dovednost se nedá přečíst, musí se natrénovat — podobně jako jízda na kole. Program vás provede týden po týdnu: začneme dlouhou relaxací vleže a skončíme uvolněním během pár nádechů, které použijete přímo ve chvíli, kdy úzkost přichází.\n\n## Co vás čeká\n\n* 13 týdnů, 6 stupňů. Každý stupeň staví na předchozím.\n* Cvičíte zpravidla 2x denně, ideálně ráno a večer. Prvních 8 týdnů s nahrávkou, pak už bez ní.\n* Po každé relaxaci si zapíšete, jak moc se vám podařilo uvolnit (0–100 %). Uvidíte, jak se zlepšujete.\n\n## Proč pravidelně\n\nOpakováním se tělo učí zapamatovat si stav, kdy je opravdu uvolněné, a citlivě rozeznat i drobné napětí. Jednorázové cvičení uleví, ale dovednost vzniká až z rutiny. Když nestihnete cvičit v plánovaném čase, přesuňte cvičení na později téhož dne — raději než ho vynechat.\n\n## Je to nejkratší rozumná verze\n\nHarmonogram je postavený tak, aby šel zvládnout za tři měsíce. Týdny si klidně prodlužte. Když se vám v některém stupni nedaří uvolnit, zůstaňte v něm déle. A když je vám zle, klidně si přidejte Jacobsonovu relaxaci navíc, třeba víckrát denně.\n\n## Na co si dát pozor\n\n* Pokud jste prožili těžké trauma, poraďte se nejdřív s odborníkem, jestli je pro vás svalová relaxace vhodná.\n* Zpočátku cvičte, když se cítíte dobře. Při prvních cvičeních se může objevit úzkost nebo nepříjemné pocity v těle — při pravidelném cvičení v naprosté většině případů odezní.\n* Nedýchejte zhluboka ani rychle. Normální nádech, delší výdech.\n* Svaly nezatínejte do křeče a necvičte přes bolest. Po úrazu nebo při potížích s pohybovým aparátem se poraďte s lékařem.\n* Myšlenky budou utíkat. To nevadí — bez výčitek se vraťte k tělu.",
+  "end": "13 týdnů pravidelného tréninku. Tělo teď umí povolit, když ho o to požádáte. Aby to tak zůstalo, vracejte se k rychlé relaxaci každý den — stačí pár nádechů. A kdykoli bude hůř, pusťte si zase Jacobsona.",
+  "end_links": [
+   {
+    "kind": "journey",
+    "id": "sec_0004"
+   },
+   {
+    "kind": "section",
+    "id": "crisis"
+   },
+   {
+    "kind": "section",
+    "id": "body"
+   }
+  ],
+  "course_box": "crs_0045",
+  "weeks": 13,
+  "sort_order": 1
+ },
+ {
+  "id": "stg_0001",
+  "type": "stage",
+  "path": "path_0001",
+  "stage": "1",
+  "title": "Progresivní svalová relaxace",
+  "weeks": "týden 1–3",
+  "body": "Postupně napínáme a uvolňujeme hlavní svalové skupiny, od chodidel až po obličej. Tělo se tak učí rozeznat napětí od uvolnění — na tom stojí všechno, co přijde potom.\n\nNapětí přichází s nádechem (5 vteřin naplno), uvolnění s výdechem — naráz, jako bychom ze sebe shodili těžký náklad. V uvolnění zůstaneme 10–15 vteřin a vnímáme, jak je to příjemné.\n\n*Tip: Cvičte vleže i vsedě na židli. Uvolnění vsedě se vám bude později hodit.*",
+  "ex_ids": [
+   "ex_0013"
+  ],
+  "videos": [
+   "crs_0039"
+  ],
+  "extras": [],
+  "sort_order": 1
+ },
+ {
+  "id": "stg_0002",
+  "type": "stage",
+  "path": "path_0001",
+  "stage": "2",
+  "title": "Wolpeho zkrácená relaxace",
+  "weeks": "týden 4–5",
+  "body": "Stejný sled svalových skupin jako v prvním stupni, jen bez napínání. Pracujeme s dechem: s každým výdechem vypouštíme ze svalů i to nejmenší napětí. Cílem je uvolnit celé tělo za 5–10 minut.\n\n*Proč až teď: bez napínání to funguje, až když tělo uvolnění zná. Proto nejdřív tři týdny Jacobsona.*",
+  "ex_ids": [
+   "ex_0014"
+  ],
+  "videos": [
+   "crs_0040"
+  ],
+  "extras": [],
+  "sort_order": 2
+ },
+ {
+  "id": "stg_0003",
+  "type": "stage",
+  "path": "path_0001",
+  "stage": "3",
+  "title": "Podmíněná relaxace",
+  "weeks": "týden 6–7",
+  "body": "Spojíme slovo UVOLNIT s uvolněním svalů tak pevně, že ho časem začne navozovat samo — jako zvonek u Pavlovova psa. Před každým nádechem si v duchu řekneme NÁDECH, před každým výdechem UVOLNIT.\n\nV prvním týdnu dvě kola: nejdřív se uvolníme Wolpeho relaxací, pak 3 minuty dýcháme se slovy NÁDECH a UVOLNIT. Krátce se rozhýbeme a druhé kolo už jen se slovy. Ve druhém týdnu ráno jedno kolo s Wolpeho relaxací, večer podmíněná relaxace samotná. Časem se tak uvolníte za 2–3 minuty.",
+  "ex_ids": [
+   "ex_0015"
+  ],
+  "videos": [
+   "crs_0041"
+  ],
+  "extras": [
+   "crs_0148",
+   "crs_0149"
+  ],
+  "sort_order": 3
+ },
+ {
+  "id": "stg_0004",
+  "type": "stage",
+  "path": "path_0001",
+  "stage": "4",
+  "title": "Diferencovaná relaxace",
+  "weeks": "týden 8–9",
+  "body": "Učíme se uvolnit svaly, které zrovna nepotřebujeme. Většina z nás drží napětí i tam, kde žádnou práci nedělá — v ramenou, šíji, čelisti, i když jen píšeme do mobilu.\n\nNejdřív se uvolníme podmíněnou relaxací, pak hýbeme jednou částí těla (očima, rukou, nohou) a zbytek necháváme volný. Postupně vsedě u stolu při běžné činnosti, ve stoje a při chůzi. Zkoušejte to na různých místech — doma, v práci, v autě, při nákupu.",
+  "ex_ids": [
+   "ex_0016"
+  ],
+  "videos": [
+   "crs_0042"
+  ],
+  "extras": [],
+  "sort_order": 4
+ },
+ {
+  "id": "stg_0005",
+  "type": "stage",
+  "path": "path_0001",
+  "stage": "5",
+  "title": "Rychlá relaxace",
+  "weeks": "týden 10–11",
+  "body": "Uvolnění celého těla za 30 vteřin, nanečisto, v klidných chvílích. Nádech, v duchu UVOLNIT, pomalý dlouhý výdech a rychlý sken těla od hlavy k patě. Jednou, dvakrát, třikrát — jak potřebujete. 10–20x denně: při čekání na tramvaj, při vaření, mezi úkoly v práci.\n\n*Tip: Navažte to na něco, co děláte stejně — pohled na hodinky, odemknutí telefonu. Pomůže i lísteček na ledničce.*",
+  "ex_ids": [
+   "ex_0017"
+  ],
+  "videos": [
+   "crs_0043"
+  ],
+  "extras": [],
+  "sort_order": 5
+ },
+ {
+  "id": "stg_0006",
+  "type": "stage",
+  "path": "path_0001",
+  "stage": "6",
+  "title": "Aplikovaná relaxace",
+  "weeks": "týden 12–13 a dál",
+  "body": "Teď dovednost použijete tam, kde ji potřebujete: v situacích, které ve vás vyvolávají napětí a kterým jste se dosud vyhýbali. Začněte zlehka, od situací, které vyvolávají jen malou úzkost, a postupujte výš.\n\nMáte v ruce tři věci: tělo, které pozná i drobné napětí; uvolnění během 10–30 vteřin; a schopnost povolit celé tělo.\n\n*Pozor: Rychlou relaxaci můžete využít i při práci s tělesnými příznaky paniky (interoceptivní expozice). Dokud ji nemáte dobře zažitou, poraďte se nejdřív s terapeutem.*",
+  "ex_ids": [
+   "ex_0018"
+  ],
+  "videos": [
+   "crs_0044"
+  ],
+  "extras": [],
+  "sort_order": 6
+ },
+ {
+  "id": "wk_0001",
+  "type": "week",
+  "path": "path_0001",
+  "week": 1,
+  "stage_id": "stg_0001",
+  "step": "1a",
+  "what": "Jacobsonova progresivní svalová relaxace s několika napínáními",
+  "freq": "2x denně, asi 30 minut",
+  "audio": [
+   "crs_0139"
+  ],
+  "sort_order": 1
+ },
+ {
+  "id": "wk_0002",
+  "type": "week",
+  "path": "path_0001",
+  "week": 2,
+  "stage_id": "stg_0001",
+  "step": "1b",
+  "what": "Jacobsonova progresivní svalová relaxace s jedním napínáním",
+  "freq": "2x denně, 15 minut",
+  "audio": [
+   "crs_0140"
+  ],
+  "sort_order": 2
+ },
+ {
+  "id": "wk_0003",
+  "type": "week",
+  "path": "path_0001",
+  "week": 3,
+  "stage_id": "stg_0001",
+  "step": "1b",
+  "what": "Jacobsonova progresivní svalová relaxace s jedním napínáním",
+  "freq": "2x denně, 15 minut",
+  "audio": [
+   "crs_0140"
+  ],
+  "sort_order": 3
+ },
+ {
+  "id": "wk_0004",
+  "type": "week",
+  "path": "path_0001",
+  "week": 4,
+  "stage_id": "stg_0002",
+  "step": "2",
+  "what": "Wolpeho zkrácená relaxace bez napínání",
+  "freq": "2x denně, 10 minut",
+  "audio": [
+   "crs_0141"
+  ],
+  "sort_order": 4
+ },
+ {
+  "id": "wk_0005",
+  "type": "week",
+  "path": "path_0001",
+  "week": 5,
+  "stage_id": "stg_0002",
+  "step": "2",
+  "what": "Wolpeho zkrácená relaxace bez napínání",
+  "freq": "2x denně, 10 minut",
+  "audio": [
+   "crs_0141"
+  ],
+  "sort_order": 5
+ },
+ {
+  "id": "wk_0006",
+  "type": "week",
+  "path": "path_0001",
+  "week": 6,
+  "stage_id": "stg_0003",
+  "step": "3a",
+  "what": "Podmíněná relaxace, dvě kola s Wolpeho relaxací",
+  "freq": "2x denně, 20 minut",
+  "audio": [
+   "crs_0142"
+  ],
+  "sort_order": 6
+ },
+ {
+  "id": "wk_0007",
+  "type": "week",
+  "path": "path_0001",
+  "week": 7,
+  "stage_id": "stg_0003",
+  "step": "3b",
+  "what": "Ráno podmíněná relaxace s Wolpeho, večer podmíněná samotná",
+  "freq": "ráno 14 minut, večer 6 minut",
+  "audio": [
+   "crs_0143",
+   "crs_0144"
+  ],
+  "sort_order": 7
+ },
+ {
+  "id": "wk_0008",
+  "type": "week",
+  "path": "path_0001",
+  "week": 8,
+  "stage_id": "stg_0004",
+  "step": "4a",
+  "what": "Diferencovaná relaxace s podmíněnou",
+  "freq": "2x denně, 15 minut",
+  "audio": [
+   "crs_0145",
+   "crs_0146"
+  ],
+  "sort_order": 8,
+  "note": "Nejdřív nahrávka s návodem. Když postup znáte, přejděte na nahrávku bez návodu."
+ },
+ {
+  "id": "wk_0009",
+  "type": "week",
+  "path": "path_0001",
+  "week": 9,
+  "stage_id": "stg_0004",
+  "step": "4b",
+  "what": "Diferencovaná relaxace doplněná rychlou podmíněnou",
+  "freq": "2x denně, 10 minut",
+  "audio": [],
+  "sort_order": 9,
+  "note": "Od tohoto týdne už bez nahrávky."
+ },
+ {
+  "id": "wk_0010",
+  "type": "week",
+  "path": "path_0001",
+  "week": 10,
+  "stage_id": "stg_0005",
+  "step": "5",
+  "what": "Rychlá relaxace v klidných situacích",
+  "freq": "10–20x denně, asi minutu",
+  "audio": [],
+  "sort_order": 10,
+  "note": "Zapisujte jednou ráno a jednou večer, jak se dařilo."
+ },
+ {
+  "id": "wk_0011",
+  "type": "week",
+  "path": "path_0001",
+  "week": 11,
+  "stage_id": "stg_0005",
+  "step": "5",
+  "what": "Rychlá relaxace v klidných situacích",
+  "freq": "10–20x denně, asi minutu",
+  "audio": [],
+  "sort_order": 11
+ },
+ {
+  "id": "wk_0012",
+  "type": "week",
+  "path": "path_0001",
+  "week": 12,
+  "stage_id": "stg_0006",
+  "step": "6",
+  "what": "Aplikovaná relaxace ve stresu, při úzkosti nebo panice",
+  "freq": "podle potřeby, 30 vteřin",
+  "audio": [],
+  "sort_order": 12
+ },
+ {
+  "id": "wk_0013",
+  "type": "week",
+  "path": "path_0001",
+  "week": 13,
+  "stage_id": "stg_0006",
+  "step": "6",
+  "what": "Aplikovaná relaxace ve stresu, při úzkosti nebo panice",
+  "freq": "podle potřeby, 30 vteřin",
+  "audio": [],
+  "sort_order": 13
+ }
+]
