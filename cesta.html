@@ -1025,6 +1025,70 @@
   @keyframes mcFade{ from{opacity:0;} to{opacity:1;} }
   @keyframes mcSlide{ from{transform:translateX(-100%);} to{transform:translateX(0);} }
 
+  /* ===== KURZ (V1 F4, 11. 12. 2026) — jen s window.MC_LOGIN ===== */
+  /* Široká dlaždice Kurz nad ostatními (do F8, pak 10 dlaždic po párech). Nižší než ostatní řady. */
+  .mc-tile-wide{ grid-column:1/-1; flex-direction:row; align-items:center; gap:14px; min-height:0; }
+  .mc-tile-wide .mc-tile-name{ margin-top:0; }
+  .mc-tile-sub{ display:block; font-family:var(--sans); font-weight:400; font-size:13px; color:var(--soft); margin-top:2px; letter-spacing:0; }
+  #mc-root[data-page="home"] .mc-tiles.wide{ grid-template-rows:minmax(0,.75fr) repeat(4,minmax(0,1fr)); }
+  #mc-root[data-page="home"] .mc-tile-wide{ min-height:56px; }
+  /* Řádky knihovny: ikonka typu vlevo, stav (Máte / N z M / zámek) vpravo */
+  .kz-st{ flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:11px; color:var(--soft); white-space:nowrap; }
+  .kz-st svg{ width:14px; height:14px; display:block; }
+  .kz-st.own{ color:var(--tone); }
+  .kz-st.lock{ color:var(--muted); }
+  .mc-name-item .kz-st + .go{ margin-left:-4px; }
+  .kz-item{ justify-content:flex-start; }
+  .kz-item .nb{ flex:1; }
+  .kz-item .n{ font-size:15.5px; }
+  .kz-ic{ flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--tone-soft); color:var(--tone); }
+  .kz-ic svg{ width:18px; height:18px; display:block; }
+  .kz-item.locked .kz-ic{ background:var(--surface-2); color:var(--muted); }
+  .kz-item.locked .n{ color:var(--soft); }
+  .kz-item.on{ border-color:var(--tone); }
+  .kz-offer{ margin:18px var(--gutter) 0; padding:16px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+  .kz-offer p{ font-size:14.5px; line-height:1.5; color:var(--soft); margin:0 0 12px; }
+  .kz-offer .mc-fab, .mc-modal a.mc-fab{ display:block; text-align:center; text-decoration:none; }
+  .mc-modal.kz-lock p strong{ color:var(--text); word-break:break-all; }
+  .mc-modal .kz-other{ display:block; width:100%; margin-top:12px; font-size:13px; font-weight:600; color:var(--soft); text-align:center; }
+  /* Přehrávač: lišta dole přes šířku appky; obsah nad ní odsazený (data-player na #mc-root). */
+  #mc-root{ --pl-h:0px; }
+  #mc-root[data-player]{ --pl-h:104px; padding-bottom:calc(60px + var(--pl-h)); }
+  #mc-root[data-player][data-page="home"], #mc-root[data-player][data-page="fill"]{ padding-bottom:var(--pl-h); }
+  #mc-root[data-player] .mc-fab-wrap{ bottom:var(--pl-h); }
+  #mc-root[data-player] .mc-toast{ bottom:calc(var(--pl-h) + 12px); }
+  .mc-pl{ position:fixed; left:0; right:0; bottom:0; z-index:50; max-width:520px; margin:0 auto; box-sizing:border-box;
+    padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--border);
+    box-shadow:0 -6px 24px rgba(0,0,0,.18); }
+  .mc-pl .pl-row{ display:flex; align-items:center; gap:12px; }
+  .mc-pl .pl-seekrow{ gap:8px; margin-top:8px; }
+  .mc-pl .pl-play{ flex:0 0 auto; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer; background:var(--tone); color:var(--on-accent);
+    display:flex; align-items:center; justify-content:center; }
+  .mc-pl .pl-play svg{ width:18px; height:18px; }
+  .mc-pl .pl-spin{ width:18px; height:18px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:plSpin .8s linear infinite; }
+  @keyframes plSpin{ to{ transform:rotate(360deg); } }
+  .mc-pl .pl-tt{ flex:1; min-width:0; }
+  .mc-pl .pl-title{ font-family:var(--serif); font-weight:600; font-size:15px; font-variation-settings:'opsz' 24; color:var(--text); line-height:1.25;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mc-pl .pl-sub{ font-size:12px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mc-pl .pl-x{ flex:0 0 auto; width:32px; height:32px; border:0; background:none; color:var(--soft); cursor:pointer; padding:6px; }
+  .mc-pl .pl-x svg{ width:20px; height:20px; display:block; }
+  .mc-pl .pl-skip{ flex:0 0 auto; border:1px solid var(--border); background:none; border-radius:999px; padding:3px 8px; cursor:pointer;
+    font-family:var(--mono); font-size:11px; color:var(--soft); }
+  .mc-pl .pl-seek{ flex:1; min-width:0; accent-color:var(--tone); }
+  .mc-pl .pl-t{ flex:0 0 auto; font-family:var(--mono); font-size:11px; color:var(--soft); font-variant-numeric:tabular-nums; }
+  /* Video = vrstva „kina“ mimo #mc-root (render ji nepřepíše, iframe se nerestartuje). Černá, nezávislá na tématu. */
+  #mc-kino{ position:fixed; inset:0; z-index:80; background:#000; color:#eee; display:flex; flex-direction:column;
+    font-family:'Public Sans',-apple-system,system-ui,'Segoe UI',Roboto,sans-serif; padding-bottom:env(safe-area-inset-bottom); }
+  #mc-kino .kino-head{ padding:14px 16px; }
+  #mc-kino .kino-back{ background:none; border:0; color:#eee; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:6px 0; }
+  #mc-kino .kino-title{ padding:0 16px 14px; font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:19px; line-height:1.25; }
+  #mc-kino .kino-frame{ position:relative; width:100%; max-width:960px; margin:auto 0; align-self:center; aspect-ratio:16/9; background:#111; }
+  #mc-kino .kino-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  #mc-kino .kino-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; color:#aaa; font-size:14.5px; }
+  #mc-kino .kino-sub{ padding:12px 16px 20px; color:#999; font-size:13px; text-align:center; }
+  body.mc-kino-on{ overflow:hidden; }
+
   /* ===== ÚZKÉ TELEFONY (26. 11. 2026) =====
      Do ~360 px (malé Androidy, iPhone SE 1. gen. 320 px): užší okraje, o stupeň menší nadpisy a velké
      texty karet, ať se řádek nadpisu s tlačítky nelámal a karta se vešla bez scrollu. Nad 360 px beze změny. */
@@ -1066,7 +1130,8 @@
     fears:"fears.json", situations:"situations.json", pains:"pains.json",
     inspirations:"inspirations.json", questions:"questions.json", articles:"articles.json",
     tag_groups:"tag_groups.json",  // {tag: skupina}, generuje local/data_wip/build_tag_groups.py ze slovníku
-    contacts:"contacts.json"       // Důležité kontakty (26. 11. 2026), build local/kontakty/build_contacts.py
+    contacts:"contacts.json",      // Důležité kontakty (26. 11. 2026), build local/kontakty/build_contacts.py
+    course:"course.json"           // katalog kurzu (V1); načítá se jen s window.MC_LOGIN (viz load)
   };
   // Náročnost cvičení → tón pilulky (viz .mc-diff)
   var DIFF_CLASS = { "nízká":"low", "střední":"mid", "vysoká":"high" };
@@ -1128,6 +1193,15 @@
 
   // ===================== IKONY =====================
   var IC = {
+    // Kurz (V1 F4): dlaždice, typy položek, zámek, přehrávač
+    kurz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><polygon points="10 8.5 15 11 10 13.5 10 8.5" fill="currentColor"/><path d="M8 21h8"/></svg>',
+    kvideo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>',
+    kaudio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>',
+    kpdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    play:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+    pause:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
     crisis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3z"/><path d="M12 8v4M12 16h.01"/></svg>',
     body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-8.8-1.4 5.5 5.5 0 0 0-8.8 6.6C4.8 13.5 12 20 12 20s7.2-6.5 8.8-9.2a5.5 5.5 0 0 0 0-5.2z"/></svg>',
@@ -1165,6 +1239,8 @@
   // před položkou v menu. První pomoc dole, u palce.
   var SECTIONS = [
     { key:"journey",      label:"Moje cesta",       icon:"journey",      kind:"journey",   tile:true, tone:"teal" },
+    // Kurz (V1 F4, 11. 12. 2026): jen s window.MC_LOGIN (login:true). Do F8 široká dlaždice přes celou šířku nad ostatními (viewHome).
+    { key:"kurz",         label:"Kurz",             icon:"kurz",         kind:"kurz",      tile:false, login:true, tone:"teal" },
     { key:"exercises",    label:"Cvičení",          icon:"exercises",    kind:"content",   tile:true, tone:"teal" },
     // „Přerámování myšlenek“ (25. 11. 2026): samotné „přerámování“ lidi neznají. Uvnitř (záložky
     // Přerámování / Otázky / Úkoly, Oblíbené, Zpět) zůstává krátké — tam jde o typ odpovědi.
@@ -1191,6 +1267,7 @@
   var state = {
     page:"home", section:null, menuOpen:false,
     login:{ step:"email", email:"" },   // přihlášení (jen s window.MC_LOGIN): email | code
+    kurz:{ b:null, g:null, lock:null, v:null, pending:false },   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
     contacts:{ centers:false, kraj:null, chats:false, last:ctKrajSaved() },
     // view: gates | feelings | fears | fearGroup | situation | pains | pain | detail (triplet)
     // origin = view, kam vede Zpět z tripletu (pocity / skupina strachů / situace)
@@ -1447,7 +1524,7 @@
     if(r.headers.get("X-MC-Source")==="cache") DATA_INFO.cache=true;
   }
   function load(){
-    var keys=Object.keys(FILES);
+    var keys=Object.keys(FILES).filter(function(k){ return k!=="course"||LOGIN; });
     Promise.all(keys.map(function(k){
       return fetch(MC_BASE+FILES[k],{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(FILES[k]+" → HTTP "+r.status); noteData(r); return r.json(); });
     })).then(function(arrs){
@@ -1903,9 +1980,245 @@
     if(!LOGIN||!AUTH||!AUTH.token) return;
     api("me").then(function(j){
       if(j._s===401){ saveAuth(null); state.login={step:"email"}; render(); return; }
-      if(j.ok){ AUTH.email=j.email; AUTH.bundles=j.bundles||[]; AUTH.premium=!!j.premium; AUTH.paid_until=j.paid_until||null; AUTH.at=Date.now(); saveAuth(AUTH); if(state.page==="settings") render(); }
+      if(j.ok){
+        var before=AUTH.bundles||[], fresh=(j.bundles||[]).filter(function(b){ return before.indexOf(b)<0; });
+        AUTH.email=j.email; AUTH.bundles=j.bundles||[]; AUTH.premium=!!j.premium; AUTH.paid_until=j.paid_until||null; AUTH.at=Date.now(); saveAuth(AUTH);
+        // Po nákupu (návrat z objednávky) se balík odemkne sám — řekneme to nahlas.
+        if(fresh.length&&bundleNames(fresh).length){ state.kurz.pending=false; toast("Odemčeno: "+bundleNames(fresh).join(", ")); render(); }
+        else if(state.page==="settings"||state.section==="kurz") render();
+      }
     },function(){});
   }
+
+  // ===================== KURZ (V1 F4, 11. 12. 2026) =====================
+  // Jen s window.MC_LOGIN. Katalog = data/course.json (veřejný: názvy, délky, balíky; bez Vimeo ID a cest k souborům).
+  // Kurz = Knihovna: balíky (type bundle) → skupiny (group, parent) → položky (video / audio / audiobook / pdf).
+  // Položka s `also` se ukazuje i v další skupině. Přístup: free, nebo některý z jejích `bundles` v AUTH.bundles
+  // (zaklad = 3 základní relaxace bez celého balíku). Zamčené je vidět jako výloha; ťuk → karta zámku → objednávka
+  // balíku (order_url), po návratu do appky refreshMe() a balík se odemkne sám (webhook FAPI → D1).
+  // Média vydává vrátný: audio a PDF podepsaný odkaz (/api/media/link), video Vimeo ID (/api/media/video).
+  var KZ=null;   // { byId, kids:{parent:[položky]}, bundles:[...] }
+  function kzIndex(){
+    if(KZ||!DB||!DB.course) return KZ;
+    var byId={}, kids={}, bundles=[];
+    DB.course.forEach(function(x){ byId[x.id]=x; });
+    DB.course.forEach(function(x){
+      if(x.type==="bundle"){ bundles.push(x); return; }
+      [x.parent].concat(x.also||[]).forEach(function(p){ if(p) (kids[p]=kids[p]||[]).push(x); });
+    });
+    var so=function(a,b){ return (a.sort_order||0)-(b.sort_order||0); };
+    bundles.sort(so); Object.keys(kids).forEach(function(k){ kids[k].sort(so); });
+    KZ={ byId:byId, kids:kids, bundles:bundles }; return KZ;
+  }
+  function kzMine(){ return (AUTH&&AUTH.bundles)||[]; }
+  function kzHas(it){ if(it.free) return true; var m=kzMine(); return (it.bundles||[]).some(function(b){ return m.indexOf(b)>-1; }); }
+  function kzKids(id){ return (kzIndex().kids[id]||[]); }
+  function kzLeaves(id){   // všechny položky pod uzlem (bez skupin), každá jednou
+    var out=[], seen={};
+    (function walk(n){ kzKids(n).forEach(function(x){ if(x.type==="group") walk(x.id); else if(!seen[x.id]){ seen[x.id]=1; out.push(x); } }); })(id);
+    return out;
+  }
+  // Balíky, které položku prodávají (zaklad nemá vlastní objednávku → jen balíky s order_url).
+  function kzSellers(it){ return kzIndex().bundles.filter(function(b){ return b.order_url&&(it.bundles||[]).indexOf(b.bundles[0])>-1; }); }
+  function plural(n,a,b,c){ return n===1?a:(n>=2&&n<=4)?b:c; }
+  function kzDur(min){ if(!min) return ""; var h=Math.floor(min/60), m=min%60; return h?(h+" h"+(m?" "+m+" min":"")):(m+" min"); }
+  function kzSummary(items){
+    var v=0,a=0,p=0,d=0;
+    items.forEach(function(x){ if(x.type==="video") v++; else if(x.type==="pdf") p++; else a++; d+=x.duration||0; });
+    var parts=[];
+    if(v) parts.push(v+" "+plural(v,"video","videa","videí"));
+    if(a) parts.push(a+" "+plural(a,"nahrávka","nahrávky","nahrávek"));
+    if(p) parts.push(p+" PDF");
+    if(d) parts.push(kzDur(d));
+    return parts.join(" · ");
+  }
+  // Stav uzlu: all = máte celé, some = část (zaklad, jedna kniha zdarma…), none = zamčené.
+  function kzState(items){ var n=items.filter(kzHas).length; return n===items.length?"all":n?"some":"none"; }
+  function kzStateHtml(items){
+    var s=kzState(items), n=items.filter(kzHas).length;
+    if(s==="all") return '<span class="kz-st own">'+IC.check+'Máte</span>';
+    if(s==="some") return '<span class="kz-st part">'+n+' z '+items.length+'</span>';
+    return '<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>';
+  }
+  function kzTypeIc(it){ return it.type==="video"?IC.kvideo:it.type==="pdf"?IC.kpdf:IC.kaudio; }
+  function kzTypeLabel(it){ return it.type==="video"?"video":it.type==="pdf"?"PDF":it.type==="audiobook"?"audiokniha":"nahrávka"; }
+  function kzNodeRow(n){
+    var items=kzLeaves(n.id);
+    return '<button class="mc-name-item mc-in kz-node" onclick="MC.kzOpen(\''+n.id+'\')"><span class="nb"><span class="n">'+esc(n.title)+'</span>'+
+      '<span class="sub">'+esc(kzSummary(items))+'</span></span>'+kzStateHtml(items)+'<span class="go">›</span></button>';
+  }
+  function kzItemRow(it){
+    var has=kzHas(it), on=PL.id===it.id, sub=kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):"")+(it.free&&!it.bundles.length?" · zdarma":"");
+    var right=!has?'<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>':on?'<span class="kz-st own">'+(PL.paused?"pozastaveno":"hraje")+'</span>':'';
+    return '<button class="mc-name-item mc-in kz-item'+(has?"":" locked")+(on?" on":"")+'" onclick="MC.kzItem(\''+it.id+'\')">'+
+      '<span class="kz-ic">'+kzTypeIc(it)+'</span><span class="nb"><span class="n">'+esc(it.title)+'</span><span class="sub">'+esc(sub)+'</span></span>'+right+'</button>';
+  }
+  function viewKurz(){
+    var K=kzIndex(), ks=state.kurz;
+    if(!K) return '<button class="mc-back" onclick="MC.home()">← Domů</button>'+secHead("kurz","Kurz",null)+'<div class="mc-empty">Katalog kurzu se nenačetl. Zkuste to prosím s internetem.</div>';
+    var node=ks.g?K.byId[ks.g]:ks.b?K.byId[ks.b]:null;
+    if(!node){
+      var h='<button class="mc-back" onclick="MC.home()">← Domů</button>'+
+        secHead("kurz","Kurz","Videolekce, knihy, relaxace a cvičebnice terapeutického programu. Co máte, si hned pustíte; zbytek je tu se zámečkem.");
+      h+='<div class="mc-namelist">'; K.bundles.forEach(function(b){ h+=kzNodeRow(b); }); h+='</div>';
+      var free=DB.course.filter(function(x){ return x.free&&!(x.bundles||[]).length; });
+      if(free.length){ h+='<div class="mc-under"><h2>Zdarma</h2></div><div class="mc-namelist kz-free">'; free.forEach(function(x){ h+=kzItemRow(x); }); h+='</div>'; }
+      return h;
+    }
+    var bundle=K.byId[ks.b], back=ks.g?'<button class="mc-back" onclick="MC.kzBack()">← '+esc(bundle.title)+'</button>':'<button class="mc-back" onclick="MC.kzBack()">← Kurz</button>';
+    var h2=back+'<div class="mc-sec-head"><h1>'+esc(node.title)+'</h1><p>'+esc(kzSummary(kzLeaves(node.id)))+'</p></div>';
+    // Balík bez nároku: nahoře rovnou nabídka (položky jsou dál vidět jako výloha).
+    if(!ks.g&&kzState(kzLeaves(node.id))!=="all"&&node.order_url){
+      h2+='<div class="kz-offer"><p>'+(kzState(kzLeaves(node.id))==="none"?"Tenhle balík zatím nemáte. ":"Máte jen část balíku. ")+'Po zaplacení se vám tady odemkne sám.</p>'+
+        '<a class="mc-fab" href="'+esc(node.order_url)+'" target="_blank" rel="noopener" onclick="MC.kzOrdered()">Objednat ›</a></div>';
+    }
+    var kids=kzKids(node.id), groups=kids.filter(function(x){ return x.type==="group"; }), items=kids.filter(function(x){ return x.type!=="group"; });
+    h2+='<div class="mc-namelist">'; groups.forEach(function(g){ h2+=kzNodeRow(g); }); items.forEach(function(x){ h2+=kzItemRow(x); }); h2+='</div>';
+    return h2;
+  }
+  // Karta zámku: vždy přihlášený → Objednat (každý balík, který položku prodává) + „Koupili jste pod jiným e-mailem?“.
+  function viewKzLock(){
+    var it=kzIndex().byId[state.kurz.lock]; if(!it) return "";
+    var ss=kzSellers(it), names=ss.map(function(b){ return "„"+b.title+"“"; });
+    var h='<div class="mc-modal-backdrop" onclick="MC.kzLock(null)"></div><div class="mc-modal kz-lock" role="dialog" aria-modal="true">'+
+      '<div class="mc-modal-ic">'+IC.lock+'</div><h2>'+esc(ss.length>1?"Součást balíků "+names.join(" nebo "):"Součást balíku "+(names[0]||""))+'</h2>'+
+      '<p>„'+esc(it.title)+'“ je v kurzu. Po zaplacení se vám tady odemkne sám, stačí nakoupit s e-mailem <strong>'+esc((AUTH&&AUTH.email)||"")+'</strong>.</p>';
+    ss.forEach(function(b,i){ h+='<a class="mc-fab'+(i?" ghost":"")+'" href="'+esc(b.order_url)+'" target="_blank" rel="noopener" onclick="MC.kzOrdered()">Objednat'+(ss.length>1?" "+esc(b.title):"")+' ›</a>'; });
+    h+='<button class="mc-fab ghost" onclick="MC.kzLock(null)">Zavřít</button>'+
+      '<button class="mc-login-link kz-other" onclick="MC.logout()">Koupili jste pod jiným e-mailem? Přihlaste se jím ›</button></div>';
+    return h;
+  }
+
+  // ---- Video: vrstva „kina“ mimo #mc-root (render() celé #mc-root přepisuje a iframe by se restartoval).
+  function kzVideoOpen(it){
+    state.kurz.v=it.id; plPause();
+    var el=document.getElementById("mc-kino");
+    if(!el){ el=document.createElement("div"); el.id="mc-kino"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); document.body.appendChild(el); }
+    el.innerHTML='<div class="kino-head"><button class="kino-back" onclick="MC.kzVideoClose()">← Zpět</button></div>'+
+      '<div class="kino-title">'+esc(it.title)+'</div><div class="kino-frame"><div class="kino-msg">Načítám video…</div></div>'+
+      (it.duration?'<div class="kino-sub">'+esc(kzDur(it.duration))+'</div>':'');
+    document.body.classList.add("mc-kino-on"); syncBack();
+    api("media/video?id="+encodeURIComponent(it.id)).then(function(j){
+      if(state.kurz.v!==it.id) return;
+      var f=el.querySelector(".kino-frame"); if(!f) return;
+      if(j.ok&&j.vimeo){
+        var q=(j.h?"h="+encodeURIComponent(j.h)+"&":"")+"dnt=1&title=0&byline=0&portrait=0";
+        f.innerHTML='<iframe src="https://player.vimeo.com/video/'+encodeURIComponent(j.vimeo)+'?'+q+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(it.title)+'"></iframe>';
+      } else f.innerHTML='<div class="kino-msg">'+esc(j._s===403?"Tohle video k vašemu účtu zatím nepatří.":j.error||"Video se nepodařilo načíst.")+'</div>';
+    },function(){ var f=el.querySelector(".kino-frame"); if(f) f.innerHTML='<div class="kino-msg">'+esc("Na video potřebujete internet.")+'</div>'; });
+  }
+  function kzVideoClose(){
+    state.kurz.v=null; var el=document.getElementById("mc-kino"); if(el) el.parentNode.removeChild(el);
+    document.body.classList.remove("mc-kino-on"); render();
+  }
+  // ---- PDF: okno otevřít hned při ťuknutí (jinak ho mobil po čekání na odkaz zablokuje), adresu doplnit potom.
+  function kzPdf(it){
+    var w=null; try{ w=window.open("","_blank"); }catch(e){}
+    api("media/link?id="+encodeURIComponent(it.id)).then(function(j){
+      if(j.ok&&j.url){ if(w&&!w.closed) w.location.href=j.url; else location.href=j.url; }
+      else { if(w) try{ w.close(); }catch(e){} toast(j.error||"PDF se nepodařilo otevřít."); render(); }
+    },function(){ if(w) try{ w.close(); }catch(e){} toast("Na otevření PDF potřebujete internet."); render(); });
+  }
+
+  // ---- Přehrávač audia. <audio> visí mimo #mc-root (hraje napříč appkou, render ho nezabije),
+  // lišta dole se kreslí v render() (viewPlayer) a za běhu se jen přepisuje čas a posuvník.
+  // Media Session = ovládání ze zamčeného displeje (play/pauza, ±15 s, posun; u audioknihy další / předchozí kapitola).
+  var PL={ id:null, el:null, paused:true, loading:false, err:"", drag:false, retried:false, unlocked:false, lastPos:0 };
+  var SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  function plEl(){
+    if(PL.el) return PL.el;
+    var a=document.createElement("audio"); a.id="mc-audio"; a.preload="auto"; a.style.display="none"; document.body.appendChild(a); PL.el=a;
+    a.addEventListener("timeupdate",plTick);
+    a.addEventListener("loadedmetadata",function(){ plPaint(); plPos(); });
+    a.addEventListener("play",function(){ if(a.src===SILENT) return; PL.paused=false; PL.loading=false; plPaint(); plMsState(); });
+    a.addEventListener("pause",function(){ if(a.src===SILENT) return; PL.paused=true; plPaint(); plMsState(); });
+    a.addEventListener("ended",function(){ if(a.src===SILENT) return; var n=plNeighbor(1); if(n) plStart(n.id); else { PL.paused=true; plPaint(); } });
+    a.addEventListener("error",function(){
+      if(!PL.id||a.src===SILENT||!a.getAttribute("src")) return;
+      // Podepsaný odkaz vypršel (dlouhá pauza) → jednou si říct o nový a pokračovat od stejného místa.
+      if(!PL.retried){ PL.retried=true; var pos=PL.lastPos; plLoad(PL.id,pos); return; }
+      PL.loading=false; PL.err="Nahrávku se nepodařilo přehrát."; plPaint();
+    });
+    return a;
+  }
+  // Sousední kapitola: jen audiokniha (u relaxací by další nahrávka po dohrání rušila).
+  function plNeighbor(d){
+    var it=PL.id&&kzIndex()&&kzIndex().byId[PL.id]; if(!it||it.type!=="audiobook") return null;
+    var sib=kzKids(it.parent).filter(function(x){ return x.type==="audiobook"&&kzHas(x); }), i=sib.indexOf(it);
+    return i>-1?sib[i+d]||null:null;
+  }
+  function plStart(id){
+    var a=plEl();
+    // iOS pustí zvuk jen z ťuknutí: tichá nahrávka teď, pravý odkaz za chvíli do už „odemčeného“ prvku.
+    if(!PL.unlocked){ PL.unlocked=true; try{ a.src=SILENT; var p=a.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+    PL.id=id; PL.err=""; PL.retried=false; PL.lastPos=0; PL.loading=true; PL.paused=false;
+    render(); plLoad(id,0); plMeta();
+  }
+  function plLoad(id,pos){
+    var a=plEl();
+    api("media/link?id="+encodeURIComponent(id)).then(function(j){
+      if(PL.id!==id) return;
+      if(!(j.ok&&j.url)){ PL.loading=false; PL.paused=true; PL.err=j.error||"Nahrávku se nepodařilo načíst."; plPaint(); return; }
+      a.src=j.url;
+      if(pos){ var seek=function(){ try{ a.currentTime=pos; }catch(e){} a.removeEventListener("loadedmetadata",seek); }; a.addEventListener("loadedmetadata",seek); }
+      var p=a.play(); if(p&&p.catch) p.catch(function(){ PL.loading=false; PL.paused=true; plPaint(); });
+    },function(){ if(PL.id!==id) return; PL.loading=false; PL.paused=true; PL.err="Na přehrávání potřebujete internet."; plPaint(); });
+  }
+  function plToggle(){ var a=plEl(); if(!PL.id) return; if(a.paused){ if(PL.err){ PL.err=""; PL.loading=true; plPaint(); plLoad(PL.id,PL.lastPos); } else { var p=a.play(); if(p&&p.catch) p.catch(function(){}); } } else a.pause(); }
+  function plPause(){ if(PL.el&&!PL.el.paused) PL.el.pause(); }
+  function plSeek(t){ var a=plEl(); if(!isFinite(a.duration)) return; a.currentTime=Math.max(0,Math.min(a.duration,t)); plTick(); plPos(); }
+  function plClose(){
+    var a=PL.el; if(a){ try{ a.pause(); }catch(e){} a.removeAttribute("src"); try{ a.load(); }catch(e){} }
+    PL.id=null; PL.paused=true; PL.err=""; PL.loading=false;
+    if(navigator.mediaSession){ try{ navigator.mediaSession.metadata=null; navigator.mediaSession.playbackState="none"; }catch(e){} }
+    render();
+  }
+  function plFmt(s){ s=Math.max(0,Math.floor(s||0)); var m=Math.floor(s/60), r=s%60; return m+":"+(r<10?"0":"")+r; }
+  function plTick(){
+    var a=PL.el; if(!a||a.src===SILENT) return;
+    if(a.currentTime) PL.lastPos=a.currentTime;
+    var r=document.getElementById("mc-pl-seek"), t=document.getElementById("mc-pl-t");
+    if(r&&!PL.drag&&isFinite(a.duration)){ r.max=Math.floor(a.duration); r.value=Math.floor(a.currentTime); }
+    if(t) t.textContent=plFmt(a.currentTime)+" / "+(isFinite(a.duration)?plFmt(a.duration):"–:––");
+  }
+  function plInner(){
+    var it=kzIndex()&&kzIndex().byId[PL.id]; if(!it) return "";
+    var a=PL.el, dur=a&&isFinite(a.duration)?a.duration:0, cur=a?a.currentTime:0;
+    var parent=kzIndex().byId[it.parent];
+    return '<div class="pl-row"><button class="pl-play" onclick="MC.plToggle()" aria-label="'+(PL.paused?"Přehrát":"Pozastavit")+'">'+(PL.loading?'<span class="pl-spin"></span>':PL.paused?IC.play:IC.pause)+'</button>'+
+      '<div class="pl-tt"><div class="pl-title">'+esc(it.title)+'</div><div class="pl-sub">'+esc(PL.err||(parent&&parent.title)||"")+'</div></div>'+
+      '<button class="pl-x" onclick="MC.plClose()" aria-label="Zavřít přehrávač">'+IC.x+'</button></div>'+
+      '<div class="pl-row pl-seekrow"><button class="pl-skip" onclick="MC.plSkip(-15)" aria-label="O 15 sekund zpět">−15</button>'+
+      '<input id="mc-pl-seek" class="pl-seek" type="range" min="0" step="1" max="'+Math.floor(dur||it.duration*60||1)+'" value="'+Math.floor(cur)+'" aria-label="Posun v nahrávce" '+
+        'oninput="MC.plDrag(this.value)" onchange="MC.plSeekTo(this.value)">'+
+      '<button class="pl-skip" onclick="MC.plSkip(15)" aria-label="O 15 sekund dál">+15</button>'+
+      '<span id="mc-pl-t" class="pl-t">'+plFmt(cur)+' / '+(dur?plFmt(dur):kzDur(it.duration)||"–:––")+'</span></div>';
+  }
+  function viewPlayer(){ return PL.id?'<div id="mc-pl" class="mc-pl" role="region" aria-label="Přehrávač">'+plInner()+'</div>':""; }
+  function plPaint(){ var b=document.getElementById("mc-pl"); if(b) b.innerHTML=plInner(); var row=document.querySelector(".kz-item.on .kz-st"); if(row) row.textContent=PL.paused?"pozastaveno":"hraje"; }
+  function plMeta(){
+    if(!navigator.mediaSession||!window.MediaMetadata) return;
+    var it=kzIndex().byId[PL.id], parent=it&&kzIndex().byId[it.parent];
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({ title:it.title, artist:"Moje cesta", album:(parent&&parent.title)||"Kurz",
+        artwork:[{src:"assets/icon-192.png",sizes:"192x192",type:"image/png"},{src:"assets/icon-512.png",sizes:"512x512",type:"image/png"}] });
+      var ms=navigator.mediaSession, set=function(k,f){ try{ ms.setActionHandler(k,f); }catch(e){} };
+      set("play",function(){ plToggle(); }); set("pause",function(){ plPause(); });
+      set("seekbackward",function(d){ plSeek(plEl().currentTime-((d&&d.seekOffset)||15)); });
+      set("seekforward",function(d){ plSeek(plEl().currentTime+((d&&d.seekOffset)||15)); });
+      set("seekto",function(d){ if(d&&d.seekTime!=null) plSeek(d.seekTime); });
+      var audiobook=it&&it.type==="audiobook";
+      set("previoustrack",audiobook?function(){ var n=plNeighbor(-1); if(n) plStart(n.id); }:null);
+      set("nexttrack",audiobook?function(){ var n=plNeighbor(1); if(n) plStart(n.id); }:null);
+    }catch(e){}
+  }
+  function plMsState(){ if(navigator.mediaSession) try{ navigator.mediaSession.playbackState=PL.paused?"paused":"playing"; }catch(e){} plPos(); }
+  function plPos(){
+    var a=PL.el; if(!a||!navigator.mediaSession||!navigator.mediaSession.setPositionState||!isFinite(a.duration)) return;
+    try{ navigator.mediaSession.setPositionState({ duration:a.duration, playbackRate:a.playbackRate||1, position:Math.min(a.currentTime,a.duration) }); }catch(e){}
+  }
+  // Návrat z objednávky (jiná karta / prohlížeč) → čerstvé balíky.
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&LOGIN&&state.kurz.pending) refreshMe(); });
 
   function render(){
     var root=document.getElementById("mc-root");
@@ -1932,6 +2245,7 @@
       else if(sec&&sec.kind==="about") h+=viewAbout();
       else if(sec&&sec.kind==="guide") h+=viewGuide();
       else if(sec&&sec.kind==="contacts") h+=viewContacts();
+      else if(sec&&sec.kind==="kurz") h+=viewKurz();
       else if(sec&&sec.kind==="content") h+=viewContent(sec.key);
       else h+='<div class="mc-empty">—</div>';
     }
@@ -1941,13 +2255,15 @@
     if(!state.detail&&state.page==="section"&&CONTENT[state.section]&&CONTENT[state.section].render!=="doclist"&&secState(state.section).filterOpen) h+=viewFilterPanel(state.section);
     if(state.menuOpen) h+=viewMenu();
     if(state.nag&&!state.detail&&state.page==="home") h+=viewNag();
+    if(state.kurz.lock) h+=viewKzLock();
+    h+=viewPlayer(); setStill(root,"data-player",!!PL.id);
     h+=viewToast();
     var fsb=document.querySelector(".mc-fsheet .fs-body"), fsTop=fsb?fsb.scrollTop:0;
     // Animace jen při příchodu / otevření, ne při překreslení téže obrazovky (25. 11. 2026):
     // dřív každé ťuknutí (pilulka, zaškrtnutí pocitu) přehrálo najetí položek i fade panelu = problikávání.
     var sig=[state.page,state.section,state.rf.view,state.rf.activeType,state.rf.situation,state.rf.pain,
       state.detail?state.detail.type+":"+state.detail.id+":"+state.detail.tab:"",state.fav.tile,state.fav.type,
-      state.journey.sectionId,state.journey.tab,viewMode()].join("|");
+      state.journey.sectionId,state.journey.tab,viewMode(),state.kurz.b,state.kurz.g].join("|");
     var fsOpen=h.indexOf('class="mc-fsheet"')>-1;
     setStill(root,"data-still",sig===STILL.sig);
     setStill(root,"data-fs-still",fsOpen&&STILL.fs);
@@ -1984,6 +2300,7 @@
     // Menu = registr v pořadí, linky podle `sep`; přepínač režimu před O appce.
     var lightNow=theme()==="light";
     SECTIONS.forEach(function(s){
+      if(s.login&&!LOGIN) return;
       if(s.sep) h+='<div class="mc-menu-sep"></div>';
       if(s.kind==="guide") h+='<button class="mc-menu-item" onclick="MC.theme()"><span class="mi-ic">'+(lightNow?IC.moon:IC.sun)+'</span><span class="mi-label">'+(lightNow?"Tmavý režim":"Světlý režim")+'</span></button>';
       var active=s.kind==="favorites"?state.page==="favorites":(state.page==="section"&&state.section===s.key);
@@ -2007,7 +2324,8 @@
       h+='<p class="mc-daily">„'+esc(insp.text)+'“</p>';
       if(insp.author) h+='<div class="mc-card-author">'+esc(insp.author)+(insp.year?' <span class="yr">· '+esc(insp.year)+'</span>':'')+'</div>';
     }
-    h+='</div><div class="mc-tiles">';
+    h+='</div><div class="mc-tiles'+(LOGIN?' wide':'')+'">';
+    if(LOGIN) h+='<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'kurz\')"><span class="mc-tile-ic">'+IC.kurz+'</span><span class="mc-tile-name">Kurz<span class="mc-tile-sub">Videolekce, knihy, relaxace a cvičebnice</span></span></button>';
     SECTIONS.filter(function(s){return s.tile;}).forEach(function(s){
       h+='<button class="mc-tile mc-in" data-tone="'+(s.tone||"accent")+'" onclick="MC.open(\''+s.key+'\')"><span class="mc-tile-ic">'+IC[s.icon]+'</span><span class="mc-tile-name">'+esc(s.label)+'</span></button>';
     });
@@ -3162,9 +3480,29 @@
     logout:function(){
       if(!window.confirm("Odhlásit se z appky?\n\nOblíbené a vše uložené v tomto telefonu zůstane. Pro nové přihlášení vám pošleme kód.")) return;
       api("logout",{}).catch(function(){});
+      if(PL.id) plClose(); if(state.kurz.v) kzVideoClose(); state.kurz={ b:null, g:null, lock:null, v:null, pending:false };
       saveAuth(null); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
     },
     refreshMe:function(){ refreshMe(); },
+    // Kurz (V1 F4)
+    kzOpen:function(id){ var n=kzIndex().byId[id]; if(!n) return; if(n.type==="bundle"){ state.kurz.b=id; state.kurz.g=null; } else { state.kurz.g=id; } scrollTop(); render(); },
+    kzBack:function(){ if(state.kurz.g) state.kurz.g=null; else state.kurz.b=null; scrollTop(); render(); },
+    kzItem:function(id){
+      var it=kzIndex().byId[id]; if(!it) return;
+      if(!kzHas(it)){ state.kurz.lock=id; render(); return; }
+      if(it.type==="video") kzVideoOpen(it);
+      else if(it.type==="pdf") kzPdf(it);
+      else if(PL.id===id) plToggle();
+      else plStart(id);
+    },
+    kzLock:function(id){ state.kurz.lock=id; render(); },
+    kzOrdered:function(){ state.kurz.pending=true; state.kurz.lock=null; setTimeout(render,0); },
+    kzVideoClose:function(){ kzVideoClose(); },
+    plToggle:function(){ plToggle(); },
+    plClose:function(){ plClose(); },
+    plSkip:function(d){ plSeek(plEl().currentTime+d); },
+    plDrag:function(v){ PL.drag=true; var a=PL.el, t=document.getElementById("mc-pl-t"); if(t&&a) t.textContent=plFmt(+v)+" / "+(isFinite(a.duration)?plFmt(a.duration):"–:––"); },
+    plSeekTo:function(v){ PL.drag=false; plSeek(+v); },
     setGender:function(g){ setGender(g); toast(g==="f"?"Budeme vás oslovovat v ženském rodě":"Budeme vás oslovovat v mužském rodě"); render(); },
     consentAccept:function(){
       var c=state.consentChecks||{}; if(!(c.help&&c.age&&state.consentGender)) return;
@@ -3176,7 +3514,7 @@
     open:function(key){
       RET=[]; state.menuOpen=false; state.detail=null;
       if(key==="favorites"){ state.page="favorites"; state.section=null; state.fav.tile=null; }
-      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; }
+      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } }
       scrollTop(); render();
     },
     // Přerámování
@@ -3649,7 +3987,7 @@
   // Návraty po skoku do jiné sekce (MC.cross): {snap, entry}; entry = podpis cílové stránky.
   var RET=[];
   function navSig(){ return [state.page,state.section,state.rf.view,state.rf.situation,state.rf.pain,
-    state.detail?state.detail.type+":"+state.detail.id:"",state.fav.tile,state.journey.sectionId,state.contacts.kraj].join("|"); }
+    state.detail?state.detail.type+":"+state.detail.id:"",state.fav.tile,state.journey.sectionId,state.contacts.kraj,state.kurz.b,state.kurz.g].join("|"); }
   function restoreSnap(r){
     var n=r.snap.nav; state.page=n.page; state.section=n.section; state.detail=n.detail; state.rf=n.rf; state.journey=n.journey; state.fav=n.fav;
     state.menuOpen=false; state.swipe.key=null; state.swipe.ids=[]; render();
@@ -3662,6 +4000,8 @@
     if(!state.detail&&state.page==="section"&&CONTENT[state.section]&&state.sec[state.section]&&state.sec[state.section].filterOpen) return function(){ MC.filterShow(state.section); };
     if(state.adminEdit) return function(){ MC.admEditClose(); };
     if(state.nag) return function(){ state.nag=false; render(); };
+    if(state.kurz.v) return function(){ kzVideoClose(); };
+    if(state.kurz.lock) return function(){ MC.kzLock(null); };
     if(atCrossEntry()) return function(){ restoreSnap(RET.pop()); };
     if(state.detail) return function(){ MC.detailBack(); };
     if(state.page==="favorites") return state.fav.tile?function(){ MC.favTile(null); }:function(){ MC.home(); };
@@ -3678,6 +4018,7 @@
       }
       if(state.section==="journey"&&state.journey.sectionId) return function(){ MC.journeyBack(); };
       if(state.section==="contacts"&&state.contacts.kraj) return function(){ MC.ctKrajBack(); };
+      if(state.section==="kurz"&&state.kurz.b) return function(){ MC.kzBack(); };
       return function(){ MC.home(); };
     }
     return null;   // domovská obrazovka (a souhlas) → gesto opouští appku

@@ -130,6 +130,7 @@ Rozcestník tří karet s větou „kdy sem“: **Jádrové pocity** / **Strachy
 - **`cesta_admin.html`** — zastaralý, k přestavbě od základu (viz past č. 1). **Odsunutý do `local/archiv/prototypy/`**, ať neleží vedle živých souborů a nemate.
 
 - **Přihlášení e-mailem a kódem (od 11. 12. 2026, V1)** je v `cesta.html`, ale zapíná ho jen `window.MC_LOGIN`, který vkládá build ostré appky (`local/app/build.sh`, **výslovně `MC_LOGIN=1 sh build.sh`**, výchozí vypnuto). GitHub Pages ho nemají. Na ostré `app.` ho pustit až ve chvíli, kdy SmartEmailing posílá kódy — jinak se do appky nedostane nikdo. Nový stav přihlášení = doplnit do `backTarget()`; pole e-mailu a kódu se při psaní nepřekreslují. Test `local/tests/test_login_ui.js`.
+- **Kurz (od 11. 12. 2026, V1 F4)** taky jen s `MC_LOGIN`: široká dlaždice nad ostatními, sekce `kurz` (`login:true` v `SECTIONS`), `course.json` se bez `MC_LOGIN` nenačítá. Knihovna → balík → skupina → položky, přístup `kzHas` (free nebo balík z `AUTH.bundles`), zámek → `order_url` balíku, návrat z objednávky → `refreshMe()` + toast „Odemčeno“. **Audio** hraje `<audio>` mimo `#mc-root` (lišta `viewPlayer`, Media Session, odkaz po vypršení obnoví sám), **video** je vrstva `#mc-kino` mimo `#mc-root` — iframe uvnitř `#mc-root` by každý render restartoval. Test `local/tests/test_kurz.js`.
 
 Appka stojí na **registru sekcí** — jeden `SECTIONS = [...]` řídí dlaždice, menu (pořadí, linky přes `sep`) i router. Nová sekce = výměna rendereru, obal se nesahá.
 
