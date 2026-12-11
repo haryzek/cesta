@@ -1602,7 +1602,8 @@
     "type": "group",
     "parent": "crs_0003",
     "bundles": [
-      "relax"
+      "relax",
+      "zaklad"
     ],
     "title": "Základní relaxace",
     "sort_order": 1,
@@ -1613,7 +1614,8 @@
     "type": "audio",
     "parent": "crs_0134",
     "bundles": [
-      "relax"
+      "relax",
+      "zaklad"
     ],
     "title": "Jacobsonova progresivní svalová relaxace",
     "duration": 35,
@@ -1625,7 +1627,8 @@
     "type": "audio",
     "parent": "crs_0134",
     "bundles": [
-      "relax"
+      "relax",
+      "zaklad"
     ],
     "title": "Autogenní trénink",
     "duration": 31,
@@ -1637,7 +1640,8 @@
     "type": "audio",
     "parent": "crs_0134",
     "bundles": [
-      "relax"
+      "relax",
+      "zaklad"
     ],
     "title": "Mindfulness meditace",
     "duration": 30,
