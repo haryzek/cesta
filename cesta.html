@@ -999,6 +999,21 @@
   .mc-consent-row[aria-pressed="true"]{ border-color:var(--tone); background:var(--tone-soft); }
   .mc-consent > .mc-fab{ display:block; width:calc(100% - 2 * var(--gutter)); margin:0 var(--gutter); }
   .mc-consent > .mc-fab:disabled{ opacity:.35; cursor:not-allowed; }
+  /* Přihlášení (V1, 11. 12. 2026): stejný rám jako souhlas. 16px písmo v poli = iPhone při ťuknutí nezoomuje. */
+  .mc-login-form{ display:flex; flex-direction:column; gap:12px; padding:8px var(--gutter) 0; }
+  .mc-login-in{ width:100%; box-sizing:border-box; padding:13px 14px; font-family:var(--sans); font-size:16px; color:var(--text);
+    background:var(--field); border:1px solid var(--border); border-radius:12px; outline:none; transition:border-color .15s ease; }
+  .mc-login-in:focus{ border-color:var(--tone); }
+  .mc-login-in::placeholder{ color:var(--muted); }
+  .mc-login-code{ font-family:var(--mono); font-size:24px; letter-spacing:.35em; text-align:center; }
+  .mc-login-form .mc-fab{ width:100%; margin:0; }
+  .mc-login-form .mc-fab:disabled{ opacity:.5; cursor:default; }
+  .mc-login-err{ margin:0; font-family:var(--sans); font-size:14px; line-height:1.45; color:var(--accent); }
+  .mc-login-note{ margin:16px var(--gutter) 0; font-family:var(--sans); font-size:13.5px; line-height:1.5; color:var(--muted); }
+  .mc-login-note a{ color:var(--muted); text-decoration:underline; }
+  .mc-login-links{ display:flex; gap:22px; padding:10px var(--gutter) 0; }
+  .mc-login-link{ padding:6px 0; background:none; border:0; cursor:pointer; font-family:var(--sans); font-size:14.5px; font-weight:700; color:var(--tone); }
+  .mc-login-link:disabled{ color:var(--muted); opacity:.6; cursor:default; }
 
   @keyframes mcIn{ from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:translateY(0);} }
   .mc-in{ animation:mcIn .2s ease forwards; }
@@ -1175,6 +1190,7 @@
 
   var state = {
     page:"home", section:null, menuOpen:false,
+    login:{ step:"email", email:"" },   // přihlášení (jen s window.MC_LOGIN): email | code
     contacts:{ centers:false, kraj:null, chats:false, last:ctKrajSaved() },
     // view: gates | feelings | fears | fearGroup | situation | pains | pain | detail (triplet)
     // origin = view, kam vede Zpět z tripletu (pocity / skupina strachů / situace)
@@ -1831,9 +1847,70 @@
   }
 
 
+  // ---- Přihlášení e-mailem a kódem (V1, 11. 12. 2026). Zapnuté jen tam, kde build nastaví window.MC_LOGIN
+  // (ostrá appka app.stestinaproti.cz, local/app/build.sh); verze na GitHub Pages jede beze změny.
+  // Cesta: Než začnete → Váš e-mail → Zadejte kód → appka. Token v localStorage (mc_auth, do zálohy nejde),
+  // vrátný na /api/ stejného původu. Pole e-mailu a kódu se při psaní nepřekreslují (Android klávesnice).
+  var LOGIN=!!window.MC_LOGIN, AUTH_KEY="mc_auth", PRIVACY_URL="https://stestinaproti.cz/zasady-zpracovani-osobnich-udaju/";
+  var OFFLINE_MSG="Nejde se spojit se serverem. Pro přihlášení potřebujete internet.";
+  var BUNDLE_NAMES={video:"Videolekce",knihy:"E-knihy a audioknihy",relax:"Relaxace a meditace",cvicebnice:"Cvičebnice a pracovní listy",spanek:"Spánek",zaklad:"3 základní relaxace"};
+  function loadAuth(){ try{ return JSON.parse(localStorage.getItem(AUTH_KEY)||"null"); }catch(e){ return null; } }
+  var AUTH=loadAuth();
+  function saveAuth(a){ AUTH=a; try{ if(a) localStorage.setItem(AUTH_KEY,JSON.stringify(a)); else localStorage.removeItem(AUTH_KEY); }catch(e){} }
+  function authed(){ return !LOGIN||!!(AUTH&&AUTH.token); }
+  function api(path,body){
+    var o={method:body?"POST":"GET",headers:{}};
+    if(body){ o.headers["Content-Type"]="application/json"; o.body=JSON.stringify(body); }
+    if(AUTH&&AUTH.token) o.headers.Authorization="Bearer "+AUTH.token;
+    return fetch("/api/"+path,o).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j=j||{}; j._s=r.status; return j; }); });
+  }
+  function bundleNames(bs){
+    bs=bs||[]; if(bs.indexOf("relax")>=0) bs=bs.filter(function(b){ return b!=="zaklad"; });   // 3 základní jsou součástí všech relaxací
+    return bs.map(function(b){ return BUNDLE_NAMES[b]||b; });
+  }
+  function viewLogin(){
+    var L=state.login, err=L.err?'<p class="mc-login-err" role="alert">'+esc(L.err)+'</p>':'';
+    if(L.step==="code"){
+      var wait=Date.now()-(L.sentAt||0)<30000;
+      return '<div class="mc-consent mc-login"><div class="mc-detail-title">Zadejte kód</div>'+
+        '<div class="mc-about mc-consent-text"><p>Poslali jsme ho na <strong>'+esc(L.email)+'</strong>. Platí 15 minut.</p></div>'+
+        '<form class="mc-login-form" onsubmit="MC.loginCode();return false">'+
+        '<input id="mc-login-code" class="mc-login-in mc-login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Kód z e-mailu" value="'+esc(L.code||"")+'">'+err+
+        '<button class="mc-fab" type="submit" '+(L.busy?"disabled":"")+'>'+(L.busy?"Ověřuji…":"Přihlásit")+'</button></form>'+
+        '<p class="mc-login-note">Nepřišel? Podívejte se do spamu.</p>'+
+        '<div class="mc-login-links"><button id="mc-login-resend" class="mc-login-link" '+(wait||L.busy?"disabled":"")+' onclick="MC.loginResend()">Poslat znovu</button>'+
+        '<button class="mc-login-link" onclick="MC.loginFix()">Opravit e-mail</button></div></div>';
+    }
+    return '<div class="mc-consent mc-login"><div class="mc-detail-title">Váš e-mail</div>'+
+      '<div class="mc-about mc-consent-text"><p>Zadáním e-mailu získáte zdarma přístup do appky a přihlásíte se k odběru novinek, ze kterého se můžete kdykoli odhlásit.</p></div>'+
+      '<form class="mc-login-form" onsubmit="MC.loginEmail();return false">'+
+      '<input id="mc-login-email" class="mc-login-in" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Váš e-mail" aria-label="E-mail" value="'+esc(L.email||"")+'">'+err+
+      '<button class="mc-fab" type="submit" '+(L.busy?"disabled":"")+'>'+(L.busy?"Posílám…":"Poslat kód")+'</button></form>'+
+      '<p class="mc-login-note"><a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">Zásady zpracování osobních údajů</a></p></div>';
+  }
+  function loginSend(resend){
+    var L=state.login; L.busy=true; L.err=""; render();
+    api("login/start",{email:L.email}).then(function(j){
+      L.busy=false;
+      if(j.ok){ L.step="code"; L.code=""; L.sentAt=Date.now(); if(resend) toast("Poslali jsme nový kód"); render(); armResend(); }
+      else { L.err=j.error||"Něco se pokazilo. Zkuste to prosím znovu."; render(); }
+    },function(){ L.busy=false; L.err=OFFLINE_MSG; render(); });
+  }
+  // „Poslat znovu“ se odemkne po 30 s přímo v DOM — překreslení by smazalo rozepsaný kód.
+  function armResend(){ setTimeout(function(){ var b=document.getElementById("mc-login-resend"); if(b&&!state.login.busy) b.disabled=false; },30000); }
+  // Po spuštění a v Nastavení: čerstvé balíky a předplatné. 401 = přihlášení vypršelo nebo bylo zrušeno.
+  function refreshMe(){
+    if(!LOGIN||!AUTH||!AUTH.token) return;
+    api("me").then(function(j){
+      if(j._s===401){ saveAuth(null); state.login={step:"email"}; render(); return; }
+      if(j.ok){ AUTH.email=j.email; AUTH.bundles=j.bundles||[]; AUTH.premium=!!j.premium; AUTH.paid_until=j.paid_until||null; AUTH.at=Date.now(); saveAuth(AUTH); if(state.page==="settings") render(); }
+    },function(){});
+  }
+
   function render(){
     var root=document.getElementById("mc-root");
     if(!hasConsent()){ root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewConsent(); return; }
+    if(!authed()){ root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewLogin()+viewToast(); syncBack(); return; }
     // Tón podle otevřené sekce; na home a v detailu se drží tón té sekce,
     // odkud se přišlo. Home sama je neutrální (accent).
     var cur=sectionByKey(state.page==="favorites"?"favorites":state.section);
@@ -3065,6 +3142,29 @@
     menu:function(open){ state.menuOpen=!!open; render(); },
     consentToggle:function(k){ var c=state.consentChecks||(state.consentChecks={}); c[k]=!c[k]; render(); },
     consentGender:function(g){ state.consentGender=g; render(); },
+    loginEmail:function(){
+      var el=document.getElementById("mc-login-email"), L=state.login; L.email=(el&&el.value||"").trim().toLowerCase(); L.err="";
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(L.email)){ L.err="Zkontrolujte prosím e-mail."; render(); return; }
+      loginSend(false);
+    },
+    loginResend:function(){ loginSend(true); },
+    loginFix:function(){ var L=state.login; L.step="email"; L.err=""; L.code=""; render(); },
+    loginCode:function(){
+      var el=document.getElementById("mc-login-code"), L=state.login; L.code=(el&&el.value||"").replace(/\D/g,""); L.err="";
+      if(L.code.length!==6){ L.err="Kód má šest číslic."; render(); return; }
+      L.busy=true; render();
+      api("login/verify",{email:L.email,code:L.code}).then(function(j){
+        L.busy=false;
+        if(j.ok&&j.token){ saveAuth({token:j.token,email:j.email,bundles:j.bundles||[],premium:!!j.premium,paid_until:j.paid_until||null,at:Date.now()}); state.login={step:"email"}; state.page="home"; scrollTop(); render(); }
+        else { L.err=j.error||"Kód nesedí. Zkuste to prosím znovu."; render(); }
+      },function(){ L.busy=false; L.err=OFFLINE_MSG; render(); });
+    },
+    logout:function(){
+      if(!window.confirm("Odhlásit se z appky?\n\nOblíbené a vše uložené v tomto telefonu zůstane. Pro nové přihlášení vám pošleme kód.")) return;
+      api("logout",{}).catch(function(){});
+      saveAuth(null); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
+    },
+    refreshMe:function(){ refreshMe(); },
     setGender:function(g){ setGender(g); toast(g==="f"?"Budeme vás oslovovat v ženském rodě":"Budeme vás oslovovat v mužském rodě"); render(); },
     consentAccept:function(){
       var c=state.consentChecks||{}; if(!(c.help&&c.age&&state.consentGender)) return;
@@ -3245,7 +3345,7 @@
       var o=admOrig(it,e.field); admSetField(e.store,e.id,e.field,o==null?"":String(o)); saveAdmin(true); toast("Vráceno na původní"); render();
     },
     feedback:function(){ state.menuOpen=false; fbGeneral(); render(); },
-    settings:function(){ state.menuOpen=false; state.detail=null; state.page="settings"; state.section=null; scrollTop(); render(); },
+    settings:function(){ state.menuOpen=false; state.detail=null; state.page="settings"; state.section=null; scrollTop(); render(); refreshMe(); },
     backupSave:function(){ backupSave(); },
     backupRestore:function(){ backupRestore(); },
     nagSave:function(){ state.nag=false; backupSave(); },
@@ -3500,7 +3600,16 @@
     var b=loadBackup(), d=daysSince(b.last);
     var h='<button class="mc-back" onclick="MC.home()">← Domů</button>';
     h+='<div class="mc-detail-head"><div class="mc-detail-title">Nastavení</div></div>';
-    h+='<div class="mc-detail-body"><div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
+    h+='<div class="mc-detail-body">';
+    if(LOGIN&&AUTH){
+      var bs=bundleNames(AUTH.bundles);
+      h+='<div class="mc-fav-group mc-set mc-account"><h2>Účet</h2>'+
+        '<p class="mc-adm-note">Přihlášení: <strong>'+esc(AUTH.email||"")+'</strong></p>'+
+        '<p class="mc-adm-note">Kurz: '+(bs.length?esc(bs.join(", ")):'zatím nemáte žádnou část kurzu')+'</p>'+
+        '<p class="mc-adm-note">Předplatné: '+(AUTH.premium&&AUTH.paid_until?'do '+new Date(AUTH.paid_until).toLocaleDateString("cs-CZ"):'nemáte')+'</p>'+
+        '<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.logout()">Odhlásit</button></div></div>';
+    }
+    h+='<div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
     h+='<div class="mc-fav-group mc-set"><h2>Záloha</h2>';
     h+='<p class="mc-adm-note">Oblíbené, přečtené a vaše nastavení jsou uložené jen v tomto telefonu. Když si vymažete data prohlížeče nebo změníte telefon, zmizí. Záloha je malý soubor, který si uložíte jinam — třeba pošlete do mailu nebo na Disk. Obnovit ji jde kdykoli tady.</p>';
     h+='<div class="mc-box"><span class="b-text">'+(b.last?'Poslední záloha: '+(d===0?'dnes':'před '+d+' '+(d===1?'dnem':'dny')):'Zatím žádná záloha')+' · oblíbených: '+favCount()+'</span></div>';
@@ -3548,6 +3657,7 @@
   }
   function atCrossEntry(){ return RET.length&&navSig()===RET[RET.length-1].entry; }
   function backTarget(){
+    if(!authed()) return state.login.step==="code"?function(){ MC.loginFix(); }:null;
     if(state.menuOpen) return function(){ MC.menu(false); };
     if(!state.detail&&state.page==="section"&&CONTENT[state.section]&&state.sec[state.section]&&state.sec[state.section].filterOpen) return function(){ MC.filterShow(state.section); };
     if(state.adminEdit) return function(){ MC.admEditClose(); };
@@ -3595,5 +3705,6 @@
   initBackup();
   initBack();
   load();
+  refreshMe();
 })();
 </script>
