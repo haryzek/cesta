@@ -1060,6 +1060,9 @@
   .mc-prem-page .mc-prem-lock{ margin-top:24px; }
   .mc-prem-lock p strong{ color:var(--text); word-break:break-all; }
   .mc-acc-prem .mc-login-link{ display:inline; padding:0; margin-left:4px; }
+  .mc-prem-cancel .mc-fab{ display:block; width:100%; margin-top:8px; }
+  .mc-prem-cancel .mc-fab.danger{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .mc-prem-page .mc-prem-lock .mc-fab.ghost{ display:block; width:100%; }
   .mc-prem-more .pl-h{ display:flex; align-items:flex-start; gap:8px; font-size:15px; line-height:1.45; color:var(--text); margin-bottom:12px; }
   .mc-prem-more .pl-ic svg{ width:16px; height:16px; display:block; margin-top:2px; color:var(--tone); }
   .mc-prem-more .mc-fab, .mc-swipe-card.prem .mc-fab{ display:block; text-align:center; text-decoration:none; }
@@ -2156,7 +2159,7 @@
       var stopped=AUTH.sub&&AUTH.sub.active===false;
       h+='<div class="mc-prem-lock"><div class="pl-h"><span class="pl-ic">'+IC.star+'</span>Předplatné máte</div><p>'+
         (AUTH.paid_until?(stopped?'Pravidelná platba je zastavená. Všechno máte odemčené do <strong>'+premDate(AUTH.paid_until)+'</strong>, pak appka přejde na verzi zdarma. Nic se vám nesmaže.':'Platí do <strong>'+premDate(AUTH.paid_until)+'</strong> a každý měsíc se samo prodlouží.'):'Všechno máte odemčené.')+
-        '</p></div>';
+        '</p>'+(premCanCancel()?'<button class="mc-fab ghost" onclick="MC.premCancel(true)">Zrušit předplatné</button>':'')+'</div>';
       return h+'</div>';
     }
     var ex=DB.exercises||[], lockedEx=ex.filter(function(e){ return e.tier==="premium"; }).length, pn=DB.premium_n||{};
@@ -2173,6 +2176,31 @@
       '<a class="mc-fab" href="'+esc(u)+'" target="_blank" rel="noopener" onclick="MC.premOrdered()">Předplatit ›</a>';
     else h+='<p class="pl-soon">Předplatné se právě připravuje.</p>';
     return h+'</div></div>';
+  }
+  // Zrušení předplatného (F6 krok 4): Účet / stránka Předplatné → potvrzení → vrátný zastaví pravidelnou platbu
+  // ve FAPI (/api/premium/cancel). Zaplacené období doběhne, nic se nesmaže.
+  function premCanCancel(){ return hasPremium()&&!!(AUTH.sub&&AUTH.sub.active); }
+  function viewPremCancel(){
+    var c=state.premCancel, until=AUTH&&AUTH.paid_until?premDate(AUTH.paid_until):"";
+    var h='<div class="mc-modal-backdrop" onclick="MC.premCancel(false)"></div><div class="mc-modal mc-prem-cancel" role="dialog" aria-modal="true">'+
+      '<h2>Zrušit předplatné?</h2>'+
+      '<p>Další platby se už nestrhnou. Všechno máte odemčené'+(until?' do <strong>'+until+'</strong>':' do konce zaplaceného měsíce')+', pak appka přejde na verzi zdarma. Oblíbené ani deník se nesmažou.</p>'+
+      (c.err?'<p class="mc-login-err" role="alert">'+esc(c.err)+'</p>':'')+
+      '<button class="mc-fab danger" '+(c.busy?"disabled ":"")+'onclick="MC.premCancelGo()">'+(c.busy?"Ruším…":"Zrušit předplatné")+'</button>'+
+      '<button class="mc-fab ghost" '+(c.busy?"disabled ":"")+'onclick="MC.premCancel(false)">Ponechat</button></div>';
+    return h;
+  }
+  function premCancelGo(){
+    var c=state.premCancel; if(!c||c.busy) return;
+    c.busy=true; c.err=""; render();
+    api("premium/cancel",{}).then(function(j){
+      c.busy=false;
+      if(j.sub!==undefined){ AUTH.sub=j.sub||null; if(j.paid_until!==undefined) AUTH.paid_until=j.paid_until; AUTH.premium=!!j.premium; saveAuth(AUTH); }
+      if(j.ok){ state.premCancel=null; toast("Předplatné je zrušené"+(AUTH.paid_until?", platí do "+premDate(AUTH.paid_until):"")); render(); }
+      else if(j._s===404){ state.premCancel=null; toast("Pravidelná platba už neběží"); render(); }
+      else if(j._s===401){ state.premCancel=null; refreshMe(); }
+      else { c.err=j.error||"Zrušení se teď nepodařilo. Zkuste to prosím za chvíli znovu."; render(); }
+    },function(){ c.busy=false; c.err="Nejde se spojit se serverem. Pro zrušení potřebujete internet."; render(); });
   }
   function viewExLocked(title,sec,item){
     var h='<button class="mc-back" onclick="MC.detailBack()">← Zpět</button>';
@@ -2679,6 +2707,7 @@
     if(state.menuOpen) h+=viewMenu();
     if(state.nag&&!state.detail&&state.page==="home") h+=viewNag();
     if(state.kurz.lock) h+=viewKzLock();
+    if(state.premCancel) h+=viewPremCancel();
     if(state.prog.entry) h+=viewRelaxEntry();
     h+=viewPlayer(); setStill(root,"data-player",!!PL.id);
     h+=viewToast();
@@ -3951,6 +3980,8 @@
     kzLock:function(id){ state.kurz.lock=id; render(); },
     kzOrdered:function(){ state.kurz.pending=true; state.kurz.lock=null; setTimeout(render,0); },
     premOrdered:function(){ state.premPending=true; },
+    premCancel:function(on){ state.premCancel=on?{busy:false,err:""}:null; render(); },
+    premCancelGo:function(){ premCancelGo(); },
     kzVideoClose:function(){ kzVideoClose(); },
     plToggle:function(){ plToggle(); },
     plClose:function(){ plClose(); },
@@ -4399,7 +4430,8 @@
         '<p class="mc-adm-note">Přihlášení: <strong>'+esc(AUTH.email||"")+'</strong></p>'+
         '<p class="mc-adm-note">Kurz: '+(bs.length?esc(bs.join(", ")):'zatím nemáte žádnou část kurzu')+'</p>'+
         '<p class="mc-adm-note mc-acc-prem">Předplatné: '+(hasPremium()?(AUTH.paid_until?(AUTH.sub&&AUTH.sub.active===false?'zrušeno, platí do ':'do ')+premDate(AUTH.paid_until):'máte'):'nemáte')+
-          ' <button class="mc-login-link" onclick="MC.cross(\'open\',\'premium\')">'+(hasPremium()?'Podrobnosti ›':'Předplatit ›')+'</button></p>'+
+          ' <button class="mc-login-link" onclick="MC.cross(\'open\',\'premium\')">'+(hasPremium()?'Podrobnosti ›':'Předplatit ›')+'</button>'+
+          (premCanCancel()?' · <button class="mc-login-link mc-acc-cancel" onclick="MC.premCancel(true)">Zrušit</button>':'')+'</p>'+
         '<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.logout()">Odhlásit</button></div></div>';
     }
     h+='<div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
@@ -4458,6 +4490,7 @@
     if(state.kurz.v) return function(){ kzVideoClose(); };
     if(state.prog.entry) return function(){ MC.relaxClose(); };
     if(state.kurz.lock) return function(){ MC.kzLock(null); };
+    if(state.premCancel) return function(){ if(!state.premCancel.busy) MC.premCancel(false); };
     if(atCrossEntry()) return function(){ restoreSnap(RET.pop()); };
     if(state.detail) return function(){ MC.detailBack(); };
     if(state.page==="favorites") return state.fav.tile?function(){ MC.favTile(null); }:function(){ MC.home(); };
