@@ -1051,7 +1051,11 @@
   .mc-prem-lock .pl-ic svg{ width:18px; height:18px; display:block; color:var(--tone); }
   .mc-prem-lock p{ font-size:14.5px; line-height:1.5; color:var(--soft); margin:0 0 12px; }
   .mc-prem-lock .mc-fab{ display:block; text-align:center; text-decoration:none; }
-  .mc-prem-lock .pl-soon{ margin:0; font-style:italic; }
+  .mc-prem-lock .pl-soon, .mc-prem-more .pl-soon, .mc-swipe-card.prem .pl-soon{ margin:0; font-style:italic; color:var(--soft); }
+  .mc-prem-more{ display:block; }
+  .mc-prem-more .pl-h{ display:flex; align-items:flex-start; gap:8px; font-size:15px; line-height:1.45; color:var(--text); margin-bottom:12px; }
+  .mc-prem-more .pl-ic svg{ width:16px; height:16px; display:block; margin-top:2px; color:var(--tone); }
+  .mc-prem-more .mc-fab, .mc-swipe-card.prem .mc-fab{ display:block; text-align:center; text-decoration:none; }
   .kz-offer{ margin:18px var(--gutter) 0; padding:16px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
   .kz-offer p{ font-size:14.5px; line-height:1.5; color:var(--soft); margin:0 0 12px; }
   .kz-offer .mc-fab, .mc-modal a.mc-fab{ display:block; text-align:center; text-decoration:none; }
@@ -1333,6 +1337,7 @@
   function sectionByKey(k){ for(var i=0;i<SECTIONS.length;i++){ if(SECTIONS[i].key===k) return SECTIONS[i]; } return null; }
 
   // ===================== STAV =====================
+  var clusterPremN={};   // cluster_id → {R,Q,A} v předplatném (premium_n, jen data ostré appky)
   var DB=null, clusterName={}, clusterSort={}, byCluster={}, itemIndex={}, contentClusters=[];
   var flat={};  // dataKey -> [items sorted by sort_order]
   var bySection={}, byChain={};  // section_id / chain_id -> [cvičení] (sort_order / chain_order)
@@ -1657,7 +1662,7 @@
   }
   function setGender(g){ USER.profile=USER.profile||{}; USER.profile.gender=g; saveUser(); applyGender(); }
   function prepare(){
-    DB.clusters.forEach(function(c){ clusterName[c.id]=c.name; clusterSort[c.id]=c.sort_order; });
+    DB.clusters.forEach(function(c){ clusterName[c.id]=c.name; clusterSort[c.id]=c.sort_order; clusterPremN[c.id]=c.premium_n||null; });
     TYPES.forEach(function(t){
       byCluster[t.key]={}; itemIndex[t.key]={};
       (DB[t.key]||[]).forEach(function(it){
@@ -2115,6 +2120,28 @@
       '<p>'+what+' Předplatné odemkne všechna cvičení a celé přerámování. 99 Kč měsíčně, zrušit jde kdykoli.</p>'+
       (u?'<a class="mc-fab" href="'+esc(u)+'" target="_blank" rel="noopener" onclick="MC.premOrdered()">Předplatit ›</a>':'<p class="pl-soon">Předplatné se právě připravuje.</p>')+'</div>';
   }
+  // Karta „Dalších N … je v předplatném“ (3c): jedna na proud / seznam, za free částí. Jen přihlášený bez předplatného.
+  var PREM_FORMS={ reframings:["přerámování","přerámování","přerámování"], questions_rf:["otázka","otázky","otázek"], actions:["úkol","úkoly","úkolů"],
+    hlasky:["hláška","hlášky","hlášek"], sitref:["věta","věty","vět"], questions:["otázka","otázky","otázek"], inspirations:["citát","citáty","citátů"] };
+  function premMoreText(n,kind,tail){
+    var f=PREM_FORMS[kind]||["","",""], i=n===1?0:n<5?1:2;
+    return (n<5?"Další ":"Dalších ")+n+" "+f[i]+(tail?" "+tail:"")+(n===1?" je":n<5?" jsou":" je")+" v předplatném.";
+  }
+  function premCta(){
+    var u=premOrderUrl();
+    return u?'<a class="mc-fab" href="'+esc(u)+'" target="_blank" rel="noopener" onclick="MC.premOrdered()">Předplatit ›</a>':'<p class="pl-soon">Předplatné se právě připravuje.</p>';
+  }
+  function premMore(n,kind,tail,asCard){
+    if(!LOGIN||hasPremium()||!(n>0)) return "";
+    var t=premMoreText(n,kind,tail);
+    if(asCard) return '<div class="mc-swipe-card break prem"><div class="sc-body"><div class="sc-text lg">'+esc(t)+'</div><div class="sc-actions col">'+premCta()+'</div></div></div>';
+    return '<li class="mc-card mc-prem-more"><div class="pl-h"><span class="pl-ic">'+IC.lock+'</span>'+esc(t)+'</div>'+premCta()+'</li>';
+  }
+  var RF_PREM_KEY={ reframings:"R", questions_rf:"Q", actions:"A" };
+  function premNClusters(type,cids){
+    var n=0; cids.forEach(function(c){ var x=clusterPremN[c]; if(x) n+=x[RF_PREM_KEY[type]]||0; }); return n;
+  }
+  var SWIPE_PREM="";   // karta předplatného na konec proudu (nastaví volající jako SWIPE_NEXT)
   function viewExLocked(title,sec,item){
     var h='<button class="mc-back" onclick="MC.detailBack()">← Zpět</button>';
     h+='<div class="mc-detail-head"><div class="mc-detail-title">'+esc(title)+'</div></div>';
@@ -2840,7 +2867,7 @@
       var refs=alive("situations",(s.reframings||[]).map(function(r){ return itemIndex.sitref[r.id]; }));
       h+='<ul class="mc-cards">';
       refs.forEach(function(r){ h+='<li class="mc-card mc-in">'+admText("situations",r.id,r.text,"mc-card-text")+adminBar("situations",r.id)+heartBtn("situations",r.id,isFav("situations",r.id))+'</li>'; });
-      h+='</ul>';
+      h+=premMore(s.premium_n,"sitref","k tomuhle strachu")+'</ul>';
     }
     if(s.mark==="K") return h;
     var cids=situationFeelings(s);
@@ -2884,9 +2911,10 @@
     var ti=TYPES.map(function(t){ return t.key; }).indexOf(rf.activeType), nx=TYPES[ti+1]||null;
     SWIPE_NEXT=nx?{key:nx.key,label:nx.label}:null;
     var items=swipeItems(store,rfKey,all);
+    SWIPE_PREM=premMore(premNClusters(rf.activeType,cids),rf.activeType,cids.length>1?"k vybraným pocitům":"k tomuto pocitu",true);
     if(!items.length) h+=alertBoxes(cids)+(USER.onlyNew?allSeen():'<div class="mc-empty">Nic tu není.</div>')+(nx?'<div class="mc-fab-wrap static"><button class="mc-fab" onclick="MC.rfType(\''+nx.key+'\')">Pokračovat na '+nx.label+' ›</button></div>':'');
     else h+=swipeView(store,rfKey,items,metaFn,function(it){ return (rf.detailTitle?rf.detailTitle+" → ":"")+(clusterName[it.cluster_id]||""); },softCutOf(),preCards(cids,true));
-    h+=swipeFoot(unseenCount(store,all))+'</div>'; SWIPE_NEXT=null; return h;
+    h+=swipeFoot(unseenCount(store,all))+'</div>'; SWIPE_NEXT=null; SWIPE_PREM=""; return h;
   }
   var SWIPE_NEXT=null;
   // Bolístky po kategoriích (25. 11. 2026, jako Strachy): kategorie s počty → bolístky kategorie → hlášky.
@@ -2931,7 +2959,7 @@
       var itemsS=swipeItems("pains","pain:"+p.id,allS), underS=(p.cluster_ids&&p.cluster_ids.length)?feelingPicker("Co může být pod tím?","Za bolístkou může být hlubší pocit. Pokud některý sedí, vyberte ho a podívejte se na něj jinak.",p.cluster_ids,rf.painSel||{},"rfPainToggle","rfPainOpen"):"";
       h+='<div class="mc-folder">'+folderTabs([{key:"pains",label:"Hlášky"}],"pains",null,["rfPainBack()","Bolístky"]);
       if(!itemsS.length) h+=alertBoxes([p.id])+(USER.onlyNew?allSeen():'<div class="mc-empty">Nic tu není.</div>');
-      else h+=swipeView("pains","pain:"+p.id,itemsS,function(){ return esc(cutText(p.text,70)); },function(){ return p.text; },0,preCards([p.id]));
+      else { SWIPE_PREM=premMore(p.premium_n,"hlasky","k téhle bolístce",true); h+=swipeView("pains","pain:"+p.id,itemsS,function(){ return esc(cutText(p.text,70)); },function(){ return p.text; },0,preCards([p.id])); SWIPE_PREM=""; }
       return h+swipeFoot(unseenCount("pains",allS))+'</div>'+underS;
     }
     h+=alertBoxes([p.id]);
@@ -2942,11 +2970,11 @@
     // Jádrové pocity pod bolístkou (od 18. 11. 2026) — jen kde je vazba jasná (cluster_ids v datech), měkčí titulek než u strachů.
     var under=(p.cluster_ids&&p.cluster_ids.length)?feelingPicker("Co může být pod tím?","Za bolístkou může být hlubší pocit. Pokud některý sedí, vyberte ho a podívejte se na něj jinak.",p.cluster_ids,rf.painSel||{},"rfPainToggle","rfPainOpen"):"";
     h+='<div class="mc-tools">'+viewToggle()+'</div>';
-    if(viewMode()==="swipe") return h+swipeView("pains","pain:"+p.id,swipeItems("pains","pain:"+p.id,all),null,function(){ return p.text; })+under;
+    if(viewMode()==="swipe"){ SWIPE_PREM=premMore(p.premium_n,"hlasky","k téhle bolístce",true); h+=swipeView("pains","pain:"+p.id,swipeItems("pains","pain:"+p.id,all),null,function(){ return p.text; }); SWIPE_PREM=""; return h+under; }
     if(!list.length) return h+'<div class="mc-empty">Nic tu není.</div>'+under;
     h+='<ul class="mc-cards">';
     list.forEach(function(x){ h+='<li class="mc-card mc-in">'+admText("pains",x.id,x.text,"mc-card-text")+adminBar("pains",x.id)+heartBtn("pains",x.id,isFav("pains",x.id))+'</li>'; });
-    return h+'</ul>'+under;
+    return h+premMore(p.premium_n,"hlasky","k téhle bolístce")+'</ul>'+under;
   }
 
   function viewRfFeelings(){
@@ -2987,7 +3015,8 @@
     TYPES.forEach(function(t){ h+='<button class="'+(rf.activeType===t.key?"active":"")+'" onclick="MC.rfType(\''+t.key+'\')">'+t.label+'</button>'; });
     h+=viewToggle()+'</div>';
     var rfKey="rf:"+rf.activeType+":"+rf.detailClusters.map(function(c){return c.cluster_id;}).join(",");
-    if(viewMode()==="swipe") return h+swipeView(store,rfKey,swipeItems(store,rfKey,all),metaFn,function(it){ return (rf.detailTitle?rf.detailTitle+" → ":"")+(clusterName[it.cluster_id]||""); },softCutOf());
+    var pmN=premNClusters(rf.activeType,cids), pmTail=cids.length>1?"k vybraným pocitům":"k tomuto pocitu";
+    if(viewMode()==="swipe"){ SWIPE_PREM=premMore(pmN,rf.activeType,pmTail,true); h+=swipeView(store,rfKey,swipeItems(store,rfKey,all),metaFn,function(it){ return (rf.detailTitle?rf.detailTitle+" → ":"")+(clusterName[it.cluster_id]||""); },softCutOf()); SWIPE_PREM=""; return h; }
     if(!list.length) return h+'<div class="mc-empty">Nic tu není.</div>';
     var sc=softCutOf(), softHere=sc&&!rf.softOpen[rfKey]&&list.length>sc;
     var shown=list.slice(0,softHere?sc:rf.pageLimit);
@@ -2999,6 +3028,7 @@
       h+=adminBar(store,it.id)+heartBtn(store,it.id,on)+'</li>';
     });
     if(softHere) h+=softBreakHtml(false);
+    else if(list.length<=rf.pageLimit) h+=premMore(pmN,rf.activeType,pmTail);
     h+='</ul>';
     if(!softHere&&list.length>rf.pageLimit) h+='<button class="mc-more-page" onclick="MC.rfMore()">Dalších '+Math.min(50,list.length-rf.pageLimit)+'</button>';
     return h;
@@ -3155,12 +3185,14 @@
       if(!all.length) return h+'<div class="mc-empty">Nic neodpovídá filtru.</div>';
       h='<div class="mc-folder mc-qfold">'+h;   // hlavička uvnitř bloku, ať blok i s ní vyplní okno
       // Autor citátu vpravo dole (jako pocit u přerámování) — na kartě jen text a srdíčko.
-      return h+swipeView(cfg.store,qKey,swipeItems(cfg.store,qKey,all),function(it){ return it.author?esc(it.author):""; },function(it){ return it.author||""; },0,secTutorDone(key)?"":quoteTutorCard(key))+swipeFoot(unseenCount(cfg.store,all))+'</div>';
+      SWIPE_PREM=premMore(DB.premium_n&&DB.premium_n[key],key,"",true);
+      h+=swipeView(cfg.store,qKey,swipeItems(cfg.store,qKey,all),function(it){ return it.author?esc(it.author):""; },function(it){ return it.author||""; },0,secTutorDone(key)?"":quoteTutorCard(key));
+      SWIPE_PREM=""; return h+swipeFoot(unseenCount(cfg.store,all))+'</div>';
     }
     h+='<ul class="mc-cards">';
     if(!all.length) h+='<div class="mc-empty">Nic neodpovídá filtru.</div>';
     else all.forEach(function(it){ h+=quoteCard(cfg,it); });
-    return h+'</ul>';
+    return h+premMore(DB.premium_n&&DB.premium_n[key],key,"")+'</ul>';
   }
 
   // Filtr na dva kroky (od 24. 11. 2026, Bob): panel přes celou obrazovku — nahoře Filtr a křížek,
@@ -3779,6 +3811,7 @@
       else if((i+1)%SWIPE_BREAK===0 && i<list.length-1) h+='<div class="mc-swipe-card break"><div class="sc-body"><div class="sc-text lg">Stačí pro dnes?</div><div class="sc-actions"><button class="mc-fab ghost" onclick="MC.swipeClose()">Zavřít</button><button class="mc-fab" onclick="MC.swipeNext()">Ještě pár</button></div></div></div>';
     });
     var nxt=SWIPE_NEXT;
+    if(!SWIPE_FAV) h+=SWIPE_PREM;
     if(SWIPE_FAV){ h+='<div class="mc-swipe-card break end"><div class="sc-body"><div class="sc-text lg">To je všechno.</div><div class="sc-actions col"><div class="sc-act-row"><button class="mc-fab ghost" onclick="MC.swipeClose()">Zavřít</button></div></div></div></div>'; return h+'</div></div>'; }
     // Konec: při „Jen nové“ nabídnout zopakování (přepne na všechno, zamíchaně) — opakování je dobrá věc, ne prázdný stav.
     h+='<div class="mc-swipe-card break end"><div class="sc-body"><div class="sc-text lg">'+(USER.onlyNew?"Viděli jste všechno.":"To je všechno.")+'</div><div class="sc-actions col">'+
