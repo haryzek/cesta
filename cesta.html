@@ -1194,8 +1194,10 @@
     tag_groups:"tag_groups.json",  // {tag: skupina}, generuje local/data_wip/build_tag_groups.py ze slovníku
     contacts:"contacts.json",      // Důležité kontakty (26. 11. 2026), build local/kontakty/build_contacts.py
     course:"course.json",          // katalog kurzu (V1); načítá se jen s window.MC_LOGIN (viz load)
-    paths:"paths.json"             // program Zklidnění úzkosti (V1 F5), build local/program/build_program.py; jen s MC_LOGIN
+    paths:"paths.json",            // program Zklidnění úzkosti (V1 F5), build local/program/build_program.py; jen s MC_LOGIN
+    premium_n:"premium_n.json"     // počty v předplatném (V1 F6, local/app/tools/split_tiers.py); jen s MC_LOGIN, smí chybět
   };
+  var LOGIN_ONLY={ course:1, paths:1, premium_n:1 }, OPTIONAL={ premium_n:1 };
   // Náročnost cvičení → tón pilulky (viz .mc-diff)
   var DIFF_CLASS = { "nízká":"low", "střední":"mid", "vysoká":"high" };
 
@@ -1592,12 +1594,16 @@
     if(r.headers.get("X-MC-Source")==="cache") DATA_INFO.cache=true;
   }
   function load(){
-    var keys=Object.keys(FILES).filter(function(k){ return (k!=="course"&&k!=="paths")||LOGIN; });
+    var keys=Object.keys(FILES).filter(function(k){ return !LOGIN_ONLY[k]||LOGIN; });
     Promise.all(keys.map(function(k){
-      return fetch(MC_BASE+FILES[k],{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(FILES[k]+" → HTTP "+r.status); noteData(r); return r.json(); });
-    })).then(function(arrs){
+      var f=fetch(MC_BASE+FILES[k],{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(FILES[k]+" → HTTP "+r.status); noteData(r); return r.json(); });
+      return OPTIONAL[k]?f.catch(function(){ return null; }):f;
+    }).concat([LOGIN&&hasPremium()?premCacheGet():null])).then(function(arrs){
       DB={}; keys.forEach(function(k,i){ DB[k]=arrs[i]; });
+      // Předplatné (V1 F6): veřejná data si drží čistou kopii, prémiový balík se vmíchává do kopie (rebuildDB).
+      if(LOGIN){ PUB=JSON.parse(JSON.stringify(DB)); PREM=arrs[keys.length]||null; if(PREM) mergePremium(DB,PREM); }
       prepare(); restoreSel(); render();
+      if(ME_DONE) syncPremium();
     }).catch(showError);
   }
 
@@ -2047,15 +2053,83 @@
   function refreshMe(){
     if(!LOGIN||!AUTH||!AUTH.token) return;
     api("me").then(function(j){
-      if(j._s===401){ saveAuth(null); state.login={step:"email"}; render(); return; }
+      if(j._s===401){ saveAuth(null); premOff(); state.login={step:"email"}; render(); return; }
       if(j.ok){
         var before=AUTH.bundles||[], fresh=(j.bundles||[]).filter(function(b){ return before.indexOf(b)<0; });
-        AUTH.email=j.email; AUTH.bundles=j.bundles||[]; AUTH.premium=!!j.premium; AUTH.paid_until=j.paid_until||null; AUTH.at=Date.now(); saveAuth(AUTH);
+        AUTH.email=j.email; AUTH.bundles=j.bundles||[]; AUTH.premium=!!j.premium; AUTH.paid_until=j.paid_until||null; AUTH.sub=j.sub||null; AUTH.at=Date.now(); saveAuth(AUTH);
+        ME_DONE=true; syncPremium();
         // Po nákupu (návrat z objednávky) se balík odemkne sám — řekneme to nahlas.
         if(fresh.length&&bundleNames(fresh).length){ state.kurz.pending=false; toast("Odemčeno: "+bundleNames(fresh).join(", ")); render(); }
         else if(state.page==="settings"||state.section==="kurz"||state.section==="program") render();
       }
     },function(){});
+  }
+
+  // ===================== PŘEDPLATNÉ (V1 F6, 14. 12. 2026) =====================
+  // Jen s window.MC_LOGIN. Veřejná data na app. nesou jen free část (local/app/tools/split_tiers.py, zásoba pod
+  // řezem tam není vůbec); předplatitel dostane prémiový balík od vrátného (/api/premium/data, ETag → 304) a appka
+  // ho vmíchá do kopie veřejných dat (PUB). Offline z cache „premium-offline“ — ne „mc-…“, ty SW při aktualizaci maže.
+  // Konec předplatného (refreshMe), odhlášení nebo 401: cache pryč, data zpátky na free, překreslit.
+  var PREM_CACHE="premium-offline", PREM_REQ="/premium-data", PUB=null, PREM=null, PREM_ETAG="", ME_DONE=false;
+  var PREM_KEYS={ reframings:"reframings", reframing_questions:"questions_rf", reframing_actions:"actions", questions:"questions", inspirations:"inspirations" };
+  function hasPremium(){ return LOGIN&&!!(AUTH&&AUTH.token&&AUTH.premium)&&(!AUTH.paid_until||AUTH.paid_until>Date.now()); }
+  function mergePremium(db,P){
+    Object.keys(PREM_KEYS).forEach(function(k){
+      var dk=PREM_KEYS[k], have={}; db[dk]=db[dk]||[];
+      db[dk].forEach(function(x){ have[x.id]=1; });
+      (P[k]||[]).forEach(function(x){ if(!have[x.id]) db[dk].push(x); });
+    });
+    // Hlášky pod bolístkou a věty pod strachem: za free část, ve stejném pořadí jako ve zdroji.
+    [["pains","hlasky","hlasky"],["situations","situations","reframings"]].forEach(function(a){
+      var src=P[a[1]]||{};
+      (db[a[0]]||[]).forEach(function(it){
+        var add=src[it.id]; if(!add) return;
+        var have={}; it[a[2]]=it[a[2]]||[]; it[a[2]].forEach(function(x){ have[x.id]=1; });
+        add.forEach(function(x){ if(!have[x.id]) it[a[2]].push(x); });
+      });
+    });
+    // Cvičení: výloha dostane zpátky postup, deník a přílohy.
+    var ex=P.exercises||{};
+    (db.exercises||[]).forEach(function(e){ var f=ex[e.id]; if(f) Object.keys(f).forEach(function(k){ e[k]=f[k]; }); });
+  }
+  function rebuildDB(){
+    if(!PUB) return;
+    DB=JSON.parse(JSON.stringify(PUB));
+    if(PREM&&hasPremium()) mergePremium(DB,PREM);
+    prepare();
+  }
+  function premCacheGet(){
+    if(!window.caches) return Promise.resolve(null);
+    return caches.open(PREM_CACHE).then(function(c){ return c.match(PREM_REQ); }).then(function(r){
+      if(!r) return null; PREM_ETAG=r.headers.get("ETag")||""; return r.json();
+    }).catch(function(){ return null; });
+  }
+  function premCachePut(text,etag){
+    if(!window.caches) return;
+    caches.open(PREM_CACHE).then(function(c){ return c.put(PREM_REQ,new Response(text,{ headers:{ "Content-Type":"application/json", "ETag":etag||"" } })); }).catch(function(){});
+  }
+  // Bez předplatného: zahodit balík i cache; vrací true, když se data změnila (je co překreslit).
+  function premOff(){
+    var had=!!PREM; PREM=null; PREM_ETAG="";
+    if(window.caches) caches.delete(PREM_CACHE).catch(function(){});
+    if(had) rebuildDB();
+    return had;
+  }
+  function syncPremium(){
+    if(!LOGIN||!PUB) return;
+    if(!hasPremium()){ if(premOff()) render(); return; }
+    var o={ headers:{ Authorization:"Bearer "+AUTH.token } };
+    if(PREM&&PREM_ETAG) o.headers["If-None-Match"]=PREM_ETAG;
+    fetch("/api/premium/data",o).then(function(r){
+      if(r.status===304) return;
+      if(r.status===401||r.status===403){ if(premOff()) render(); return; }
+      if(!r.ok) return;   // výpadek vrátného: jede se dál z cache
+      var et=(r.headers&&r.headers.get("ETag"))||"";
+      return r.text().then(function(t){
+        var P=JSON.parse(t); if(!P||P.premium!==true) return;
+        PREM=P; PREM_ETAG=et; premCachePut(t,et); rebuildDB(); render();
+      });
+    }).catch(function(){});
   }
 
   // ===================== PROGRAM ZKLIDNĚNÍ ÚZKOSTI (V1 F5, 11. 12. 2026) =====================
@@ -3712,6 +3786,7 @@
 
   // ===================== HANDLERY =====================
   window.MC = {
+    _db:function(){ return DB; },   // jen pro headless testy (local/tests), čtení
     menu:function(open){ state.menuOpen=!!open; render(); },
     consentToggle:function(k){ var c=state.consentChecks||(state.consentChecks={}); c[k]=!c[k]; render(); },
     consentGender:function(g){ state.consentGender=g; render(); },
@@ -3736,7 +3811,7 @@
       if(!window.confirm("Odhlásit se z appky?\n\nOblíbené a vše uložené v tomto telefonu zůstane. Pro nové přihlášení vám pošleme kód.")) return;
       api("logout",{}).catch(function(){});
       if(PL.id) plClose(); if(state.kurz.v) kzVideoClose(); state.kurz={ b:null, g:null, lock:null, v:null, pending:false };
-      saveAuth(null); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
+      saveAuth(null); premOff(); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
     },
     refreshMe:function(){ refreshMe(); },
     // Program (V1 F5)
