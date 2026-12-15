@@ -2150,7 +2150,15 @@
     var n=0; cids.forEach(function(c){ var x=clusterPremN[c]; if(x) n+=x[RF_PREM_KEY[type]]||0; }); return n;
   }
   var SWIPE_PREM="";   // karta předplatného na konec proudu (nastaví volající jako SWIPE_NEXT)
-  function premDate(ms){ return new Date(ms).toLocaleDateString("cs-CZ"); }
+  // Konec předplatného → poslední CELÝ platný den v českém čase (nezávisle na pásmu telefonu).
+  // Vrátný drží konec jako okamžik (ruční: 23:59:59 UTC = v Praze už další den 0:59/1:59; placené: zaplaceno + měsíc + rezerva).
+  // Den D platí celý, když konec >= začátek dne D+1 v Praze → datum v Praze (konec + 1 s) mínus jeden den.
+  function premDate(ms){
+    var p={}; new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Prague",year:"numeric",month:"numeric",day:"numeric"})
+      .formatToParts(new Date(ms+1000)).forEach(function(x){ p[x.type]=x.value; });
+    var d=new Date(Date.UTC(+p.year,+p.month-1,+p.day-1));
+    return d.getUTCDate()+". "+(d.getUTCMonth()+1)+". "+d.getUTCFullYear();
+  }
   // Stránka Předplatné: s předplatným stav (do kdy, zastavená platba), bez něj co dostanu, cena, e-mail a formulář.
   // Počty se berou z dat, ať nelžou, když se řez v tiers.json změní. Zrušení přijde v kroku 4.
   function viewPremium(){
