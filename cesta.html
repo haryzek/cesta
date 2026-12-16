@@ -1054,6 +1054,11 @@
   .mc-prem-lock .pl-soon, .mc-prem-more .pl-soon, .mc-swipe-card.prem .pl-soon{ margin:0; font-style:italic; color:var(--soft); }
   .mc-prem-more{ display:block; }
   .mc-prem-page .pp-h{ margin:22px var(--gutter) 8px; font-family:var(--serif); font-variation-settings:'opsz' 24; font-weight:600; font-size:18px; color:var(--tone); }
+  .mc-withdraw{ margin:14px 0 4px; font-size:13px; line-height:1.45; color:var(--soft); }
+  .mc-withdraw a{ color:var(--soft); text-decoration:underline; text-underline-offset:2px; font-weight:600; }
+  .mc-withdraw .wd-note{ display:block; margin-top:2px; }
+  .mc-prem-page .mc-withdraw{ margin:26px var(--gutter) 8px; }
+  .mc-account .mc-withdraw{ margin:14px var(--gutter) 0; }
   .mc-prem-page .pp-list{ margin:0 var(--gutter); padding-left:20px; }
   .mc-prem-page .pp-list li{ font-size:15px; line-height:1.5; color:var(--text); margin:4px 0; }
   .mc-prem-page .pp-p{ margin:0 var(--gutter); font-size:15px; line-height:1.5; color:var(--soft); }
@@ -2175,7 +2180,7 @@
       h+='<div class="mc-prem-lock"><div class="pl-h"><span class="pl-ic">'+IC.star+'</span>Předplatné máte</div><p>'+
         (AUTH.paid_until?(stopped?'Pravidelná platba je zastavená. Všechno máte odemčené do <strong>'+premUntil()+'</strong>, pak appka přejde na verzi zdarma. Nic se vám nesmaže.':'Platí do <strong>'+premUntil()+'</strong> a každý měsíc se samo prodlouží.'):'Všechno máte odemčené.')+
         '</p>'+(premCanCancel()?'<button class="mc-fab ghost" onclick="MC.premCancel(true)">Zrušit předplatné</button>':'')+'</div>';
-      return h+'</div>';
+      return h+withdrawLink('Do 14 dnů od nákupu. Předplatné můžete kdykoli zrušit tlačítkem výše.')+'</div>';
     }
     var ex=DB.exercises||[], lockedEx=ex.filter(function(e){ return e.tier==="premium"; }).length, pn=DB.premium_n||{};
     var cl=Object.keys(clusterPremN).map(function(k){ return clusterPremN[k]; }).filter(Boolean)[0];
@@ -2190,7 +2195,14 @@
     if(u) h+='<p>Objednejte s e-mailem <strong>'+esc((AUTH&&AUTH.email)||"")+'</strong>, se kterým jste tu přihlášení. Jinak se předplatné k vašemu účtu nepřipojí.</p>'+
       '<a class="mc-fab" href="'+esc(u)+'" target="_blank" rel="noopener" onclick="MC.premOrdered()">Předplatit ›</a>';
     else h+='<p class="pl-soon">Předplatné se právě připravuje.</p>';
-    return h+'</div></div>';
+    return h+'</div>'+withdrawLink('Do 14 dnů od nákupu.')+'</div>';
+  }
+  // Odstoupení od smlouvy (zákon 159/2026 Sb., od 1. 1. 2027): trvale viditelný odkaz na veřejný formulář FAPI
+  // (dvoukrokový, potvrzení e-mailem). Jen s MC_LOGIN (Účet a stránka Předplatné). Externí okno, gesto zpět se nemění.
+  var WITHDRAW_URL="https://form.fapi.cz/order-withdrawal/MTIwNjU7MjAyMC0wMi0xOQ==";
+  function withdrawLink(note){
+    return '<p class="mc-withdraw"><a href="'+WITHDRAW_URL+'" target="_blank" rel="noopener">Odstoupit od smlouvy ›</a>'+
+      (note?'<span class="wd-note">'+note+'</span>':'')+'</p>';
   }
   // Zrušení předplatného (F6 krok 4): Účet / stránka Předplatné → potvrzení → vrátný zastaví pravidelnou platbu
   // ve FAPI (/api/premium/cancel). Zaplacené období doběhne, nic se nesmaže.
@@ -4447,6 +4459,7 @@
         '<p class="mc-adm-note mc-acc-prem">Předplatné: '+(hasPremium()?(AUTH.paid_until?(AUTH.sub&&AUTH.sub.active===false?'zrušeno, platí do ':'do ')+premUntil():'máte'):'nemáte')+
           ' <button class="mc-login-link" onclick="MC.cross(\'open\',\'premium\')">'+(hasPremium()?'Podrobnosti ›':'Předplatit ›')+'</button>'+
           (premCanCancel()?' · <button class="mc-login-link mc-acc-cancel" onclick="MC.premCancel(true)">Zrušit</button>':'')+'</p>'+
+        withdrawLink('Do 14 dnů od nákupu. Předplatné můžete kdykoli zrušit tlačítkem výše.')+
         '<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.logout()">Odhlásit</button></div></div>';
     }
     h+='<div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
