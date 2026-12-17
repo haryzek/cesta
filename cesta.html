@@ -698,6 +698,7 @@
   .mc-box{ margin:10px var(--gutter) 0; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
   .mc-box .b-head{ display:flex; align-items:center; gap:12px; width:100%; padding:12px 16px; background:none; border:none; cursor:pointer; text-align:left; }
   .mc-box .b-num{ flex-shrink:0; width:40px; text-align:center; font-family:var(--mono); font-size:12px; font-weight:700; color:var(--accent); background:var(--accent-dim); padding:4px 0; border-radius:8px; }
+  .mc-box > .b-text{ display:block; padding:12px 16px; }
   .mc-box .b-text{ flex:1; font-family:var(--sans); font-size:14px; color:var(--text); line-height:1.45; }
   .mc-box .b-chev{ color:var(--soft); display:flex; transition:transform .15s ease; }
   .mc-box .b-chev svg{ width:16px; height:16px; }
@@ -1060,13 +1061,16 @@
   .mc-withdraw a{ color:var(--soft); text-decoration:underline; text-underline-offset:2px; font-weight:600; }
   .mc-withdraw .wd-note{ display:block; margin-top:2px; }
   .mc-prem-page .mc-withdraw{ margin:26px var(--gutter) 8px; }
-  .mc-account .mc-withdraw{ margin:14px var(--gutter) 0; }
+  .mc-account .mc-withdraw, .mc-account .mc-withdraw a{ margin:14px 0 0; color:var(--muted); }
+  .mc-account .mc-withdraw a{ margin:0; }
   .mc-prem-page .pp-list{ margin:0 var(--gutter); padding-left:20px; }
   .mc-prem-page .pp-list li{ font-size:15px; line-height:1.5; color:var(--text); margin:4px 0; }
   .mc-prem-page .pp-p{ margin:0 var(--gutter); font-size:15px; line-height:1.5; color:var(--soft); }
   .mc-prem-page .mc-prem-lock{ margin-top:24px; }
   .mc-prem-lock p strong{ color:var(--text); word-break:break-all; }
-  .mc-acc-prem .mc-login-link{ display:inline; padding:0; margin-left:4px; }
+  /* Účet: odkazy u předplatného na vlastním řádku pod stavem (jako .mc-login-links), ne nalepené za větou. */
+  .mc-acc-prem .acc-links{ display:flex; gap:22px; margin-top:2px; }
+  .mc-acc-prem .mc-login-link{ padding:4px 0; font-size:14px; }
   .mc-prem-cancel .mc-fab{ display:block; width:100%; margin-top:8px; }
   .mc-prem-cancel .mc-fab.danger{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .mc-prem-page .mc-prem-lock .mc-fab.ghost{ display:block; width:100%; }
@@ -4460,9 +4464,9 @@
         '<p class="mc-adm-note">Přihlášení: <strong>'+esc(AUTH.email||"")+'</strong></p>'+
         '<p class="mc-adm-note">Kurz: '+(bs.length?esc(bs.join(", ")):'zatím nemáte žádnou část kurzu')+'</p>'+
         '<p class="mc-adm-note mc-acc-prem">Předplatné: '+(hasPremium()?(AUTH.paid_until?(AUTH.sub&&AUTH.sub.active===false?'zrušeno, platí do ':'do ')+premUntil():'máte'):'nemáte')+
-          ' <button class="mc-login-link" onclick="MC.cross(\'open\',\'premium\')">'+(hasPremium()?'Podrobnosti ›':'Předplatit ›')+'</button>'+
-          (premCanCancel()?' · <button class="mc-login-link mc-acc-cancel" onclick="MC.premCancel(true)">Zrušit</button>':'')+'</p>'+
-        withdrawLink('Do 14 dnů od nákupu. Předplatné můžete kdykoli zrušit tlačítkem výše.')+
+          '<span class="acc-links"><button class="mc-login-link" onclick="MC.cross(\'open\',\'premium\')">'+(hasPremium()?'Podrobnosti ›':'Předplatit ›')+'</button>'+
+          (premCanCancel()?'<button class="mc-login-link mc-acc-cancel" onclick="MC.premCancel(true)">Zrušit předplatné</button>':'')+'</span></p>'+
+        withdrawLink('Do 14 dnů od nákupu.'+(premCanCancel()?' Předplatné můžete kdykoli zrušit tlačítkem výše.':''))+
         '<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.logout()">Odhlásit</button></div></div>';
     }
     h+='<div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
