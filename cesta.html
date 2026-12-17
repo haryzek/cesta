@@ -1056,16 +1056,14 @@
   .mc-prem-lock .mc-fab{ display:block; text-align:center; text-decoration:none; }
   .mc-prem-lock .pl-soon, .mc-prem-more .pl-soon, .mc-swipe-card.prem .pl-soon{ margin:0; font-style:italic; color:var(--soft); }
   .mc-prem-more{ display:block; }
-  .mc-prem-page .pp-h{ margin:22px var(--gutter) 8px; font-family:var(--serif); font-variation-settings:'opsz' 24; font-weight:600; font-size:18px; color:var(--tone); }
+  /* Stránka Předplatné: „Co dostanete / Zdarma zůstává“ sází markdown komponenta (.mc-md) — stejné nadpisy a odrážky jako Program a cvičení. */
+  .mc-prem-page .pp-md{ margin:30px var(--gutter) 0; }
   .mc-withdraw{ margin:14px 0 4px; font-size:13px; line-height:1.45; color:var(--soft); }
   .mc-withdraw a{ color:var(--soft); text-decoration:underline; text-underline-offset:2px; font-weight:600; }
   .mc-withdraw .wd-note{ display:block; margin-top:2px; }
   .mc-prem-page .mc-withdraw{ margin:26px var(--gutter) 8px; }
   .mc-account .mc-withdraw, .mc-account .mc-withdraw a{ margin:14px 0 0; color:var(--muted); }
   .mc-account .mc-withdraw a{ margin:0; }
-  .mc-prem-page .pp-list{ margin:0 var(--gutter); padding-left:20px; }
-  .mc-prem-page .pp-list li{ font-size:15px; line-height:1.5; color:var(--text); margin:4px 0; }
-  .mc-prem-page .pp-p{ margin:0 var(--gutter); font-size:15px; line-height:1.5; color:var(--soft); }
   .mc-prem-page .mc-prem-lock{ margin-top:24px; }
   .mc-prem-lock p strong{ color:var(--text); word-break:break-all; }
   /* Účet: odkazy u předplatného na vlastním řádku pod stavem (jako .mc-login-links), ne nalepené za větou. */
@@ -2181,7 +2179,8 @@
   // Stránka Předplatné: s předplatným stav (do kdy, zastavená platba), bez něj co dostanu, cena, e-mail a formulář.
   // Počty se berou z dat, ať nelžou, když se řez v tiers.json změní. Zrušení přijde v kroku 4.
   function viewPremium(){
-    var h='<div class="mc-sec-head"><h1>Předplatné</h1><p>Celá appka, 99 Kč měsíčně.</p></div><div class="mc-prem-page">';
+    // „← Domů“ jako Kurz a Program; při příchodu z karty / zámku / Účtu (MC.cross) ho render přepíše na „← Zpět“.
+    var h='<button class="mc-back" onclick="MC.home()">← Domů</button><div class="mc-sec-head"><h1>Předplatné</h1><p>Celá appka, 99 Kč měsíčně.</p></div><div class="mc-prem-page">';
     if(hasPremium()){
       var stopped=AUTH.sub&&AUTH.sub.active===false;
       h+='<div class="mc-prem-lock"><div class="pl-h"><span class="pl-ic">'+IC.star+'</span>Předplatné máte</div><p>'+
@@ -2191,12 +2190,12 @@
     }
     var ex=DB.exercises||[], lockedEx=ex.filter(function(e){ return e.tier==="premium"; }).length, pn=DB.premium_n||{};
     var cl=Object.keys(clusterPremN).map(function(k){ return clusterPremN[k]; }).filter(Boolean)[0];
-    h+='<h2 class="pp-h">Co dostanete</h2><ul class="pp-list">';
+    h+='<div class="mc-md pp-md"><h2>Co dostanete</h2><ul>';
     if(lockedEx) h+='<li>Všech '+ex.length+' cvičení, ne jen '+(ex.length-lockedEx)+' zdarma.</li>';
     if(cl) h+='<li>Celé přerámování: ke každému pocitu až '+RF_CUT.reframings+' vět, '+RF_CUT.questions_rf+' otázek a '+RF_CUT.actions+' úkolů.</li>';
     h+='<li>Všechny hlášky k bolístkám a věty pod strachy.</li>';
     if(pn.questions||pn.inspirations) h+='<li>'+(flat.questions.length+(pn.questions||0))+' otázek k zamyšlení a '+(flat.inspirations.length+(pn.inspirations||0))+' citátů.</li>';
-    h+='</ul><h2 class="pp-h">Zdarma zůstává</h2><p class="pp-p">První pomoc, Tělesné příznaky, Důležité kontakty, Články a Program Zklidnění úzkosti.</p>';
+    h+='</ul><h2>Zdarma zůstává</h2><p>První pomoc, Tělesné příznaky, Důležité kontakty, Články a Program Zklidnění úzkosti.</p></div>';
     var u=premOrderUrl();
     h+='<div class="mc-prem-lock"><div class="pl-h">99 Kč měsíčně</div><p>Platí se kartou, každý měsíc automaticky. Zrušit jde kdykoli, předplatné pak doběhne do konce zaplaceného měsíce.</p>';
     if(u) h+='<p>Objednejte s e-mailem <strong>'+esc((AUTH&&AUTH.email)||"")+'</strong>, se kterým jste tu přihlášení. Jinak se předplatné k vašemu účtu nepřipojí.</p>'+
