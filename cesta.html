@@ -434,7 +434,7 @@
     letter-spacing:-0.01em; color:var(--text); line-height:1.25; }
   .mc-name-item .go{ font-family:var(--mono); color:var(--soft); font-size:18px; opacity:.5; }
   /* Seznam cvičení v oddílu: pod názvem řádek metadat (čas · náročnost · řetěz) */
-  .mc-name-item .nb{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .mc-name-item .nb{ display:flex; flex-direction:column; gap:6px; min-width:0; flex:1; }
   .mc-name-item .sub{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:11px; color:var(--soft); }
   .mc-name-item .sub .m{ display:inline-flex; align-items:center; gap:4px; }
   .mc-name-item .sub svg{ width:12px; height:12px; }
@@ -685,7 +685,6 @@
   .mc-ex-group:first-child{ margin-top:0; }
   .mc-ex-group .c{ color:var(--muted); font-family:var(--mono); letter-spacing:0; }
   /* Moje cesta, seznam cvičení oddílu: vlevo pilulka + „náročnost“, vpravo čas, vykřičník za názvem. */
-  .mc-name-item .nb:has(.ex-sub){ flex:1; }
   .ex-sub .d{ gap:6px; }
   .ex-sub .dl{ font-family:var(--sans); font-size:12px; color:var(--soft); }
   /* Čas hned za náročností (25. 11. 2026, řetěz z řádku pryč): hodiny vysoké jako pilulka, písmo jako „náročnost“. */
