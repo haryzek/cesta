@@ -1040,11 +1040,16 @@
   /* Řádky knihovny: ikonka (balík, položka) nebo číslo kapitoly vlevo, stav (Máte / Máte část / N zdarma / zámek) vpravo */
   .kz-st{ flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:11px; color:var(--soft); white-space:nowrap; }
   .kz-st svg{ width:14px; height:14px; display:block; }
-  .kz-st.own, .kz-st.part, .kz-item .sub .kz-fr{ color:var(--teal); }
+  .kz-st.own, .kz-st.part{ color:var(--teal); }
   .kz-st.lock{ color:var(--muted); }
   .kz-item, .kz-node{ justify-content:flex-start; }
   .kz-item .nb{ flex:1; }
   .kz-item .n{ font-size:15.5px; }
+  .kz-item.big .n{ font-size:16.5px; }
+  /* Poznámky pod názvem úsporně: údaje se nelámou uvnitř, mezi nimi úzká tečka, mezery ve „4 h 35 min“ stažené. */
+  .kz-node .sub, .kz-item .sub{ gap:0; word-spacing:-.26em; }
+  .kz-node .sub span, .kz-item .sub span{ white-space:nowrap; }
+  .kz-node .sub span:not(:last-child)::after, .kz-item .sub span:not(:last-child)::after{ content:"·"; margin:0 .32em; }
   .kz-ic{ flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--tone-soft); color:var(--tone); }
   .kz-ic svg{ width:18px; height:18px; display:block; }
   .kz-item.locked .kz-ic, .kz-ic.off{ background:var(--surface-2); color:var(--muted); }
@@ -1061,6 +1066,9 @@
   .kz-th svg{ width:18px; height:18px; display:block; }
   .kz-th img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .kz-th.err img{ display:none; }
+  /* Obálka knihy: na výšku, zakulacené rohy. V seznamu s obálkou mají ikonky stejně široký sloupec. */
+  .kz-th.cover{ width:46px; height:65px; border-radius:6px; font-family:var(--serif); font-weight:600; font-size:16px; }
+  .kz-covers .kz-ic{ margin:0 6px; }
   .kz-item.locked .kz-th{ background:var(--surface-2); color:var(--muted); }
   .mc-prem-lock{ margin:18px var(--gutter) 0; padding:16px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
   .mc-prem-lock .pl-h{ display:flex; align-items:center; gap:8px; font-family:var(--serif); font-variation-settings:'opsz' 24; font-weight:600; font-size:17px; color:var(--text); margin-bottom:8px; }
@@ -1226,6 +1234,8 @@
     .mc-swipe-card .sc-text.sm{ font-size:16px; }
     .ct-nums{ width:90px; }
     .kz-th{ width:72px; height:41px; }
+    .kz-th.cover{ width:40px; height:57px; }
+    .kz-covers .kz-ic{ margin:0 3px; }
     .ct-c{ padding:14px 14px 16px; }
     /* Pilulka „N nové“ by tlačítko Přerámovat zalomila na dva řádky → odznak v rohu tlačítka. */
     .mc-fab-row .mc-fab{ position:relative; }
@@ -2633,6 +2643,12 @@
     if(d) parts.push(kzDur(d));
     return parts.join(" · ");
   }
+  // Poznámky pod názvem (počty, délka): každý údaj je nezalomitelný kousek, tečku mezi ně dává CSS —
+  // když se řádek zalomí, tak mezi údaji, ne uprostřed „4 h / 35 min“ (18. 12. 2026).
+  function kzSub(txt){ return txt.split(" · ").map(function(x){ return '<span>'+esc(x)+'</span>'; }).join(""); }
+  // Malý obrázek vlevo: záběr z videa (16:9) nebo obálka knihy (na výšku). Pod obrázkem je záloha (ikonka / číslo),
+  // kdyby se nenačetl. Zvětšit nejde — soubor je malý a nejde na něj ťuknout.
+  function kzThumb(it,under){ return '<span class="kz-th'+(it.type==="video"?"":" cover")+'">'+under+'<img src="./nahledy/'+it.id+'.webp" alt="" loading="lazy" draggable="false" onerror="this.parentNode.classList.add(\'err\')"></span>'; }
   // Stav uzlu: all = máte celé, some = koupená část, free = nic koupeného, jen ukázka zdarma, none = zamčené.
   // Štítek říká stav slovem („1 zdarma“, „Máte část“), ne zlomkem — „1 z 61“ se četlo jako postup
   // a jmenovatel míchal videa, nahrávky a PDF (18. 12. 2026).
@@ -2652,18 +2668,20 @@
   function kzNodeRow(n,num){
     var items=kzLeaves(n.id), off=kzState(items)==="none"?" off":"";
     var ic=n.type==="bundle"?'<span class="kz-ic'+off+'">'+(IC[KZ_BUNDLE_IC[(n.bundles||[])[0]]]||(items[0]?kzTypeIc(items[0]):IC.kurz))+'</span>'
+      :n.thumb?kzThumb(n,num)   // kniha (e-kniha + audiokniha) má obálku místo čísla
       :'<span class="kz-ic num'+off+'">'+num+'</span>';
     return '<button class="mc-name-item mc-in kz-node" onclick="MC.kzOpen(\''+n.id+'\')">'+ic+'<span class="nb"><span class="n">'+esc(n.title)+'</span>'+
-      '<span class="sub">'+esc(kzSummary(items))+'</span></span>'+kzStateHtml(items)+'</button>';
+      '<span class="sub">'+kzSub(kzSummary(items))+'</span></span>'+kzStateHtml(items)+'</button>';
   }
-  function kzItemRow(it){
-    var has=kzHas(it), on=PL.id===it.id, sub=esc(kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):""))+(it.free&&!kzOwned(it)?' · <span class="kz-fr">zdarma</span>':"");
-    var right=!has?'<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>':on?'<span class="kz-st own">'+(PL.paused?"pozastaveno":"hraje")+'</span>':'';
-    // Video s náhledem (thumb z build_course.py): malý záběr z videa místo ikonky; ikonka zůstává pod ním
-    // jako záloha, když se obrázek nenačte (offline). Zvětšit nejde — soubor je jen 256×144 a nejde na něj ťuknout.
-    var lead=it.thumb?'<span class="kz-th">'+kzTypeIc(it)+'<img src="./nahledy/'+it.id+'.webp" alt="" loading="lazy" draggable="false" onerror="this.parentNode.classList.add(\'err\')"></span>'
-      :'<span class="kz-ic">'+kzTypeIc(it)+'</span>';
-    return '<button class="mc-name-item mc-in kz-item'+(has?"":" locked")+(on?" on":"")+'" onclick="MC.kzItem(\''+it.id+'\')">'+
+  // big = položka stojí vedle řádků balíků / kapitol (úvod Kurzu, stránka balíku) → stejně velký název jako ony.
+  // icOnly = úvod Kurzu: tam jsou všude jen ikonky, obálky a náhledy až uvnitř balíku.
+  function kzItemRow(it,big,icOnly){
+    var has=kzHas(it), on=PL.id===it.id, sub=kzSub(kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):""));
+    var right=!has?'<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>':on?'<span class="kz-st own">'+(PL.paused?"pozastaveno":"hraje")+'</span>'
+      :(it.free&&!kzOwned(it))?'<span class="kz-st part">zdarma</span>':'';
+    // Video s náhledem / kniha s obálkou (thumb z build_course.py) místo ikonky.
+    var lead=it.thumb&&!icOnly?kzThumb(it,kzTypeIc(it)):'<span class="kz-ic">'+kzTypeIc(it)+'</span>';
+    return '<button class="mc-name-item mc-in kz-item'+(big?" big":"")+(has?"":" locked")+(on?" on":"")+'" onclick="MC.kzItem(\''+it.id+'\')">'+
       lead+'<span class="nb"><span class="n">'+esc(it.title)+'</span><span class="sub">'+sub+'</span></span>'+right+'</button>';
   }
   function viewKurz(){
@@ -2675,7 +2693,7 @@
         secHead("kurz","Kurz","Videolekce, knihy, relaxace a cvičebnice terapeutického programu. Co máte, si hned pustíte; zbytek je tu se zámečkem.");
       h+='<div class="mc-namelist">'; K.bundles.forEach(function(b){ h+=kzNodeRow(b); }); h+='</div>';
       var free=DB.course.filter(function(x){ return x.free&&!(x.bundles||[]).length; });
-      if(free.length){ h+='<div class="mc-under"><h2>Zdarma</h2></div><div class="mc-namelist kz-free">'; free.forEach(function(x){ h+=kzItemRow(x); }); h+='</div>'; }
+      if(free.length){ h+='<div class="mc-under"><h2>Zdarma</h2></div><div class="mc-namelist kz-free">'; free.forEach(function(x){ h+=kzItemRow(x,true,true); }); h+='</div>'; }
       return h;
     }
     var bundle=K.byId[ks.b], back=ks.g?'<button class="mc-back" onclick="MC.kzBack()">← '+esc(bundle.title)+'</button>':'<button class="mc-back" onclick="MC.kzBack()">← Kurz</button>';
@@ -2686,7 +2704,12 @@
         '<a class="mc-fab" href="'+esc(node.order_url)+'" target="_blank" rel="noopener" onclick="MC.kzOrdered()">Objednat ›</a></div>';
     }
     var kids=kzKids(node.id), groups=kids.filter(function(x){ return x.type==="group"; }), items=kids.filter(function(x){ return x.type!=="group"; });
-    h2+='<div class="mc-namelist">'; groups.forEach(function(g,i){ h2+=kzNodeRow(g,i+1); }); items.forEach(function(x){ h2+=kzItemRow(x); }); h2+='</div>';
+    // Stránka balíku: nahoře to, co je zdarma (ukázka má být první na očích), pak kapitoly, pak ostatní položky.
+    // Kde je v seznamu obálka knihy, dostanou ikonky stejně široký sloupec (kz-covers), ať názvy lícují.
+    var big=!ks.g, gratis=items.filter(function(x){ return x.free&&!kzOwned(x); }), rest=items.filter(function(x){ return gratis.indexOf(x)<0; });
+    var covers=kids.some(function(x){ return x.thumb&&x.type!=="video"; });
+    h2+='<div class="mc-namelist'+(covers?" kz-covers":"")+'">'; gratis.forEach(function(x){ h2+=kzItemRow(x,big); });
+    groups.forEach(function(g,i){ h2+=kzNodeRow(g,i+1); }); rest.forEach(function(x){ h2+=kzItemRow(x,big); }); h2+='</div>';
     return h2;
   }
   // Karta zámku: vždy přihlášený → Objednat (každý balík, který položku prodává) + „Koupili jste pod jiným e-mailem?“.
