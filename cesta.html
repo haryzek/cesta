@@ -4044,21 +4044,29 @@
     var el=document.getElementById("mc-swipe"); if(!el) return;
     var store=el.getAttribute("data-store"), cards=el.children;
     function w(){ return el.clientWidth||1; }
+    function idx(){ var i=Math.round(el.scrollLeft/w()); if(i<0)i=0; if(i>=cards.length)i=cards.length-1; return i; }
+    // Viděná = každá karta, která se dostala na obrazovku. Počítá se hned při scrollu (ne až po
+    // doznění), jinak při rychlém swipování karty propadnou; rozsah od minulé pozice chytí i skok o víc.
+    // Číslo u „Jen nové“ se přepíše za živa — bez překreslení, aby karty neposkakovaly.
+    var last=-1;
+    function see(i){
+      if(i===last) return;
+      var a=last<0?i:Math.min(last,i), b=last<0?i:Math.max(last,i), n=0, k, c;
+      for(k=a;k<=b;k++){ c=cards[k]; if(c&&c.getAttribute("data-id")&&markSeen(c.getAttribute("data-store")||store,c.getAttribute("data-id"))) n++; }
+      last=i;
+      if(n){ var fc=document.querySelector(".mc-newc")||document.querySelector(".mc-pill .fc"); if(fc) fc.textContent=Math.max(0,(parseInt(fc.textContent,10)||0)-n); }
+    }
     function update(){
-      var i=Math.round(el.scrollLeft/w()); if(i<0)i=0; if(i>=cards.length)i=cards.length-1;
-      state.swipe.index=i;
+      var i=idx();
+      state.swipe.index=i; see(i);
       var c=cards[i];
-      // Číslo u oka („jen nové“) se přepíše za živa — bez překreslení, aby karty neposkakovaly.
-      if(c&&c.getAttribute("data-id")&&markSeen(c.getAttribute("data-store")||store,c.getAttribute("data-id"))){
-        var fc=document.querySelector(".mc-newc")||document.querySelector(".mc-pill .fc"); if(fc) fc.textContent=Math.max(0,(parseInt(fc.textContent,10)||0)-1);
-      }
       if(i>0){ try{ var tc=el.querySelector(".mc-swipe-card.tutor"); if(tc) localStorage.setItem(tc.getAttribute("data-tkey")||TUTOR_KEY,"1"); }catch(e){} }
       // Druhá návodná karta: tlačítka Otázky / Úkoly nahoře pulzují, dokud je karta na obrazovce.
       var tb=document.querySelector(".mc-ftabs .mc-submenu-triplet"); if(tb) tb.classList.toggle("pulse",!!(c&&c.classList.contains("tutor2")));
       var sb=document.querySelector(".mc-sfoot .mc-switch"); if(sb) sb.classList.toggle("pulse",!!(c&&c.classList.contains("tutor3")));
     }
     el.scrollLeft=state.swipe.index*w();
-    var t; el.addEventListener("scroll",function(){ clearTimeout(t); t=setTimeout(update,80); });
+    var t; el.addEventListener("scroll",function(){ see(idx()); clearTimeout(t); t=setTimeout(update,80); });
     update();
     // Výzva ke swipování: první karta krátce vykoukne doleva při KAŽDÉM vstupu do proudu karet
     // (od 25. 11. 2026, dřív jen do 3 návštěv) — i když je první kartou placka s čísly nebo návod.
@@ -4271,8 +4279,10 @@
       RET.push({ snap:snap, entry:navSig() });
       render();   // ať tlačítko Zpět na cílové stránce už ví o návratu
     },
-    detail:function(type,id){ state.detail={ type:type, id:id, tab:"body", chainOpen:false }; state.adminEdit=null; scrollTop(); render(); },
-    detailBack:function(){ state.detail=null; state.adminEdit=null; scrollTop(); render(); },
+    // Detail si pamatuje, kde měl člověk seznam nascrollovaný (y); Zpět ho vrátí tam, ne na začátek.
+    // Z detailu do detailu (řetěz cvičení) se nese původní místo v seznamu.
+    detail:function(type,id){ var y=state.detail?state.detail.y:(window.scrollY||0); state.detail={ type:type, id:id, tab:"body", chainOpen:false, y:y }; state.adminEdit=null; scrollTop(); render(); },
+    detailBack:function(){ var y=state.detail&&state.detail.y; state.detail=null; state.adminEdit=null; render(); if(y>0){ try{ window.scrollTo(0,y); }catch(e){} } else scrollTop(); },
     detailTab:function(t){ if(state.detail) state.detail.tab=t; scrollTop(); render(); },
     detailChain:function(){ if(state.detail) state.detail.chainOpen=!state.detail.chainOpen; render(); },
     // Moje cesta
