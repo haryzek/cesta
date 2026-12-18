@@ -1049,15 +1049,19 @@
   .kz-ic svg{ width:18px; height:18px; display:block; }
   .kz-item.locked .kz-ic, .kz-ic.off{ background:var(--surface-2); color:var(--muted); }
   .kz-ic.num{ font-family:var(--serif); font-weight:600; font-size:16px; font-variation-settings:'opsz' 24; }
-  .kz-item.locked .n{ color:var(--soft); }
+  /* Zamčená položka kurzu vypadá jako odemčená, jen má vpravo zámek (a šedou ikonku): člověk už prošel zámkem
+     na balíku i kapitole, třetí ztlumení je navíc a barevný náhled prodává líp (Bob, 18. 12. 2026).
+     Čárkovaný ztlumený řádek zůstává zamčeným cvičením. */
+  .mc-name-item.kz-item.locked{ background:var(--surface); border-style:solid; }
+  .mc-name-item.kz-item.locked .n{ color:var(--text); font-weight:600; }
+  .mc-name-item.kz-item.locked .sub{ opacity:1; }
   .kz-item.on{ border-color:var(--tone); }
-  /* Náhled videa v seznamu: známka 16:9, zamčené video ztlumené do šeda. Ikonka pod obrázkem = záloha bez sítě. */
+  /* Náhled videa v seznamu: známka 16:9, stejná pro zamčené i odemčené. Ikonka pod obrázkem = záloha bez sítě. */
   .kz-th{ position:relative; flex:0 0 auto; width:84px; height:48px; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--tone-soft); color:var(--tone); }
   .kz-th svg{ width:18px; height:18px; display:block; }
   .kz-th img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .kz-th.err img{ display:none; }
   .kz-item.locked .kz-th{ background:var(--surface-2); color:var(--muted); }
-  .kz-item.locked .kz-th img{ filter:grayscale(1); opacity:.5; }
   .mc-prem-lock{ margin:18px var(--gutter) 0; padding:16px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
   .mc-prem-lock .pl-h{ display:flex; align-items:center; gap:8px; font-family:var(--serif); font-variation-settings:'opsz' 24; font-weight:600; font-size:17px; color:var(--text); margin-bottom:8px; }
   .mc-prem-lock .pl-ic svg{ width:18px; height:18px; display:block; color:var(--tone); }
