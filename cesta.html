@@ -2174,7 +2174,22 @@
   // Konec předplatného (refreshMe), odhlášení nebo 401: cache pryč, data zpátky na free, překreslit.
   var PREM_CACHE="premium-offline", PREM_REQ="/premium-data", PUB=null, PREM=null, PREM_ETAG="", ME_DONE=false;
   var PREM_KEYS={ reframings:"reframings", reframing_questions:"questions_rf", reframing_actions:"actions", questions:"questions", inspirations:"inspirations" };
-  function hasPremium(){ return LOGIN&&!!(AUTH&&AUTH.token&&AUTH.premium)&&(!AUTH.paid_until||AUTH.paid_until>Date.now()); }
+  function realPremium(){ return LOGIN&&!!(AUTH&&AUTH.token&&AUTH.premium)&&(!AUTH.paid_until||AUTH.paid_until>Date.now()); }
+  function hasPremium(){ return !VIEW_AS&&realPremium(); }
+  // Vidět appku jako (18. 12. 2026, jen zkoušení, přepíná se v adminu): "" = co účet opravdu má,
+  // "buyer" = kurz ano, předplatné ne, "free" = ani kurz, ani předplatné. Umí jen schovat, nikdy odemknout;
+  // vrátný ani účet se nemění. Platí i s vypnutým adminem, dokud se nepřepne zpátky nebo neodhlásí.
+  var VIEW_AS_KEY="mc_view_as", VIEW_AS=(function(){ try{ var v=localStorage.getItem(VIEW_AS_KEY); return LOGIN&&(v==="free"||v==="buyer")?v:""; }catch(e){ return ""; } })();
+  var VIEW_AS_UI=[["free","Zdarma"],["buyer","Kupec kurzu"],["","Všechno"]];
+  function viewAsLabel(){ return VIEW_AS_UI.filter(function(x){ return x[0]===VIEW_AS; })[0][1]; }
+  function setViewAs(v){
+    VIEW_AS=v==="free"||v==="buyer"?v:"";
+    try{ if(VIEW_AS) localStorage.setItem(VIEW_AS_KEY,VIEW_AS); else localStorage.removeItem(VIEW_AS_KEY); }catch(e){}
+    state.swipe.key=null; state.swipe.ids=[]; rebuildDB(); render();
+    // Zpátky na Všechno: balík z paměti, jinak z offline cache, pak ověřit u vrátného.
+    if(!hasPremium()) return;
+    (PREM?Promise.resolve(null):premCacheGet()).then(function(P){ if(!hasPremium()) return; if(P){ PREM=P; rebuildDB(); render(); } syncPremium(); });
+  }
   function mergePremium(db,P){
     Object.keys(PREM_KEYS).forEach(function(k){
       var dk=PREM_KEYS[k], have={}; db[dk]=db[dk]||[];
@@ -2361,6 +2376,7 @@
   }
   function syncPremium(){
     if(!LOGIN||!PUB) return;
+    if(VIEW_AS&&realPremium()) return;   // jen předstírané, balík v cache nechat
     if(!hasPremium()){ if(premOff()) render(); return; }
     var o={ headers:{ Authorization:"Bearer "+AUTH.token } };
     if(PREM&&PREM_ETAG) o.headers["If-None-Match"]=PREM_ETAG;
@@ -2580,7 +2596,7 @@
     bundles.sort(so); Object.keys(kids).forEach(function(k){ kids[k].sort(so); });
     KZ={ byId:byId, kids:kids, bundles:bundles }; return KZ;
   }
-  function kzMine(){ return (AUTH&&AUTH.bundles)||[]; }
+  function kzMine(){ return VIEW_AS==="free"?[]:(AUTH&&AUTH.bundles)||[]; }
   function kzHas(it){ if(it.free) return true; var m=kzMine(); return (it.bundles||[]).some(function(b){ return m.indexOf(b)>-1; }); }
   function kzKids(id){ return (kzIndex().kids[id]||[]); }
   function kzLeaves(id){   // všechny položky pod uzlem (bez skupin), každá jednou
@@ -2886,7 +2902,7 @@
     h+='<div class="mc-menu-sep"></div>';
     h+='<button class="mc-menu-item '+(state.page==="settings"?"active":"")+'" onclick="MC.settings()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="mi-label">Nastavení</span></button>';
     h+='<button class="mc-menu-item" onclick="MC.feedback()"><span class="mi-ic">'+FB_ICON+'</span><span class="mi-label">Napište nám</span></button>';
-    h+='<button class="mc-menu-item adm '+(ADMIN.on?"active":"")+'" onclick="MC.admin()"><span class="mi-ic">'+IC.admin+'</span><span class="mi-label">Admin '+(ADMIN.on?"zapnutý":"vypnutý")+'</span></button>';
+    h+='<button class="mc-menu-item adm '+(ADMIN.on?"active":"")+'" onclick="MC.admin()"><span class="mi-ic">'+IC.admin+'</span><span class="mi-label">Admin '+(ADMIN.on?"zapnutý":"vypnutý")+(VIEW_AS?' · '+viewAsLabel():'')+'</span></button>';
     if(ADMIN.on) h+='<button class="mc-menu-item adm '+(state.page==="admin"?"active":"")+'" onclick="MC.admPage()"><span class="mi-ic"></span><span class="mi-label">Záloha a koš</span>'+(ADMIN.dirty?'<span class="mi-badge">'+ADMIN.dirty+'</span>':'')+'</button>';
     h+='</nav>'; return h;
   }
@@ -3676,6 +3692,12 @@
   function viewAdmin(){
     var h='<button class="mc-back" onclick="MC.home()">← Domů</button>';
     h+='<div class="mc-detail-head"><div class="mc-detail-title">Admin</div></div>';
+    if(LOGIN){
+      h+='<div class="mc-fav-group"><h2>Vidět appku jako</h2><div class="mc-submenu-triplet" style="padding:0">';
+      VIEW_AS_UI.forEach(function(x){ h+='<button class="'+(VIEW_AS===x[0]?"active":"")+'" onclick="MC.viewAs(\''+x[0]+'\')">'+x[1]+'</button>'; });
+      h+='</div><p class="mc-adm-note">'+(VIEW_AS==="free"?"Zamčený kurz i předplatné.":VIEW_AS==="buyer"?"Kurz máte, předplatné ne.":"Všechno, co váš účet opravdu má.")+
+        ' Platí i s vypnutým adminem. Účet se nemění, jen se to skryje. Tlačítka Předplatit a Koupit ale vedou na skutečné formuláře.</p></div>';
+    }
     var nDel=admCount(ADMIN.deleted), nEd=admCount(ADMIN.edits), nTop=admCount(ADMIN.top);
     var days=ADMIN.lastExport?Math.floor((Date.now()-new Date(ADMIN.lastExport).getTime())/864e5):null;
     var warn=ADMIN.dirty>0&&(days==null||days>3);
@@ -4080,6 +4102,7 @@
       if(!window.confirm("Odhlásit se z appky?\n\nOblíbené a vše uložené v tomto telefonu zůstane. Pro nové přihlášení vám pošleme kód.")) return;
       api("logout",{}).catch(function(){});
       if(PL.id) plClose(); if(state.kurz.v) kzVideoClose(); state.kurz={ b:null, g:null, lock:null, v:null, pending:false };
+      VIEW_AS=""; try{ localStorage.removeItem(VIEW_AS_KEY); }catch(e){}
       saveAuth(null); premOff(); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
     },
     refreshMe:function(){ refreshMe(); },
@@ -4262,6 +4285,7 @@
       toggleFav(store,id); render();
     },
     // admin
+    viewAs:function(v){ setViewAs(v); },
     admin:function(){ ADMIN.on=!ADMIN.on; state.adminEdit=null; saveAdmin(false); render(); },
     admPage:function(){ state.menuOpen=false; state.detail=null; state.page="admin"; state.section=null; scrollTop(); render(); },
     admTop:function(store,id){
@@ -4569,7 +4593,7 @@
     h+='<div class="mc-detail-head"><div class="mc-detail-title">Nastavení</div></div>';
     h+='<div class="mc-detail-body">';
     if(LOGIN&&AUTH){
-      var bs=bundleNames(AUTH.bundles);
+      var bs=bundleNames(kzMine());
       h+='<div class="mc-fav-group mc-set mc-account"><h2>Účet</h2>'+
         '<p class="mc-adm-note">Přihlášení: <strong>'+esc(AUTH.email||"")+'</strong></p>'+
         '<p class="mc-adm-note">Kurz: '+(bs.length?esc(bs.join(", ")):'zatím nemáte žádnou část kurzu')+'</p>'+
