@@ -1161,22 +1161,23 @@
   .pg-gc.on{ background:var(--tone); border:0; } .pg-gc.fut{ opacity:.45; }
   /* Můj týden: políčka do dneška jsou tlačítka (prázdné +, dnešní zvýrazněné). */
   .pg-ghint{ margin-bottom:8px; font-size:12.5px; line-height:1.4; color:var(--soft); }
+  .pg-grid.live{ padding-bottom:0; overflow:hidden; }
+  .pg-gbtn{ display:block; width:calc(100% + 24px); margin:10px -12px 0; padding:13px 12px; border:0; border-top:1px solid var(--border);
+    background:var(--surface); color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:600; cursor:pointer; }
   .pg-grid.live .pg-gc{ height:36px; }
   button.pg-gc{ width:100%; padding:0; background:transparent; cursor:pointer; font-size:15px; color:var(--soft); }
   button.pg-gc.on{ font-size:11px; color:var(--on-accent); }
   button.pg-gc.t:not(.on){ border-style:solid; border-color:var(--tone); color:var(--tone); }
   .pg-gsum{ margin-top:6px; font-size:12.5px; color:var(--soft); text-align:right; }
-  /* Stránka týdne: lišta tří dílů přes šířku (zpět · týden · dokončit), díly těsně u sebe. */
-  .pg-nav{ display:grid; grid-template-columns:1fr 1.05fr 1.3fr; gap:3px; margin:16px var(--gutter) 0; }
+  /* Stránka týdne: lišta tří stejně širokých dílů přes šířku (zpět · týden · další týden), díly těsně u sebe. */
+  .pg-nav{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; margin:16px var(--gutter) 0; }
   .pg-nb, .pg-nc{ min-height:50px; display:flex; align-items:center; justify-content:center; text-align:center; padding:6px 8px;
     font-family:var(--sans); font-size:13.5px; font-weight:600; line-height:1.2; }
-  .pg-nb{ background:var(--surface); border:1px solid var(--border); color:var(--text); cursor:pointer; }
+  .pg-nb{ background:var(--surface); border:1px solid var(--border); color:var(--tone); cursor:pointer; }
   .pg-nav > :first-child{ border-radius:14px 4px 4px 14px; } .pg-nav > :last-child{ border-radius:4px 14px 14px 4px; }
-  .pg-nb.go{ color:var(--tone); border-color:var(--tone); }
   .pg-nb.lbl{ cursor:default; background:transparent; border-style:dashed; color:var(--soft); font-weight:400; }
-  .pg-nc{ flex-direction:column; gap:1px; border-radius:4px; background:var(--tone); color:var(--on-accent);
+  .pg-nc{ border-radius:4px; background:var(--tone); color:var(--on-accent);
     font-family:var(--serif); font-size:17px; font-variation-settings:'opsz' 24; }
-  .pg-nc i{ font-family:var(--mono); font-style:normal; font-weight:400; font-size:10.5px; opacity:.85; }
   .pg-nc.view{ background:var(--tone-soft); color:var(--tone); }
   /* Nadpis týdne = co se ten týden dělá; bývá dlouhý, proto o stupeň menší než běžné H1. */
   .mc-sec-head.pg-wh{ padding-top:16px; }
@@ -1186,8 +1187,7 @@
   /* Karta nahrávky: proužek se stupněm, pod ním název a kulaté tlačítko play. */
   .pg-plays{ display:flex; flex-direction:column; gap:10px; margin:18px var(--gutter) 0; }
   .pg-play{ display:block; width:100%; padding:0; overflow:hidden; text-align:left; cursor:pointer;
-    border:1.5px solid var(--tone); border-radius:14px; background:var(--surface); color:var(--text); }
-  .pg-play.locked{ border-color:var(--border); }
+    border:1px solid var(--border); border-radius:14px; background:var(--surface); color:var(--text); }
   .pg-play-s{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; padding:5px 14px; background:var(--tone-soft); color:var(--tone);
     font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
   .pg-play-s .kz-st{ text-transform:none; letter-spacing:0; font-weight:400; background:var(--surface); }
@@ -2526,7 +2526,7 @@
         '<div class="pg-now-t">'+esc(cur.what)+'</div><div class="pg-now-f">'+esc(cur.freq)+' · '+esc(pgTodayState())+'</div>'+
         '<div class="pg-now-a"><button class="mc-fab" onclick="MC.progWeek('+cur.week+')">Otevřít týden ›</button><button class="mc-fab ghost" onclick="MC.relaxNew(null)">Zapsat</button></div></div>';
     }
-    h+='<div class="mc-under"><h2>Harmonogram po týdnech</h2><p>Týden si posouváte sami tlačítkem „Dokončit týden“ na jeho stránce. Na ostatní týdny se tady můžete podívat předem.</p></div><div class="mc-namelist pg-weeks">';
+    h+='<div class="mc-under"><h2>Harmonogram po týdnech</h2><p>Týden si posouváte sami tlačítkem „Další týden“ na jeho stránce. Na ostatní týdny se tady můžete podívat předem.</p></div><div class="mc-namelist pg-weeks">';
     P.weeks.forEach(function(w){
       var past=u.done||w.week<u.week, now=!u.done&&w.week===u.week, avg=pgAvg(w.week);
       var st=now?'<span class="kz-st own">teď</span>':past?'<span class="kz-st own">'+IC.check+(avg!=null?avg+' %':'')+'</span>':'';
@@ -2566,15 +2566,16 @@
     if(box) h+='<button class="mc-name-item" onclick="MC.progCourse(\''+box.id+'\')"><span class="nb"><span class="n">'+esc(box.title)+'</span><span class="sub">videolekce v kurzu</span></span><span class="go">›</span></button>';
     return h+'</div>';
   }
-  // Stránka týdne (přestavba 18. 12. 2026, Bob). Nahoře lišta tří dílů: zpět na přehled · který týden · dokončit týden.
+  // Stránka týdne (přestavba 18. 12. 2026, Bob). Nahoře lišta tří stejně širokých dílů: zpět na přehled · který týden
+  // (přesně na středu) · další týden. Boční tlačítka mají stejný vzhled (jemný rámeček, teal text).
   // Mezi týdny se tu nelistuje: jiný týden než ten, který cvičím, je jen náhled otevřený z harmonogramu (bez zapisování),
   // a program posouvá jen „Dokončit týden“ přes okno viewProgFin. Prostřední díl svítí plně jen u mého týdne.
   function pgNav(n,mode){
     var P=pgIndex(), started=!!(USER.path&&USER.path.start), last=n>=P.weeks.length;
-    var right=mode==="now"?'<button class="pg-nb go" onclick="MC.progFin(true)">'+(last?"Dokončit program":"Dokončit týden")+' ›</button>'
+    var right=mode==="now"?'<button class="pg-nb go" onclick="MC.progFin(true)">'+(last?"Dokončit":"Další týden")+' ›</button>'
       :'<span class="pg-nb lbl">'+(mode==="past"?"hotovo ✓":"náhled")+'</span>';
     return '<div class="pg-nav"><button class="pg-nb" onclick="MC.progWeek(null)">‹ '+(started?"Přehled":"Úvod")+'</button>'+
-      '<span class="pg-nc'+(mode==="now"?"":" view")+'">Týden '+n+'<i>z '+P.weeks.length+'</i></span>'+right+'</div>';
+      '<span class="pg-nc'+(mode==="now"?"":" view")+'">Týden '+n+'</span>'+right+'</div>';
   }
   // Karta nahrávky týdne: proužek se stupněm, pod ním název a velké tlačítko play (jediná hlavní akce stránky).
   // Název nahrávky v kurzu začíná „Týden N · Stupeň X · …“ — to už říká lišta a proužek, tady jen zbytek.
@@ -2606,7 +2607,6 @@
     h+='<div class="pg-plays">'+(cards||pgExCard(w,s))+'</div>';
     var from=pgWeekFrom(n);
     if(from&&(now||past)) h+=viewRelaxGrid(from,now);
-    if(now) h+='<div class="mc-fab-wrap static"><button class="mc-fab ghost" onclick="MC.relaxNew(null)">Zapsat relaxaci</button></div>';
     h+='<div class="mc-under"><h2>'+esc(s.title)+'</h2></div><div class="mc-detail-body mc-md">'+md(s.body)+'</div>';
     h+='<div class="mc-under"><h2>Ve cvičení a v kurzu</h2></div><div class="mc-namelist">';
     s.ex_ids.forEach(function(id){ var e=itemIndex.exercises&&itemIndex.exercises[id]; if(e) h+='<button class="mc-name-item" onclick="MC.cross(\'detail\',\'exercises\',\''+id+'\')"><span class="nb"><span class="n">'+esc(e.name)+'</span><span class="sub">cvičení · celý postup</span></span><span class="go">›</span></button>'; });
@@ -2625,7 +2625,7 @@
     var go='<button class="mc-fab'+(ok?"":" ghost")+'" onclick="MC.progNext()">'+(last?(ok?"Dokončit program ›":"Přesto dokončit program"):(ok?"Pokračovat na týden "+(u.week+1)+" ›":"Přesto pokračovat na týden "+(u.week+1)))+'</button>';
     var stay='<button class="mc-fab'+(ok?" ghost":"")+'" onclick="'+(early?"MC.progFin(false)":"MC.progStay()")+'">Zůstat v týdnu '+u.week+'</button>';
     return '<div class="mc-modal-backdrop" onclick="MC.progFin(false)"></div><div class="mc-modal pg-fin" role="dialog" aria-modal="true">'+
-      '<h2>'+(last?"Dokončit program?":"Dokončit týden "+u.week+"?")+'</h2><p>Odcvičeno '+n+' z 14. '+esc(t)+'</p>'+(ok?go+stay:stay+go)+'</div>';
+      '<h2>'+(last?"Dokončit program?":"Přejít na týden "+(u.week+1)+"?")+'</h2><p>Odcvičeno '+n+' z 14. '+esc(t)+'</p>'+(ok?go+stay:stay+go)+'</div>';
   }
   // Přehled 7 dní od začátku týdne × ráno / večer: tečka s hodnotou, prázdné kolečko = nezapsáno.
   function relaxDayLabel(d){ var DN=["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"], x=new Date(d+"T12:00:00"); return d===today()?"dnes":DN[x.getDay()]+" "+x.getDate()+". "+(x.getMonth()+1)+"."; }
@@ -2646,7 +2646,8 @@
       });
       h+='</div>';
     });
-    return h+'<div class="pg-gsum">Odcvičeno '+pgDone(from)+' z 14</div></div>';
+    // „Zapsat relaxaci“ je spodní díl téže karty (pro toho, koho nenapadne ťuknout do políčka).
+    return h+'<div class="pg-gsum">Odcvičeno '+pgDone(from)+' z 14</div>'+(live?'<button class="pg-gbtn" onclick="MC.relaxNew(null)">Zapsat relaxaci</button>':'')+'</div>';
   }
   // Zápis relaxace (modal). Pole se při psaní nepřekreslují; hodnoty se čtou z DOM při uložení / přepnutí ráno-večer.
   function viewRelaxEntry(){
