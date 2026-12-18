@@ -1040,7 +1040,7 @@
   /* Řádky knihovny: ikonka typu vlevo, stav (Máte / N z M / zámek) vpravo */
   .kz-st{ flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:11px; color:var(--soft); white-space:nowrap; }
   .kz-st svg{ width:14px; height:14px; display:block; }
-  .kz-st.own{ color:var(--tone); }
+  .kz-st.own, .kz-st.part, .kz-item .sub .kz-fr{ color:var(--teal); }
   .kz-st.lock{ color:var(--muted); }
   .mc-name-item .kz-st + .go{ margin-left:-4px; }
   .kz-item{ justify-content:flex-start; }
@@ -2597,7 +2597,8 @@
     KZ={ byId:byId, kids:kids, bundles:bundles }; return KZ;
   }
   function kzMine(){ return VIEW_AS==="free"?[]:(AUTH&&AUTH.bundles)||[]; }
-  function kzHas(it){ if(it.free) return true; var m=kzMine(); return (it.bundles||[]).some(function(b){ return m.indexOf(b)>-1; }); }
+  function kzOwned(it){ var m=kzMine(); return (it.bundles||[]).some(function(b){ return m.indexOf(b)>-1; }); }   // koupené (ne jen ukázka zdarma)
+  function kzHas(it){ return !!it.free||kzOwned(it); }
   function kzKids(id){ return (kzIndex().kids[id]||[]); }
   function kzLeaves(id){   // všechny položky pod uzlem (bez skupin), každá jednou
     var out=[], seen={};
@@ -2618,12 +2619,15 @@
     if(d) parts.push(kzDur(d));
     return parts.join(" · ");
   }
-  // Stav uzlu: all = máte celé, some = část (zaklad, jedna kniha zdarma…), none = zamčené.
-  function kzState(items){ var n=items.filter(kzHas).length; return n===items.length?"all":n?"some":"none"; }
+  // Stav uzlu: all = máte celé, some = koupená část, free = nic koupeného, jen ukázka zdarma, none = zamčené.
+  // Štítek říká stav slovem („1 zdarma“, „Máte část“), ne zlomkem — „1 z 61“ se četlo jako postup
+  // a jmenovatel míchal videa, nahrávky a PDF (18. 12. 2026).
+  function kzState(items){ var n=items.filter(kzHas).length; return n===items.length?"all":!n?"none":items.some(kzOwned)?"some":"free"; }
   function kzStateHtml(items){
     var s=kzState(items), n=items.filter(kzHas).length;
     if(s==="all") return '<span class="kz-st own">'+IC.check+'Máte</span>';
-    if(s==="some") return '<span class="kz-st part">'+n+' z '+items.length+'</span>';
+    if(s==="some") return '<span class="kz-st part">Máte část</span>';
+    if(s==="free") return '<span class="kz-st part">'+n+' zdarma</span>';
     return '<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>';
   }
   function kzTypeIc(it){ return it.type==="video"?IC.kvideo:it.type==="pdf"?IC.kpdf:IC.kaudio; }
@@ -2634,10 +2638,10 @@
       '<span class="sub">'+esc(kzSummary(items))+'</span></span>'+kzStateHtml(items)+'<span class="go">›</span></button>';
   }
   function kzItemRow(it){
-    var has=kzHas(it), on=PL.id===it.id, sub=kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):"")+(it.free&&!it.bundles.length?" · zdarma":"");
+    var has=kzHas(it), on=PL.id===it.id, sub=esc(kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):""))+(it.free&&!kzOwned(it)?' · <span class="kz-fr">zdarma</span>':"");
     var right=!has?'<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>':on?'<span class="kz-st own">'+(PL.paused?"pozastaveno":"hraje")+'</span>':'';
     return '<button class="mc-name-item mc-in kz-item'+(has?"":" locked")+(on?" on":"")+'" onclick="MC.kzItem(\''+it.id+'\')">'+
-      '<span class="kz-ic">'+kzTypeIc(it)+'</span><span class="nb"><span class="n">'+esc(it.title)+'</span><span class="sub">'+esc(sub)+'</span></span>'+right+'</button>';
+      '<span class="kz-ic">'+kzTypeIc(it)+'</span><span class="nb"><span class="n">'+esc(it.title)+'</span><span class="sub">'+sub+'</span></span>'+right+'</button>';
   }
   function viewKurz(){
     var K=kzIndex(), ks=state.kurz;
@@ -2655,7 +2659,7 @@
     var h2=back+'<div class="mc-sec-head"><h1>'+esc(node.title)+'</h1><p>'+esc(kzSummary(kzLeaves(node.id)))+'</p></div>';
     // Balík bez nároku: nahoře rovnou nabídka (položky jsou dál vidět jako výloha).
     if(!ks.g&&kzState(kzLeaves(node.id))!=="all"&&node.order_url){
-      h2+='<div class="kz-offer"><p>'+(kzState(kzLeaves(node.id))==="none"?"Tenhle balík zatím nemáte. ":"Máte jen část balíku. ")+'Po zaplacení se vám tady odemkne sám.</p>'+
+      h2+='<div class="kz-offer"><p>'+({none:"Tenhle balík zatím nemáte. ",free:"Z tohohle balíku máte zatím jen ukázku zdarma. "}[kzState(kzLeaves(node.id))]||"Máte jen část balíku. ")+'Po zaplacení se vám tady odemkne sám.</p>'+
         '<a class="mc-fab" href="'+esc(node.order_url)+'" target="_blank" rel="noopener" onclick="MC.kzOrdered()">Objednat ›</a></div>';
     }
     var kids=kzKids(node.id), groups=kids.filter(function(x){ return x.type==="group"; }), items=kids.filter(function(x){ return x.type!=="group"; });
