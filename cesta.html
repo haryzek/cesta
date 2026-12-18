@@ -1041,6 +1041,8 @@
   .kz-st{ flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:11px; color:var(--soft); white-space:nowrap; }
   .kz-st svg{ width:14px; height:14px; display:block; }
   .kz-st.own, .kz-st.part{ color:var(--teal); }
+  /* „zdarma“ / „N zdarma“ v pilulce: jediný štítek, který má svítit — ukazujeme, že dáváme obsah zdarma (Bob, 18. 12. 2026). */
+  .kz-st.free{ padding:3px 9px; border-radius:20px; background:var(--teal-soft); color:var(--teal); line-height:1.3; }
   .kz-st.lock{ color:var(--muted); }
   .kz-item, .kz-node{ justify-content:flex-start; }
   .kz-item .nb{ flex:1; }
@@ -2657,7 +2659,7 @@
     var s=kzState(items), n=items.filter(kzHas).length;
     if(s==="all") return '<span class="kz-st own">'+IC.check+'Máte</span>';
     if(s==="some") return '<span class="kz-st part">Máte část</span>';
-    if(s==="free") return '<span class="kz-st part">'+n+' zdarma</span>';
+    if(s==="free") return '<span class="kz-st free">'+n+' zdarma</span>';
     return '<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>';
   }
   function kzTypeIc(it){ return it.type==="video"?IC.kvideo:it.type==="pdf"?IC.kpdf:IC.kaudio; }
@@ -2678,7 +2680,7 @@
   function kzItemRow(it,big,icOnly){
     var has=kzHas(it), on=PL.id===it.id, sub=kzSub(kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):""));
     var right=!has?'<span class="kz-st lock" aria-label="Zamčeno">'+IC.lock+'</span>':on?'<span class="kz-st own">'+(PL.paused?"pozastaveno":"hraje")+'</span>'
-      :(it.free&&!kzOwned(it))?'<span class="kz-st part">zdarma</span>':'';
+      :(it.free&&!kzOwned(it))?'<span class="kz-st free">zdarma</span>':'';
     // Video s náhledem / kniha s obálkou (thumb z build_course.py) místo ikonky.
     var lead=it.thumb&&!icOnly?kzThumb(it,kzTypeIc(it)):'<span class="kz-ic">'+kzTypeIc(it)+'</span>';
     return '<button class="mc-name-item mc-in kz-item'+(big?" big":"")+(has?"":" locked")+(on?" on":"")+'" onclick="MC.kzItem(\''+it.id+'\')">'+
