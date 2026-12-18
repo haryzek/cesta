@@ -36,10 +36,12 @@ Appka přidaná na plochu jede i bez signálu (hotel, letadlo, metro). Stará se
 
 ### Free a Premium
 
-Obě verze jsou technicky tatáž aplikace, liší se pouze rozsahem obsahu. Rozlišení řídí pole `tier` u jednotlivých položek.
+Obě verze jsou technicky tatáž aplikace. Rozdíl existuje jen v ostré appce s přihlášením (`app.stestinaproti.cz`, `window.MC_LOGIN`); GitHub Pages ukazují všechno všem.
 
-- **Free** — omezený obsah, bonus k placenému kurzu, přístup přes členskou sekci kurzu. Položky s `"tier": "free"`.
-- **Premium** — kompletní a průběžně rozšiřovaný obsah, samostatná členská sekce s předplatným 99 Kč/měsíc. Položky s `"tier": "premium"`.
+- **Free** — každý pocit, strach i bolístka jde otevřít, omezený je počet karet uvnitř (a část cvičení, otázek a inspirací). První pomoc, Tělo, Články a Kontakty jsou celé zdarma.
+- **Premium** — kompletní a průběžně rozšiřovaný obsah, předplatné 99 Kč/měsíc. Placený kurz je na předplatném nezávislý.
+
+Co je zdarma, určuje od 18. 12. 2026 soukromý `local/data_wip/tiers.json` při buildu ostré appky (pravidla `local/poznamky/premium/tiery_rozhodnuti.md`). Pole `tier` v `data/` je starší prototypové rozdělení, build ho přepisuje.
 
 ---
 
@@ -100,7 +102,7 @@ Klastry nemají `tier` — o dostupnosti rozhoduje `tier` jednotlivých pocitů 
 Volbou pocitu uživatel říká, co prožívá, když mu není dobře. Každý pocit patří do jednoho klastru.
 
 - **`main`** — když je hodnota `"0"`, pocit není názvem klastru (jde o sekundární pocit). Když se hodnota shoduje s `cluster_id`, jde o hlavní pocit, který je zároveň názvem klastru. Ve výchozím zobrazení se ukazují hlavní pocity; tlačítko „Další" dozobrazí sekundární. Obě skupiny se řadí samostatně podle `sort_order`.
-- Všechny sekundární pocity jsou `"tier": "premium"`. Ve free verzi se tedy zobrazí jen názvy klastrů bez tlačítka „Další".
+- Sekundární pocity mají v `data/` `"tier": "premium"` (prototypové rozdělení), ale **zamčené nejsou** — ostrá appka je má všechny zdarma.
 
 ```json
 {
