@@ -75,7 +75,8 @@
     "title": "Nastavením mysli proti úzkosti a panické atace",
     "duration": 4,
     "sort_order": 1,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0008",
@@ -87,7 +88,8 @@
     "title": "Jak určitě nedýchat",
     "duration": 7,
     "sort_order": 2,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0009",
@@ -99,7 +101,8 @@
     "title": "Jaká technika dýchání zabírá při úzkosti a panické atace",
     "duration": 5,
     "sort_order": 3,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0010",
@@ -111,7 +114,8 @@
     "title": "Progresivní svalová relaxace",
     "duration": 8,
     "sort_order": 4,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0011",
@@ -123,7 +127,8 @@
     "title": "Jak vyzrát nad negativními myšlenkami",
     "duration": 14,
     "sort_order": 5,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0012",
@@ -135,7 +140,8 @@
     "title": "Jak přesvědčit sama sebe",
     "duration": 7,
     "sort_order": 6,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0013",
@@ -147,7 +153,8 @@
     "title": "Když tělo hýbe duší",
     "duration": 3,
     "sort_order": 7,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0014",
@@ -159,7 +166,8 @@
     "title": "Svižná chůze, malý velký zázrak",
     "duration": 8,
     "sort_order": 8,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0015",
@@ -171,7 +179,8 @@
     "title": "Zaměření plné všímavosti směrem dovnitř",
     "duration": 4,
     "sort_order": 9,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0016",
@@ -183,7 +192,8 @@
     "title": "Není důvod k panice",
     "duration": 10,
     "sort_order": 10,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0017",
@@ -195,7 +205,8 @@
     "title": "První pomoc při panické atace",
     "duration": 8,
     "sort_order": 11,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0018",
@@ -207,7 +218,8 @@
     "title": "Přehlídka výzbroje proti úzkosti a panické atace",
     "duration": 13,
     "sort_order": 12,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0019",
@@ -230,7 +242,8 @@
     "title": "Co je panická ataka a jak probíhá?",
     "duration": 5,
     "sort_order": 1,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0021",
@@ -242,7 +255,8 @@
     "title": "Co je panická porucha a jak probíhá?",
     "duration": 5,
     "sort_order": 2,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0022",
@@ -254,7 +268,8 @@
     "title": "Co se ve mně děje při panice? (neurobiologie paniky)",
     "duration": 6,
     "sort_order": 3,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0023",
@@ -266,7 +281,8 @@
     "title": "Bezprostřední příčiny panické ataky",
     "duration": 8,
     "sort_order": 4,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0024",
@@ -278,7 +294,8 @@
     "title": "Původ panické poruchy",
     "duration": 7,
     "sort_order": 5,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0025",
@@ -290,7 +307,8 @@
     "title": "Není důvod k panice",
     "duration": 10,
     "sort_order": 6,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0026",
@@ -302,7 +320,8 @@
     "title": "Jak fungují automatické negativní myšlenky při panice",
     "duration": 3,
     "sort_order": 7,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0027",
@@ -314,7 +333,8 @@
     "title": "Jak zastavit negativní myšlenky",
     "duration": 11,
     "sort_order": 8,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0028",
@@ -326,7 +346,8 @@
     "title": "První pomoc při panické atace",
     "duration": 8,
     "sort_order": 9,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0029",
@@ -338,7 +359,8 @@
     "title": "Farmakoterapie panické poruchy",
     "duration": 4,
     "sort_order": 10,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0030",
@@ -350,7 +372,8 @@
     "title": "Léčba benzodiazepiny při panické poruše",
     "duration": 4,
     "sort_order": 11,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0031",
@@ -362,7 +385,8 @@
     "title": "Léčba antidepresivy při panické poruše",
     "duration": 5,
     "sort_order": 12,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0032",
@@ -374,7 +398,8 @@
     "title": "Kognitivně-behaviorální terapie panické poruchy",
     "duration": 4,
     "sort_order": 13,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0033",
@@ -386,7 +411,8 @@
     "title": "Psychoterapie panické poruchy",
     "duration": 3,
     "sort_order": 14,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0034",
@@ -409,7 +435,8 @@
     "title": "Svalová relaxace obecně",
     "duration": 4,
     "sort_order": 1,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0036",
@@ -421,7 +448,8 @@
     "title": "Autogenní trénink",
     "duration": 3,
     "sort_order": 2,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0037",
@@ -433,7 +461,8 @@
     "title": "Rychlá aplikovaná relaxace – úvod",
     "duration": 5,
     "sort_order": 3,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0038",
@@ -445,7 +474,8 @@
     "title": "Aplikovaná relaxace – postup",
     "duration": 5,
     "sort_order": 4,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0039",
@@ -461,7 +491,8 @@
     "ex_ids": [
       "ex_0013"
     ],
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0040",
@@ -477,7 +508,8 @@
     "ex_ids": [
       "ex_0014"
     ],
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0041",
@@ -493,7 +525,8 @@
     "ex_ids": [
       "ex_0015"
     ],
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0042",
@@ -509,7 +542,8 @@
     "ex_ids": [
       "ex_0016"
     ],
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0043",
@@ -525,7 +559,8 @@
     "ex_ids": [
       "ex_0017"
     ],
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0044",
@@ -541,7 +576,8 @@
     "ex_ids": [
       "ex_0018"
     ],
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0045",
@@ -564,7 +600,8 @@
     "title": "Vyhýbavé chování a agorafobie",
     "duration": 6,
     "sort_order": 1,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0047",
@@ -576,7 +613,8 @@
     "title": "Úvod k expoziční terapii",
     "duration": 5,
     "sort_order": 2,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0048",
@@ -588,7 +626,8 @@
     "title": "Proč expoziční terapie funguje",
     "duration": 5,
     "sort_order": 3,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0049",
@@ -600,7 +639,8 @@
     "title": "Typy expoziční terapie",
     "duration": 5,
     "sort_order": 4,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0050",
@@ -612,7 +652,8 @@
     "title": "Přímá expozice in vivo",
     "duration": 6,
     "sort_order": 5,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0051",
@@ -624,7 +665,8 @@
     "title": "Expoziční terapie zaplavením",
     "duration": 2,
     "sort_order": 6,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0052",
@@ -636,7 +678,8 @@
     "title": "Jak správně sestavit žebříček zátěžových situací (arachnofobie)",
     "duration": 4,
     "sort_order": 7,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0053",
@@ -648,7 +691,8 @@
     "title": "Příklad harmonogramu expozice",
     "duration": 4,
     "sort_order": 8,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0054",
@@ -660,7 +704,8 @@
     "title": "Shrnutí expoziční terapie a pár tipů",
     "duration": 6,
     "sort_order": 9,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0055",
@@ -672,7 +717,8 @@
     "title": "Co je systematická desenzitizace?",
     "duration": 5,
     "sort_order": 10,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0056",
@@ -684,7 +730,8 @@
     "title": "Příprava na systematickou desenzitizaci (krok 1-2)",
     "duration": 4,
     "sort_order": 11,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0057",
@@ -696,7 +743,8 @@
     "title": "Příprava na systematickou desenzitizaci (krok 3)",
     "duration": 4,
     "sort_order": 12,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0058",
@@ -708,7 +756,8 @@
     "title": "Průběh vlastní systematické desenzitizace",
     "duration": 7,
     "sort_order": 13,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0059",
@@ -720,7 +769,8 @@
     "title": "Systematická desenzitizace – shrnutí",
     "duration": 3,
     "sort_order": 14,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0060",
@@ -743,7 +793,8 @@
     "title": "Co je interoceptivní expozice při panické poruše",
     "duration": 3,
     "sort_order": 1,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0062",
@@ -755,7 +806,8 @@
     "title": "Bezpečné provádění interoceptivní expozice",
     "duration": 3,
     "sort_order": 2,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0063",
@@ -767,7 +819,8 @@
     "title": "Kontrolované dýchání a jeho význam",
     "duration": 3,
     "sort_order": 3,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0064",
@@ -779,7 +832,8 @@
     "title": "Dechový trénink – postup",
     "duration": 4,
     "sort_order": 4,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0065",
@@ -791,7 +845,8 @@
     "title": "Expozice hyperventilaci – úvod",
     "duration": 3,
     "sort_order": 5,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0066",
@@ -803,7 +858,8 @@
     "title": "Nácvik expozice hyperventilaci",
     "duration": 3,
     "sort_order": 6,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0067",
@@ -815,7 +871,8 @@
     "title": "Další typy interoceptivní expozice",
     "duration": 4,
     "sort_order": 7,
-    "added_at": "2026-12-10"
+    "added_at": "2026-12-10",
+    "thumb": true
   },
   {
     "id": "crs_0068",
