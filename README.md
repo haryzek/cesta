@@ -28,7 +28,7 @@ Repozitář je veřejný (vyžaduje to Pages) — u prototypových dat je to př
 
 Appka přidaná na plochu jede i bez signálu (hotel, letadlo, metro). Stará se o to service worker `sw.js` v kořeni:
 
-- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 19 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + katalog kurzu `course.json` pro V1; `VERSION` mc-v6). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
+- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 20 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + katalog kurzu `course.json` a program `paths.json` pro V1; `VERSION` mc-v7). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
 - **HTML a JSON: network-first se 4s timeoutem** (`NET_TIMEOUT`), při výpadku nebo timeoutu sáhne do cache. Online se appka chová jako dřív — push je po zavření a otevření hned vidět. Navigace bez cache spadne aspoň na `cesta.html`.
 - **Fonty (Google Fonts) a obrázky: cache-first**, na pozadí se obnoví.
 - **Verze:** konstanta `VERSION` (teď `mc-v2`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
@@ -686,6 +686,12 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ---
 
+### Kurz, Program, Předplatné, přihlášení (jen ostrá appka, od 12/2026)
+
+Tyhle sekce existují jen tam, kde build vloží `window.MC_LOGIN` (`app.stestinaproti.cz`); na GitHub Pages se nenačítají ani jejich data (`course.json`, `paths.json`). **Kurz** = knihovna balíků → kapitoly → videa, nahrávky a PDF, přístup podle koupených balíků. **Program Zklidnění úzkosti** = 13 týdnů, stránka týdne s nahrávkou a tabulkou zápisů relaxace, týden posouvá uživatel. **Předplatné** odemyká plný obsah, bez něj běží verze zdarma s omezeným počtem karet. Chování, názvy funkcí a pasti popisuje CLAUDE.md („Jediná verze appky“); tenhle dokument je do detailu nerozepisuje.
+
+---
+
 ## Novinky 24.–25. 11. 2026 (souhrn, podrobně v CLAUDE.md)
 
 - **Úvodní obrazovka v2** (`CONSENT_VER=2`): zhuštěný text na jednu obrazovku (`consentHtml`, plné znění `disclaimerHtml` v O appce) a povinná volba oslovení **Muž / Žena** (`USER.profile.gender`; změna v Nastavení → Oslovení).
@@ -831,6 +837,7 @@ Veškeré výpočty (interleaving, skórování, agregace profilu) jsou nad daty
 | Triplet přerámování | ✅ kompletní 116/116 klastrů (5415 R / 3875 Q / 3747 A), přeřazený a učesaný 15.–16. 10., škrtání v appce |
 | Strachy, situace, bolístky | ✅ nasazené v datech i appce; 44× `[ověřit]`, škrtání hlášek na 15 čeká |
 | Ostatní obsah (články 112, cvičení 71, oddíly 11, inspirace 202, otázky 196, krizovka 12, tělo 31) | ✅ nasazený; cvičení, oddíly, otázky a inspirace zrevidované Bobem 11/2026, články = kopie z blogu |
+| Ostrá appka V1 na `app.stestinaproti.cz` (přihlášení e-mailem a kódem, Kurz, Program Zklidnění úzkosti, předplatné, verze zdarma) | ✅ nasazená 12/2026 z téhož `cesta.html`, vše za `window.MC_LOGIN`; GitHub Pages beze změny. Popis v CLAUDE.md („Jediná verze appky“) |
 | Embed kompletní verze do Miowebu | 🔲 neověřeno (nově i výška proudu karet) |
 | Provizorní admin (škrtání v appce) | 🔲 na závěr před road tripem |
 | Admin nástroj | 🔲 k přestavbě od základu (stávající je zastaralý) |
@@ -864,7 +871,7 @@ cesta/
 ├── cesta.html     ★ aplikace — jediný živý HTML soubor
 ├── manifest.json            PWA (spuštění z plochy mobilu)
 ├── sw.js                    service worker — offline režim (precache obalu i dat)
-├── data/                    16 datových JSONů (obsah aplikace)
+├── data/                    20 JSONů (16 obsahových + tag_groups, contacts, course, paths)
 ├── assets/                  ikony
 ├── README.md                tento dokument — jak věci JSOU
 ├── CLAUDE.md                pracovní brífink pro Claude Code
@@ -872,6 +879,8 @@ cesta/
                              git → soukromé haryzek/cesta-local, od 22. 10. 2026)
     ├── TODO-napadnik.md     úkoly, nápady, strategie (mapa složky: local/README.md)
     ├── data_wip/            zdrojáky obsahu před nasazením do data/ (+ tagy.json)
+    ├── app/                 ostrá appka V1 (build, vrátný, nástroje)
+    ├── kurz/, program/      zdroje katalogu kurzu a programu + buildy do data/
     ├── _prompty/            prompty pro generování obsahu
     ├── kontrola/            odborné kontroly a přehledy
     ├── tests/               headless testy appky
