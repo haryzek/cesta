@@ -28,7 +28,7 @@ Repozitář je veřejný (vyžaduje to Pages) — u prototypových dat je to př
 
 Appka přidaná na plochu jede i bez signálu (hotel, letadlo, metro). Stará se o to service worker `sw.js` v kořeni:
 
-- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 20 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + katalog kurzu `course.json` a program `paths.json` pro V1; `VERSION` mc-v7). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
+- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 22 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + katalog kurzu `course.json` a program `paths.json` pro V1; `VERSION` mc-v7). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
 - **HTML a JSON: network-first se 4s timeoutem** (`NET_TIMEOUT`), při výpadku nebo timeoutu sáhne do cache. Online se appka chová jako dřív — push je po zavření a otevření hned vidět. Navigace bez cache spadne aspoň na `cesta.html`.
 - **Fonty (Google Fonts) a obrázky: cache-first**, na pozadí se obnoví.
 - **Verze:** konstanta `VERSION` (teď `mc-v2`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
@@ -686,6 +686,14 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ---
 
+### Balíčky karet (jen ostrá appka, od 21. 12. 2026)
+
+Třetí široká dlaždice. Rozcestník: Citlivosti, Otázky, Inspirace (poslední dva vedou do svých sekcí). **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál.
+
+- `decks.json`: `id` (`deck_NNNN`), `name`, `perex`, `sort_order`, `added_at`, `tone`, `intro` {`title`, `text[]`}, `n` (počet karet celkem).
+- `deck_cards.json`: `id` (`dc_NNNN`), `deck_id`, `sort_order`, `name`, `schemas`, `text`, `quotes[2]`, `tier`, `added_at`, `depth` {…}. **Ve veřejném repu jsou jen karty zdarma**, zbytek jde do prémiového balíku.
+- Rod v textech: `ý(á)`, `(a)` a nepravidelné tvary `{sám|sama}`; rozepisuje `deckText`.
+
 ### Kurz, Program, Předplatné, přihlášení (jen ostrá appka, od 12/2026)
 
 Tyhle sekce existují jen tam, kde build vloží `window.MC_LOGIN` (`app.stestinaproti.cz`); na GitHub Pages se nenačítají ani jejich data (`course.json`, `paths.json`). **Kurz** = knihovna balíků → kapitoly → videa, nahrávky a PDF, přístup podle koupených balíků. **Program Zklidnění úzkosti** = 13 týdnů, stránka týdne s nahrávkou a tabulkou zápisů relaxace, týden posouvá uživatel. **Předplatné** odemyká plný obsah, bez něj běží verze zdarma s omezeným počtem karet. Chování, názvy funkcí a pasti popisuje CLAUDE.md („Jediná verze appky“); tenhle dokument je do detailu nerozepisuje.
@@ -871,7 +879,7 @@ cesta/
 ├── cesta.html     ★ aplikace — jediný živý HTML soubor
 ├── manifest.json            PWA (spuštění z plochy mobilu)
 ├── sw.js                    service worker — offline režim (precache obalu i dat)
-├── data/                    20 JSONů (16 obsahových + tag_groups, contacts, course, paths)
+├── data/                    22 JSONů (16 obsahových + tag_groups, contacts, course, paths, decks, deck_cards)
 ├── assets/                  ikony
 ├── README.md                tento dokument — jak věci JSOU
 ├── CLAUDE.md                pracovní brífink pro Claude Code

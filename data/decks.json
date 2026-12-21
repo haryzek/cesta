@@ -1,0 +1,20 @@
+[
+ {
+  "id": "deck_0001",
+  "name": "Citlivosti",
+  "perex": "Osmnáct citlivých míst, která si neseme z dětství. Poznáte se v některém?",
+  "sort_order": 1,
+  "added_at": "2026-12-21",
+  "tone": "violet",
+  "intro": {
+   "title": "Citlivosti",
+   "text": [
+    "Každý máme svá citlivá místa. Vznikla dávno, většinou v dětství, a měla nás chránit. Ozývají se dodnes, i když už často nemusí.",
+    "Tady jich najdete osmnáct. Odborně se jim říká schémata. Listujte a všímejte si, co ve vás zarezonuje. Většina lidí se pozná hned v několika.",
+    "Kde se zastavíte, jděte **Do hloubky**: odkud se citlivost bere, co si s ní říkáme a jak se s ní snažíme vyrovnat.",
+    "Není to test ani diagnóza. Spíš mapa, na které se můžete najít."
+   ]
+  },
+  "n": 18
+ }
+]
