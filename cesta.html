@@ -1364,6 +1364,11 @@
   .dp-goal{ margin-top:18px; padding:18px; border-radius:16px; background:var(--violet-soft); border:1.5px solid var(--tone); }
   .dp-goal b{ display:block; margin-bottom:6px; font-size:14px; color:var(--tone); }
   .dp-s .dp-goal p{ font-family:var(--serif); font-size:18px; line-height:1.45; color:var(--text); font-variation-settings:'opsz' 24; }
+  /* Co s tím?: stejný výběr pocitů jako pod strachem a bolístkou, řádky lícují s textem ponoru. */
+  .dp-what .mc-under{ margin:0; padding:0; border:0; }
+  #mc-root .mc-ponor .dp-what .mc-under h2{ font-size:24px; }
+  .mc-ponor .dp-what .mc-under p{ margin:12px 0 0; }
+  .mc-ponor .dp-what .mc-list{ padding:16px 0 0; margin:0; }
   .dp-back{ display:flex; justify-content:center; padding:28px var(--gutter) 0; }
   #mc-root[data-player] .mc-ponor .fs-body{ padding-bottom:calc(var(--pl-h) + 24px); }
   /* Moje oblíbené s balíčky: Všechny karty přes celou šířku, pod ní dvě dvojice. */
@@ -1581,6 +1586,7 @@
     kurz:{ b:null, g:null, lock:null, v:null, pending:false },
     prog:{ week:null, intro:false, entry:null, fin:false },   // Program: otevřený týden, úvod, zápis relaxace (modal)   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
     decks:{ id:null },          // Balíčky karet: otevřený balíček
+    deepSel:{},                 // pocity zaškrtnuté na konci Do hloubky („Co s tím?“)
     deep:null,                  // Do hloubky: ID karty, vrstva přes celou obrazovku (i z Oblíbených)
     contacts:{ centers:false, kraj:null, chats:false, last:ctKrajSaved() },
     // view: gates | feelings | fears | fearGroup | situation | pains | pain | detail (triplet)
@@ -3366,7 +3372,7 @@
     });
     h+='</ul>';
     var n=Object.keys(sel).length;
-    if(n>0) h+=fabPair("selReset('"+(toggleFn==="rfSitToggle"?"sit":"pain")+"')",openFn+"()",answersForClusters(Object.keys(sel)));
+    if(n>0&&openFn!=="deepOpen") h+=fabPair("selReset('"+(toggleFn==="rfSitToggle"?"sit":"pain")+"')",openFn+"()",answersForClusters(Object.keys(sel)));
     return h;
   }
   // Spodní dvojice tlačítek při výběru pocitů (od 25. 11. 2026, stejný vzor jako filtr):
@@ -3910,7 +3916,7 @@
     });
     return h+'</svg>';
   }
-  var DEEP_NAV=[["o","O čem to je"],["f","Pocity"],["c","Původ"],["n","Potřeby a strachy"],["b","Přesvědčení"],["s","Strategie"],["e","Kudy dál"]];
+  var DEEP_NAV=[["o","O čem to je"],["f","Pocity"],["c","Původ"],["n","Potřeby a strachy"],["b","Přesvědčení"],["s","Strategie"],["e","Kudy dál"],["w","Co s tím?"]];
   function deepLi(a,cls){ return '<ul class="dp-li'+(cls?" "+cls:"")+'">'+a.map(function(t){ return '<li>'+esc(deckText(t))+'</li>'; }).join("")+'</ul>'; }
   function deepEx(t){ return t?'<div class="dp-ex"><b>Příklad</b>'+esc(deckText(t))+'</div>':''; }
   function deepP(a){ return a.map(function(t){ return '<p>'+esc(deckText(t))+'</p>'; }).join(""); }
@@ -3935,7 +3941,12 @@
       '<h4>Lidé a svět</h4>'+deepLi(D.world)+'<h4>Jak to zní v hlavě</h4><div class="dp-voices">'+D.voices.map(function(v){ return '<span>„'+esc(deckText(v))+'“</span>'; }).join("")+'</div>'+deepEx(D.belief_example));
     h+=sec("s","Strategie přežití",deepP([D.strategies])+deepSt(IC.stgive,"Podlehnutí",D.give)+deepSt(IC.stavoid,"Vyhýbání se",D.avoid)+deepSt(IC.stfight,"Boj",D.fight));
     h+=sec("e","Kudy dál",deepP([D.end])+'<div class="dp-goal"><b>Cíl</b><p>'+esc(deckText(D.goal))+'</p></div>');
-    return h+'<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div></div>';
+    // „Co s tím?“ (21. 12. 2026): jádrové pocity karty → Přerámování, Zpět vrátí sem. Výběr drží state.deepSel.
+    var sel=state.deepSel, n=Object.keys(sel).length;
+    h+='<section class="dp-s dp-what" id="dp-w">'+feelingPicker("Co s tím?","Vyberte pocity, které vám k tomu sedí, a podívejte se na ně jinak.",c.cluster_ids||[],sel,"deepToggle","deepOpen")+'</section>';
+    h+='<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div>';
+    if(n) h+='<div class="fs-foot"><button class="mc-fab mc-clear sel" onclick="MC.deepReset()">Zrušit</button><button class="mc-fab" onclick="MC.deepOpen()">Přerámovat ('+answersForClusters(Object.keys(sel))+')</button></div>';
+    return h+'</div>';
   }
   // Pilulka kapitoly svítí podle toho, co je právě na obrazovce.
   function bindDeep(){
@@ -4595,7 +4606,7 @@
       state.rf.detailTitle=null; state.rf.origin="feelings";
       enterRfDetail();
     },
-    rfBack:function(){ state.rf.view=state.rf.origin||"feelings"; scrollTop(); render(); },
+    rfBack:function(){ if(state.rf.origin==="deck"){ if(RET.length){ restoreSnap(RET.pop()); return; } state.rf.origin="feelings"; } state.rf.view=state.rf.origin||"feelings"; scrollTop(); render(); },
     // brány
     rfGate:function(g){ var rf=state.rf; rf.view=g||"gates"; if(g==="fears"){ rf.fearGroup=null; } if(g==="pains"){ rf.pain=null; rf.painCat=null; } scrollTop(); render(); },
     rfFearSearch:function(v){ state.rf.fearSearch=v; render(); refocus(v); },
@@ -4659,8 +4670,10 @@
     // na cílové stránce) ho tam vrátí — i se scrollem. Menu, dlaždice a Domů zásobník mažou.
     cross:function(fn,a,b){
       var snap={ nav:JSON.parse(JSON.stringify({ page:state.page, section:state.section, detail:state.detail, rf:state.rf, journey:state.journey, fav:state.fav, kurz:state.kurz, prog:state.prog, decks:state.decks, deep:state.deep })), y:window.scrollY||0 };
+      var wasDeep=!!state.deep;
       if(state.deep){ var db=document.querySelector(".mc-ponor .fs-body"); snap.deepY=db?db.scrollTop:0; state.deep=null; }
-      if(freeUser()&&state.swipe.key&&document.getElementById("mc-swipe")) snap.swipe={ key:state.swipe.key, ids:state.swipe.ids.slice(), index:state.swipe.index };
+      // Z ponoru se vrací na tutéž kartu, i když ji „Jen nové“ mezitím počítá za viděnou.
+      if((freeUser()||wasDeep)&&state.swipe.key&&document.getElementById("mc-swipe")) snap.swipe={ key:state.swipe.key, ids:state.swipe.ids.slice(), index:state.swipe.index };
       MC[fn](a,b);
       RET.push({ snap:snap, entry:navSig() });
       render();   // ať tlačítko Zpět na cílové stránce už ví o návratu
@@ -4678,7 +4691,20 @@
     // balíčky karet
     deck:function(id){ state.decks.id=id; state.swipe.key=null; state.swipe.ids=[]; scrollTop(); render(); },
     deckBack:function(){ state.decks.id=null; scrollTop(); render(); },
-    deep:function(id){ state.deep=id; render(); },
+    deep:function(id){ state.deep=id; state.deepSel={}; render(); },
+    deepToggle:function(cid){ var s=state.deepSel; if(s[cid]) delete s[cid]; else s[cid]=1; render(); },
+    deepReset:function(){ state.deepSel={}; render(); },
+    deepOpen:function(cid){
+      var c=(itemIndex.deck_cards||{})[state.deep], cids=c?(cid?[cid]:(c.cluster_ids||[]).filter(function(x){ return state.deepSel[x]; })):[];
+      if(cids.length) MC.cross("deckRf",cids,{ name:c.name, order:c.cluster_ids });
+    },
+    // Triplet otevřený z karty balíčku; Zpět (rfBack, origin deck) vrátí do Do hloubky na stejné místo.
+    deckRf:function(cids,o){
+      var rf=state.rf; state.page="section"; state.section="reframing"; state.detail=null;
+      rf.detailMode=cids.length===1?"single":"merged";
+      rf.detailClusters=cids.map(function(x){ return { cluster_id:x, count:1, rank:o.order.indexOf(x) }; });
+      rf.detailTitle=o.name; rf.origin="deck"; enterRfDetail();
+    },
     deepClose:function(){ state.deep=null; render(); },
     deepTo:function(k){ var b=document.querySelector(".mc-ponor .fs-body"), e=document.getElementById("dp-"+k); if(b&&e) b.scrollTo({ top:k==="o"?0:e.offsetTop-4, behavior:"smooth" }); },
     // oblíbené
@@ -5049,7 +5075,7 @@
   function restoreSnap(r){
     var n=r.snap.nav; state.page=n.page; state.section=n.section; state.detail=n.detail; state.rf=n.rf; state.journey=n.journey; state.fav=n.fav; if(n.kurz) state.kurz=n.kurz; if(n.prog){ state.prog=n.prog; state.prog.entry=null; state.prog.fin=false; } if(n.decks) state.decks=n.decks; state.deep=n.deep||null;
     state.menuOpen=false; state.swipe.key=null; state.swipe.ids=[];
-    if(r.snap.swipe&&freeUser()){ state.swipe.key=r.snap.swipe.key; state.swipe.ids=r.snap.swipe.ids; state.swipe.index=r.snap.swipe.index; }
+    if(r.snap.swipe){ state.swipe.key=r.snap.swipe.key; state.swipe.ids=r.snap.swipe.ids; state.swipe.index=r.snap.swipe.index; }
     render();
     try{ window.scrollTo(0,r.snap.y||0); }catch(e){}
     if(r.snap.deepY){ var db=document.querySelector(".mc-ponor .fs-body"); if(db) db.scrollTop=r.snap.deepY; }

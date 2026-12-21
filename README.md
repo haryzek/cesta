@@ -688,10 +688,10 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ### Balíčky karet (jen ostrá appka, od 21. 12. 2026)
 
-Třetí široká dlaždice. Rozcestník: Citlivosti, Otázky, Inspirace (poslední dva vedou do svých sekcí). **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál.
+Třetí široká dlaždice. Rozcestník: Citlivosti, Otázky, Inspirace (poslední dva vedou do svých sekcí). **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál a „Co s tím?“ (pět jádrových pocitů z `cluster_ids`, vedou do Přerámování).
 
 - `decks.json`: `id` (`deck_NNNN`), `name`, `perex`, `sort_order`, `added_at`, `tone`, `intro` {`title`, `text[]`}, `n` (počet karet celkem).
-- `deck_cards.json`: `id` (`dc_NNNN`), `deck_id`, `sort_order`, `name`, `schemas`, `text`, `quotes[2]`, `tier`, `added_at`, `depth` {…}. **Ve veřejném repu jsou jen karty zdarma**, zbytek jde do prémiového balíku.
+- `deck_cards.json`: `id` (`dc_NNNN`), `deck_id`, `sort_order`, `name`, `schemas`, `cluster_ids` (5), `text`, `quotes[2]`, `tier`, `added_at`, `depth` {…}. **Ve veřejném repu jsou jen karty zdarma**, zbytek jde do prémiového balíku.
 - Rod v textech: `ý(á)`, `(a)` a nepravidelné tvary `{sám|sama}`; rozepisuje `deckText`.
 
 ### Kurz, Program, Předplatné, přihlášení (jen ostrá appka, od 12/2026)

@@ -276,6 +276,13 @@
    "end": "Schéma „Selhání“ je hluboce zakořeněný pocit vlastní neschopnosti.",
    "goal": "Pracovat na budování zdravého sebevědomí a objevit způsoby, jak přistupovat k výzvám bez strachu ze selhání."
   },
+  "cluster_ids": [
+   "cl_0051",
+   "cl_0049",
+   "cl_0037",
+   "cl_0050",
+   "cl_0038"
+  ],
   "tier": "free"
  },
  {
@@ -555,6 +562,13 @@
    "end": "Schéma „Podřízení se“ ukazuje na problém s nastavením zdravých hranic a sebedůvěrou.",
    "goal": "Učit se prosazovat své potřeby, vyjadřovat emoce bezpečně a budovat zdravé vztahy bez pocitu vnitřního útlaku."
   },
+  "cluster_ids": [
+   "cl_0071",
+   "cl_0070",
+   "cl_0072",
+   "cl_0085",
+   "cl_0073"
+  ],
   "tier": "free"
  },
  {
@@ -833,6 +847,13 @@
    "end": "Schéma „Sebeobětování“ odhaluje hlubokou potřebu být přijímán skrze péči o druhé.",
    "goal": "Postupně nastavit zdravé hranice, posílit schopnost vnímat vlastní potřeby a pěstovat sebelásku bez pocitu viny."
   },
+  "cluster_ids": [
+   "cl_0075",
+   "cl_0074",
+   "cl_0096",
+   "cl_0092",
+   "cl_0071"
+  ],
   "tier": "free"
  },
  {
@@ -1110,6 +1131,13 @@
    "end": "Schéma „Hledání souhlasu a uznání“ vede k odcizení od vlastního já a závislosti na zpětné vazbě okolí.",
    "goal": "Podpora autenticity a nezávislosti v rozhodování i sebevnímání."
   },
+  "cluster_ids": [
+   "cl_0078",
+   "cl_0077",
+   "cl_0049",
+   "cl_0074",
+   "cl_0030"
+  ],
   "tier": "free"
  },
  {
@@ -1383,6 +1411,13 @@
    "end": "Schéma „Nesplnitelné nároky a kritičnost“ vede k chronickému napětí a nespokojenosti.",
    "goal": "Přijetí vlastní nedokonalosti, zmírnění vnitřního tlaku a podpora radosti a spontaneity."
   },
+  "cluster_ids": [
+   "cl_0098",
+   "cl_0097",
+   "cl_0094",
+   "cl_0049",
+   "cl_0102"
+  ],
   "tier": "free"
  }
 ]
