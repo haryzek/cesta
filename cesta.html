@@ -66,7 +66,7 @@
     --empty:#3A3226; --done:#6FBBA6; --missed:#E08252;
 
     /* Tón sekce: akční sekce (První pomoc, Tělo, Přerámování, Cvičení) jedou
-       červeně, čtecí (Otázky, Inspirace, Články, O appce) zeleně. Nadpisy,
+       červeně, čtecí (Otázky, Citáty, Články, O appce) zeleně. Nadpisy,
        odrážky a ikonky se řídí --tone; data-tone se přepíná na #mc-root podle
        otevřené sekce. Výchozí = accent. */
     --tone:var(--accent); --tone-soft:var(--accent-dim);
@@ -222,7 +222,7 @@
 
   /* Text nad dlaždicemi začíná na lince textů v dlaždicích (gutter + rámeček + padding), zprava stejně. */
   .mc-home-intro{ padding:24px calc(var(--gutter) + 1px + var(--tile-pad)) 14px; }
-  /* „Dnešní inspirace“ je štítek, ne nadpis appky — hlavní slovo má citát. */
+  /* „Dnešní citát“ je štítek, ne nadpis appky — hlavní slovo má citát. */
   .mc-home-intro .mc-eyebrow{ color:var(--tone); margin-bottom:0; }
   .mc-home-intro p{ color:var(--soft); font-size:15px; line-height:1.55; margin-top:8px; }
   /* Citát dne — velikost jako názvy dlaždic, ale tenký řez. */
@@ -336,9 +336,9 @@
     border:1px solid var(--border); color:var(--soft); padding:7px 10px; border-radius:8px; cursor:pointer; transition:all .15s ease; }
   #mc-root .mc-vt svg{ width:16px; height:16px; display:block; }
   @media (hover:hover){ #mc-root .mc-vt:hover{ color:var(--text); } }
-  /* Otázky / Inspirace: Filtr a přepínač v řádku s nadpisem, přicvaknuté k pravé hraně. */
+  /* Otázky / Citáty: Filtr a přepínač v řádku s nadpisem, přicvaknuté k pravé hraně. */
   .mc-sec-row .mc-head-tools{ padding:0; flex-wrap:nowrap; margin-left:auto; }
-  /* Karty Otázek a Inspirace bez scrollu stránky — stejně jako zápisník přerámování. */
+  /* Karty Otázek a Citátů bez scrollu stránky — stejně jako zápisník přerámování. */
   .mc-qfold .mc-swipe-wrap{ padding-top:0; }
   .mc-qfold .mc-swipe{ height:calc(100vh - 200px); height:calc(100svh - 200px); min-height:360px; }
   .mc-submenu .mc-filter-btn svg{ width:15px; height:15px; }
@@ -521,7 +521,7 @@
   #mc-root[data-page="fill"] .mc-folder{ min-height:calc(100vh - 69px); min-height:calc(100dvh - 69px); display:flex; flex-direction:column; }
   #mc-root[data-page="fill"] .mc-folder .mc-swipe-wrap{ flex:1; min-height:0; display:flex; flex-direction:column; }
   #mc-root[data-page="fill"] .mc-folder .mc-swipe{ flex:1; height:auto; min-height:300px; max-height:none; }
-  /* Symetrie (24. 11. 2026): řádek nad kartou (Zpět + záložky + přepínač, u Otázek a Inspirace nadpis
+  /* Symetrie (24. 11. 2026): řádek nad kartou (Zpět + záložky + přepínač, u Otázek a Citátů nadpis
      + Filtr + přepínač) i lišta pod kartou mají nad sebou a pod sebou stejných 16 px — vycentrované
      ve volném prostoru mezi horní lištou appky / spodkem obrazovky a kartou. */
   #mc-root[data-page="fill"] .mc-sfoot{ padding:16px var(--gutter); }
@@ -1460,7 +1460,7 @@
     body:         { dataKey:"body",         store:"body",         label:"Tělesné příznaky",  render:"doclist", titleField:"name", alpha:true,  search:true  },
     exercises:    { dataKey:"exercises",    store:"exercises",    label:"Cvičení",           render:"cards",   titleField:"name",  timeField:"duration",     redakce:true, redakceOrder:"journey", redakceLabel:"Oddíly", redakceDefault:true, info:true },
     articles:     { dataKey:"articles",     store:"articles",     label:"Články",            render:"cards",   titleField:"title", timeField:"reading_time", redakce:true, redakceLabel:"Výběr redakce", redakceStar:true, readable:true },
-    inspirations: { dataKey:"inspirations", store:"inspirations", label:"Inspirace",         render:"quotes",  redakce:false },
+    inspirations: { dataKey:"inspirations", store:"inspirations", label:"Citáty",         render:"quotes",  redakce:false },
     questions:    { dataKey:"questions",    store:"questions",    label:"Otázky",            render:"quotes",  redakce:false }
   };
 
@@ -1469,7 +1469,7 @@
                     "reframings","reframing_questions","reframing_actions","pains","situations","inspirations","questions","deck_cards"];
   // mapování store -> {dataKey, jak zobrazit v oblíbených}
   // detail:true = položka má vlastní stránku, na kterou se dá z oblíbených
-  // prokliknout. Přerámování, Inspirace a Otázky detail nemají ani ve svých
+  // prokliknout. Přerámování, Citáty a Otázky detail nemají ani ve svých
   // sekcích, takže tam odkaz nepatří.
   // kind musí odpovídat tomu, jak položka vypadá ve své sekci — Podnětné
   // otázky se tam sázejí jako quote karty, takže i tady.
@@ -1486,7 +1486,7 @@
     { store:"pains",               dataKey:"hlasky",       label:"Bolístky",             kind:"text" },
     // Věty pod konkrétním strachem (sitr_NNNN, od 24. 11. 2026); meta = jméno strachu.
     { store:"situations",          dataKey:"sitref",       label:"Strachy",              kind:"text" },
-    { store:"inspirations",        dataKey:"inspirations", label:"Inspirace",            kind:"quote" },
+    { store:"inspirations",        dataKey:"inspirations", label:"Citáty",            kind:"quote" },
     { store:"questions",           dataKey:"questions",    label:"Podnětné otázky",      kind:"quote" },
     { store:"deck_cards",          dataKey:"deck_cards",   label:"Karty",                kind:"deck" }
   ];
@@ -1559,7 +1559,7 @@
     // Přerámování / Otázky / Úkoly, Oblíbené, Zpět) zůstává krátké — tam jde o typ odpovědi.
     { key:"reframing",    label:"Přerámování myšlenek", icon:"reframing", kind:"reframing", tile:true, tone:"teal", sep:true },
     { key:"questions",    label:"Otázky",           icon:"questions",    kind:"content",   tile:true, tone:"teal" },
-    { key:"inspirations", label:"Inspirace",        icon:"inspirations", kind:"content",   tile:true, tone:"teal" },
+    { key:"inspirations", label:"Citáty",        icon:"inspirations", kind:"content",   tile:true, tone:"teal" },
     // Balíčky karet (21. 12. 2026): jen s MC_LOGIN, na homepage třetí široká dlaždice (viewHome).
     { key:"decks",        label:"Balíčky karet",    icon:"deck",         kind:"decks",     tile:false, login:true, tone:"teal" },
     { key:"articles",     label:"Články",           icon:"articles",     kind:"content",   tile:true, tone:"teal" },
@@ -1654,7 +1654,7 @@
     reframing_actions:{ dataKey:"actions", label:"Úkoly", text:true },
     pains:{ dataKey:"hlasky", label:"Hlášky", text:true },
     situations:{ dataKey:"sitref", label:"Přerámování situací", text:true },
-    inspirations:{ dataKey:"inspirations", label:"Inspirace", text:true, more:[["author","Autor"]] },
+    inspirations:{ dataKey:"inspirations", label:"Citáty", text:true, more:[["author","Autor"]] },
     questions:{ dataKey:"questions", label:"Podnětné otázky", text:true },
     // Dlouhý obsah se edituje v detailu po polích (surový markdown).
     articles:{ dataKey:"articles", label:"Články", text:false, title:"title", fields:[["title","Název"],["perex","Perex"],["body","Text"]] },
@@ -1774,9 +1774,9 @@
   }
   function admExportJson(){ return JSON.stringify({ exported:new Date().toISOString(), deleted:ADMIN.deleted, edits:ADMIN.edits, top:ADMIN.top },null,1); }
 
-  // ===================== DNEŠNÍ INSPIRACE =====================
+  // ===================== DNEŠNÍ CITÁT =====================
   // Jeden citát na den, drží se přes celý den (opakované otevření appky ho
-  // nemění). Pamatuje si, co už padlo — nová inspirace se losuje jen z těch
+  // nemění). Pamatuje si, co už padlo — nový citát se losuje jen z těch
   // neviděných; když dojdou všechny, kolo se restartuje.
   // Lokální datum, ne UTC — jinak by se citát měnil ve dvě ráno.
   function today(){
@@ -3195,8 +3195,8 @@
 
   function viewHome(){
     var insp=dailyInspiration();
-    var h='<div class="mc-home-intro"><div class="mc-eyebrow">Dnešní inspirace</div>';
-    // Autor a rok stejně jako na kartě Inspirace (od 12. 11. 2026, dřív záměrně bez nich).
+    var h='<div class="mc-home-intro"><div class="mc-eyebrow">Dnešní citát</div>';
+    // Autor a rok stejně jako na kartě Citátů (od 12. 11. 2026, dřív záměrně bez nich).
     if(insp){
       h+='<p class="mc-daily">„'+esc(insp.text)+'“</p>';
       if(insp.author) h+='<div class="mc-card-author">'+esc(insp.author)+(insp.year?' <span class="yr">· '+esc(insp.year)+'</span>':'')+'</div>';
@@ -3204,7 +3204,7 @@
     h+='</div>'+progBanner()+'<div class="mc-tiles'+(LOGIN?' wide':'')+'">';
     if(LOGIN) h+='<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'kurz\')"><span class="mc-tile-ic">'+IC.kurz+'</span><span class="mc-tile-name">Kurz<span class="mc-tile-sub">Videolekce, knihy, relaxace a cvičebnice</span></span></button>'+
       '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'program\')"><span class="mc-tile-ic">'+IC.program+'</span><span class="mc-tile-name">Program<span class="mc-tile-sub">'+esc((pgIndex()&&pgIndex().path&&pgIndex().path.title)||"Zklidnění úzkosti")+'</span></span></button>'+
-      '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'decks\')"><span class="mc-tile-ic">'+IC.deck+'</span><span class="mc-tile-name">Balíčky karet<span class="mc-tile-sub">Citlivosti, otázky a inspirace na listování</span></span></button>';
+      '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'decks\')"><span class="mc-tile-ic">'+IC.deck+'</span><span class="mc-tile-name">Balíčky karet<span class="mc-tile-sub">Citlivosti, otázky a citáty na listování</span></span></button>';
     SECTIONS.filter(function(s){return s.tile;}).forEach(function(s){
       h+='<button class="mc-tile mc-in" data-tone="'+(s.tone||"accent")+'" onclick="MC.open(\''+s.key+'\')"><span class="mc-tile-ic">'+IC[s.icon]+'</span><span class="mc-tile-name">'+esc(s.label)+'</span></button>';
     });
@@ -3662,7 +3662,7 @@
   }
   // Krátký název oddílu do řádku skoků: „Relaxace a pocit bezpečí“ → „Relaxace“.
   function jumpLabel(t){ return String(t).split(" a ")[0]; }
-  // Otázky a Inspirace (od 24. 11. 2026): Filtr a přepínač karty / seznam v řádku s nadpisem,
+  // Otázky a Citáty (od 24. 11. 2026): Filtr a přepínač karty / seznam v řádku s nadpisem,
   // přicvaknuté vpravo. „Nejnovější“ tu nebylo z čeho vybírat (jediný režim), tak zmizelo.
   // Karty jako zápisník přerámování: bez scrollu stránky, srdíčko pod textem, dole „Jen nové“.
   function viewQuotes(key){
@@ -3875,7 +3875,7 @@
     var d=deckById(state.decks.id); if(d) return viewDeck(d);
     var h=secHead("decks","Balíčky karet","Vytáhněte si kartu, přečtěte ji a chvíli s ní zůstaňte.")+'<div class="dk-list">', pn=DB.premium_n||{};
     (DB.decks||[]).forEach(function(x){ h+=deckRow(x.tone||"teal",IC.deck,x.name,x.perex,deckCount(deckCards(x.id).length,x.n),"MC.deck('"+x.id+"')"); });
-    [["questions","Otázky","K zamyšlení, bez správných odpovědí."],["inspirations","Inspirace","Citáty, které stojí za to nechat doznít."]].forEach(function(a){
+    [["questions","Otázky","K zamyšlení, bez správných odpovědí."],["inspirations","Citáty","Slova, která stojí za to nechat doznít."]].forEach(function(a){
       var n=(flat[a[0]]||[]).length; h+=deckRow("teal",IC[a[0]],a[1],a[2],deckCount(n,hasPremium()?n:n+(pn[a[0]]||0)),"MC.cross('open','"+a[0]+"')"); });
     return h+'</div>';
   }
@@ -3966,14 +3966,14 @@
   // ===================== RENDER — Moje oblíbené (24. 11. 2026) =====================
   // Dlaždice jako na homepage. Nahoře podbarvený pakl čtyř dlaždic s větami (karty):
   // Všechny karty (zamíchaný proud napříč) · Přerámování (triplet + hlášky + věty pod strachy)
-  // · Otázky · Inspirace. Pod ním materiály: Cvičení · Články · Tělo · První pomoc → seznam
+  // · Otázky · Citáty. Pod ním materiály: Cvičení · Články · Tělo · První pomoc → seznam
   // jako v sekci, jen uložené. „Jen nové“ tu není — uložené už člověk viděl.
   var FAV_SENT=["reframings","reframing_questions","reframing_actions","pains","situations","inspirations","questions","deck_cards"];
   var FAV_PACK=[
     { key:"all",          label:"Všechny karty", icon:"cards",        stores:FAV_SENT },
     { key:"reframing",    label:"Přerámování",   icon:"reframing",    stores:["reframings","reframing_questions","reframing_actions","pains","situations"] },
     { key:"questions",    label:"Otázky",        icon:"questions",    stores:["questions"] },
-    { key:"inspirations", label:"Inspirace",     icon:"inspirations", stores:["inspirations"] }
+    { key:"inspirations", label:"Citáty",     icon:"inspirations", stores:["inspirations"] }
   ].concat(LOGIN?[{ key:"decks", label:"Karty", icon:"deck", stores:["deck_cards"] }]:[]);
   var FAV_MAT=[
     { key:"exercises", label:"Cvičení",          icon:"exercises", tone:"teal" },
@@ -4004,7 +4004,7 @@
     if(st==="reframing_actions") return typed?"Úkol · "+cl:cl;
     if(st==="pains") return cutText(it.meta||"",60);
     if(st==="situations") return it.meta||"";
-    if(st==="inspirations") return it.author||"Inspirace";
+    if(st==="inspirations") return it.author||"Citát";
     if(st==="deck_cards") return it.name;
     return typed?"Podnětná otázka":"";
   }
@@ -4133,7 +4133,7 @@
     "* **Je vám zle teď hned?** Otevřete **První pomoc**. Najdete tam, co dělat v krizi, a kontakty, kam zavolat.",
     "* **Chcete se na to, co prožíváte, podívat jinak?** Jděte do **Přerámování myšlenek**.",
     "* **Chcete na sobě pracovat soustavně?** Začněte v **Moje cesta** prvním oddílem a postupujte v pořadí.",
-    "* **Máte jen chvilku?** Zkuste **Inspiraci** nebo **Otázky**.",
+    "* **Máte jen chvilku?** Zkuste **Citáty** nebo **Otázky**.",
     "* **Trápí vás tělo?** V **Tělesných příznacích** najdete, co se s ním při úzkosti a stresu děje a kdy jít k lékaři.",
     "## Přerámování myšlenek: tři brány",
     "Myšlenky jako „nikdo mě nemá rád“ nebo „všechno pokazím“ často vypadají jako fakta, i když jsou jen jedním z možných pohledů. Tady najdete věty, otázky a malé úkoly, které vám pomůžou podívat se na to, co prožíváte, z jiné perspektivy.",
@@ -4157,7 +4157,7 @@
     "* Cvičení děláte na vlastní zodpovědnost. Když se při něm necítíte dobře, přerušte ho.",
     "## Praktické tipy",
     "* **Srdíčko** ukládá do **Oblíbených**. Srdíčko vpravo nahoře otevře **Moje oblíbené** — tam si uložené věty projdete v kartách, všechny najednou nebo po druzích.",
-    "* U Přerámování, Inspirace a Otázek se věty ukazují jako **karty** — listujete prstem jednu po druhé. Kdo chce, přepne si tlačítkem vpravo nahoře na **seznam** — v seznamu je vždycky všechno.",
+    "* U Přerámování, Citátů a Otázek se věty ukazují jako **karty** — listujete prstem jednu po druhé. Kdo chce, přepne si tlačítkem vpravo nahoře na **seznam** — v seznamu je vždycky všechno.",
     "* Když vyberete víc pocitů najednou, appka je promíchá tak, aby se nejdřív ukázalo to nejsilnější z každého. Po čtyřiceti pěti větách se zastaví a nabídne, ať si zbytek necháte na jindy — klidně ale pokračujte. Výběr zrušíte tlačítkem Zrušit dole.",
     "* Přepínač **Jen nové** pod kartami ukáže jen to, co jste ještě neviděli; číslo v závorce říká, kolik toho zbývá. Zapíná se sám, když je tu něco nového. Až uvidíte všechno, nabídneme vám projít si to znovu — opakování pomáhá.",
     "* **Filtr** hledá podle slova nebo podle štítků. Vyberte, co chcete, a ťukněte na **Zobrazit**.",
@@ -4260,7 +4260,7 @@
       '<div class="mc-detail-head"><div class="mc-detail-title">O aplikaci</div></div>'+
       '<div class="mc-about">'+
       '<p><strong>Moje cesta</strong> je psychoterapeutická appka. Vyberte jádrový pocit — a dostanete přerámování, otázky a úkoly, které vám pomůžou podívat se na to, co prožíváte, jinak.</p>'+
-      '<p>Vedle přerámování tu najdete <strong>mikročlánky</strong>, <strong>cvičení</strong>, <strong>inspirace</strong>, <strong>podnětné otázky</strong>, encyklopedii <strong>tělesných příznaků</strong> a <strong>první pomoc</strong> v psychické krizi.</p>'+
+      '<p>Vedle přerámování tu najdete <strong>mikročlánky</strong>, <strong>cvičení</strong>, <strong>citáty</strong>, <strong>podnětné otázky</strong>, encyklopedii <strong>tělesných příznaků</strong> a <strong>první pomoc</strong> v psychické krizi.</p>'+
       '<p>Co vás osloví, uložte si srdíčkem do <strong>Oblíbených</strong> — máte to pak po ruce.</p>'+
       '<div class="mc-about-h">Než začnete</div>'+disclaimerHtml()+
       '<p><button class="a-guide" onclick="MC.cross(\'open\',\'guide\')">Jak s appkou pracovat — návod a tipy ›</button></p>'+
@@ -4407,7 +4407,7 @@
       FB_ITEMS[it.id]={ store:st, text:it.text, name:fbName?fbName(it):(it.author||"") };
       // Triplet a bolístky (fbName, 24. 11. 2026): velké srdíčko v toku hned pod textem (pevná mezera,
       // na dosah palce), admin až pod ním; vlevo dole počítadlo, vpravo dole pocit / bolístka.
-      // Otázky a Inspirace (od 24. 11. 2026) taky srdíčko pod textem, autor citátu pod citátem.
+      // Otázky a Citáty (od 24. 11. 2026) taky srdíčko pod textem, autor citátu pod citátem.
       var fm=fbName&&meta?meta(it):"", cnt='<span class="sc-foot-l"><span class="sc-count">'+(i+1)+' / '+list.length+'</span></span>';
       if(st==="deck_cards") h+='<div class="mc-swipe-card dk" data-id="'+esc(it.id)+'"'+(it._st?' data-store="'+st+'"':'')+'><div class="sc-body">'+deckCardBody(it,cnt)+'</div></div>';
       else if(fbName){
@@ -4903,7 +4903,7 @@
   function tutorCard3(){
     return '<div class="mc-swipe-card tutor tutor3"><div class="sc-body"><div class="sc-tutor-t">Jen nové</div><p class="sc-tutor-p">Přepínač dole ukazuje jen karty, které jste ještě neviděli. Číslo říká, kolik jich zbývá.</p><p class="sc-tutor-p">Až uvidíte všechno, můžete si to projít znovu.</p><span class="sc-tutor-dl" aria-hidden="true">'+ARROW_UP+'</span></div></div>';
   }
-  // Návodné karty Otázek a Inspirace (25. 11. 2026): první karta, jednou za sekci (vlastní klíč);
+  // Návodné karty Otázek a Citátů (25. 11. 2026): první karta, jednou za sekci (vlastní klíč);
   // učí i swipe, protože kdo přijde rovnou sem, návod z přerámování neviděl. Jádro = Bobovo „Jak číst“.
   // Texty jsou návrh, Bob je ladí s Karolínkou.
   var TUTOR_SEC={ questions:"mc_tutor_questions", inspirations:"mc_tutor_inspirations", exercises:"mc_tutor_exercises" };
@@ -4925,7 +4925,7 @@
   var FEEDBACK_MAIL="robert.rericha@stestinaproti.cz";
   var FB_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><line x1="9" y1="10.5" x2="15" y2="10.5"/><line x1="9" y1="14" x2="13" y2="14"/></svg>';
   var FB_ITEMS={};
-  var FB_TYPE={ reframings:"přerámování", reframing_questions:"otázka", reframing_actions:"úkol", pains:"bolístka", situations:"věta pod strachem", inspirations:"inspirace", questions:"podnětná otázka", deck_cards:"karta" };
+  var FB_TYPE={ reframings:"přerámování", reframing_questions:"otázka", reframing_actions:"úkol", pains:"bolístka", situations:"věta pod strachem", inspirations:"citát", questions:"podnětná otázka", deck_cards:"karta" };
   var FB_END="Děkuji za zpětnou vazbu. Každá zpráva mi pomáhá vytvářet appku, která pro vás bude mít smysl.\n\nAť se vám daří.\n\nRobert Řeřicha";
   function openMail(subject,body){
     location.href="mailto:"+FEEDBACK_MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body.replace(/\n/g,"\r\n"));
