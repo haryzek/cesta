@@ -1273,11 +1273,11 @@
     background:var(--surface); border:1px solid var(--border); border-radius:18px; transition:transform .1s ease; }
   .dk-row:active{ transform:scale(.985); }
   /* Balíček: dvě karty vzadu vějířem (bílé s obrysem, ostré růžky), přední plná. Poměr hrací karty. */
-  .dk-pile{ position:relative; flex:0 0 auto; width:50px; height:70px; margin:6px 10px 6px 8px; }
+  .dk-pile{ position:relative; flex:0 0 auto; width:50px; height:70px; margin:6px 16px 6px 14px; }
   .dk-pile i{ position:absolute; inset:0; border-radius:8px; box-sizing:border-box; background:var(--surface); border:1.5px solid var(--tone); transform-origin:50% 100%; box-shadow:0 2px 5px -2px rgba(28,25,20,.25); }
-  .dk-pile i:nth-child(1){ transform:translateX(-7px) rotate(-14deg); }
-  .dk-pile i:nth-child(2){ transform:translateX(-2px) rotate(-6deg); }
-  .dk-pile i:nth-child(3){ transform:translateX(4px) rotate(3deg); background:var(--tone); display:flex; align-items:center; justify-content:center; color:var(--on-accent); }
+  .dk-pile i:nth-child(1){ transform:translate(-3px,-3px) rotate(-7deg); }
+  .dk-pile i:nth-child(2){ transform:translate(-1px,-1.5px) rotate(-3deg); }
+  .dk-pile i:nth-child(3){ transform:translateX(2px) rotate(1.5deg); background:var(--tone); display:flex; align-items:center; justify-content:center; color:var(--on-accent); }
   .dk-pile svg{ width:24px; height:24px; display:block; }
   .dk-row b{ display:block; font-family:var(--serif); font-weight:600; font-size:20px; line-height:1.2; color:var(--text); font-variation-settings:'opsz' 36; }
   .dk-row .p{ display:block; margin-top:4px; font-size:14px; line-height:1.4; color:var(--soft); }
@@ -1294,12 +1294,13 @@
   .dk-name{ flex:1; min-width:0; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.14; letter-spacing:-.015em; color:var(--tone); font-variation-settings:'opsz' 72; text-wrap:balance; }
   /* Číslo karty jako číslo kapitoly v Kurzu a týdne v Programu (.kz-ic.num). */
   .dk-no{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin-top:-1px; border-radius:10px; background:var(--tone-soft); color:var(--tone); font-family:var(--serif); font-weight:600; font-size:16px; font-variation-settings:'opsz' 24; font-variant-numeric:tabular-nums; }
-  .dk-in .dk-text{ margin:12px 0 0; font-size:16px; line-height:1.52; color:var(--text); }
+  .dk-in .dk-text{ margin:12px 0 0; } .dk-head + .dk-text{ margin-top:20px; }
+  .dk-in .dk-text{ font-size:16px; line-height:1.52; color:var(--text); }
   .dk-in .dk-text + .dk-text{ margin-top:9px; }
   .dk-qs{ margin-top:16px; padding-left:15px; border-left:3px solid var(--tone); display:flex; flex-direction:column; gap:7px; }
   .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
   /* Do hloubky: jasné, ale střední tlačítko (obrys + světlý podklad tónu). */
-  .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:7px; margin-left:12px; padding:8px 15px 8px 12px; border:1.5px solid var(--tone); border-radius:999px; background:var(--tone-soft); cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1; }
+  .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:7px; margin-left:12px; padding:8px 14px 8px 11px; border:1px solid var(--dk-line); border-radius:10px; background:var(--tone-soft); cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1; }
   .dk-more svg{ width:17px; height:17px; display:block; }
   .mc-swipe-card.dk .sc-body .mc-heart .he{ color:var(--heart); }
   .mc-swipe-card.dk .sc-body .mc-heart{ bottom:11px; }
