@@ -1272,11 +1272,12 @@
   .dk-row{ display:flex; align-items:center; gap:18px; width:100%; padding:18px 16px; text-align:left; font-family:var(--sans); cursor:pointer;
     background:var(--surface); border:1px solid var(--border); border-radius:18px; transition:transform .1s ease; }
   .dk-row:active{ transform:scale(.985); }
-  .dk-pile{ position:relative; flex:0 0 auto; width:52px; height:66px; margin:2px 4px 2px 6px; }
-  .dk-pile i{ position:absolute; inset:0; border-radius:9px; background:var(--tone); }
-  .dk-pile i:nth-child(1){ transform:rotate(-9deg); opacity:.28; }
-  .dk-pile i:nth-child(2){ transform:rotate(-3deg); opacity:.5; }
-  .dk-pile i:nth-child(3){ transform:rotate(4deg); display:flex; align-items:center; justify-content:center; color:var(--on-accent); }
+  /* Balíček: dvě karty vzadu vějířem (bílé s obrysem, ostré růžky), přední plná. Poměr hrací karty. */
+  .dk-pile{ position:relative; flex:0 0 auto; width:50px; height:70px; margin:6px 10px 6px 8px; }
+  .dk-pile i{ position:absolute; inset:0; border-radius:8px; box-sizing:border-box; background:var(--surface); border:1.5px solid var(--tone); transform-origin:50% 100%; box-shadow:0 2px 5px -2px rgba(28,25,20,.25); }
+  .dk-pile i:nth-child(1){ transform:translateX(-7px) rotate(-14deg); }
+  .dk-pile i:nth-child(2){ transform:translateX(-2px) rotate(-6deg); }
+  .dk-pile i:nth-child(3){ transform:translateX(4px) rotate(3deg); background:var(--tone); display:flex; align-items:center; justify-content:center; color:var(--on-accent); }
   .dk-pile svg{ width:24px; height:24px; display:block; }
   .dk-row b{ display:block; font-family:var(--serif); font-weight:600; font-size:20px; line-height:1.2; color:var(--text); font-variation-settings:'opsz' 36; }
   .dk-row .p{ display:block; margin-top:4px; font-size:14px; line-height:1.4; color:var(--soft); }
@@ -1284,7 +1285,7 @@
 
   /* Karta balíčku (23. 12. 2026, v barvách appky): nadpis vlevo nahoře, číslo patkově vpravo, popis, věty z hlavy;
      dole jako ostatní karty počítadlo + Do hloubky vlevo, srdíčko vpravo. */
-  .mc-swipe-card.dk .sc-body{ text-align:left; justify-content:flex-start; padding:26px 24px 66px; overflow:hidden; }
+  .mc-swipe-card.dk .sc-body{ text-align:left; justify-content:flex-start; padding:22px 24px 62px; overflow:hidden; }
   /* Malý telefon: obsah karty scrolluje uvnitř a dole se ztrácí, spodní řádek stojí. */
   .mc-swipe-card.dk:not(.intro) .dk-in{ flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; padding-bottom:22px; -webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent); mask-image:linear-gradient(#000 calc(100% - 20px),transparent); }
   .mc-swipe-card.dk .dk-in::-webkit-scrollbar{ display:none; }
@@ -1293,9 +1294,9 @@
   .dk-name{ flex:1; min-width:0; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.14; letter-spacing:-.015em; color:var(--tone); font-variation-settings:'opsz' 72; text-wrap:balance; }
   /* Číslo karty jako číslo kapitoly v Kurzu a týdne v Programu (.kz-ic.num). */
   .dk-no{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin-top:-1px; border-radius:10px; background:var(--tone-soft); color:var(--tone); font-family:var(--serif); font-weight:600; font-size:16px; font-variation-settings:'opsz' 24; font-variant-numeric:tabular-nums; }
-  .dk-in .dk-text{ margin:14px 0 0; font-size:16px; line-height:1.55; color:var(--text); }
+  .dk-in .dk-text{ margin:12px 0 0; font-size:16px; line-height:1.52; color:var(--text); }
   .dk-in .dk-text + .dk-text{ margin-top:9px; }
-  .dk-qs{ margin-top:18px; padding-left:15px; border-left:3px solid var(--tone); display:flex; flex-direction:column; gap:7px; }
+  .dk-qs{ margin-top:16px; padding-left:15px; border-left:3px solid var(--tone); display:flex; flex-direction:column; gap:7px; }
   .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
   /* Do hloubky: jasné, ale střední tlačítko (obrys + světlý podklad tónu). */
   .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:7px; margin-left:12px; padding:8px 15px 8px 12px; border:1.5px solid var(--tone); border-radius:999px; background:var(--tone-soft); cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1; }
@@ -3930,7 +3931,7 @@
     var more='<button class="dk-more" onclick="'+(it.depth?"MC.deep('"+it.id+"')":"MC.cross('open','premium')")+'">'+(it.depth?IC.deep:IC.lock)+'Do hloubky</button>';
     return cnt.replace('</span></span>','</span>'+more+'</span>')+'<div class="dk-in"><div class="dk-head"><div class="dk-name">'+esc(it.name)+'</div><span class="dk-no">'+it.sort_order+'</span></div>'+
       (it.card||[it.text]).map(function(t){ return '<p class="dk-text">'+esc(deckText(t))+'</p>'; }).join("")+
-      '<div class="dk-qs">'+(it.quotes||[]).map(function(q){ return '<span>„'+esc(deckText(q))+'“</span>'; }).join("")+'</div></div>'+heartBtn("deck_cards",it.id,isFav("deck_cards",it.id));
+      '<div class="dk-qs">'+(it.quotes||[]).slice(0,3).map(function(q){ return '<span>„'+esc(deckText(q))+'“</span>'; }).join("")+'</div></div>'+heartBtn("deck_cards",it.id,isFav("deck_cards",it.id));
   }
   // Kytka nenaplněných dětských potřeb jako na tištěné kartě: nejdůležitější nahoře, pak po stranách, nejsvětlejší dole.
   function deckFlower(list){
