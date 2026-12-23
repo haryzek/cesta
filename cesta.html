@@ -62,7 +62,7 @@
     --g-vz-bg:#352C1C; --g-vz-tx:#DDBE80; --g-vz-on:#D2AC5E;
     --g-ch-bg:#25301F; --g-ch-tx:#AFCB9F; --g-ch-on:#97B886;
     /* Fialová balíčku Citlivosti (21. 12. 2026), odstíny z Bobových tištěných karet; b1–b3 = plochy s bílým písmem */
-    --violet:#C3A3DC; --violet-soft:#33283F; --violet-b1:#6F4792; --violet-b2:#5E4378; --violet-b3:#4C3A5E; --violet-line:#4E3E5F;
+    --dk-b1:#2C6459; --dk-b2:#265449; --dk-b3:#20463E; --dk-line:#2F4A44;
     --empty:#3A3226; --done:#6FBBA6; --missed:#E08252;
 
     /* Tón sekce: akční sekce (První pomoc, Tělo, Přerámování, Cvičení) jedou
@@ -100,13 +100,13 @@
     --g-co-bg:#DCEAE5; --g-co-tx:#2F6457; --g-co-on:#3E7266;
     --g-vz-bg:#F5EBD6; --g-vz-tx:#7E5C1E; --g-vz-on:#A57D35;
     --g-ch-bg:#E6EEE0; --g-ch-tx:#4B6840; --g-ch-on:#66855A;
-    --violet:#7A4A9C; --violet-soft:#F1E8F5; --violet-b1:#7E4E9F; --violet-b2:#986EAF; --violet-b3:#A77FB9; --violet-line:#DCC9E5;
+    --dk-b1:#1F4F49; --dk-b2:#3E7266; --dk-b3:#5E8A80; --dk-line:#C5DCD5;
     --empty:#E8DFCE; --done:#3E7266; --missed:#B8562E;
   }
 
   /* Čtecí sekce přebarví tón na zelenou. */
   #mc-root[data-tone="teal"]{ --tone:var(--teal); --tone-soft:var(--teal-soft); }
-  #mc-root[data-tone="violet"], .dk{ --tone:var(--violet); --tone-soft:var(--violet-soft); }
+  .dk{ --tone:var(--teal); --tone-soft:var(--teal-soft); }
 
   /* Samostatné spuštění (Pages / PWA): #mc-root visí přímo pod body a kolem
      appky prosvítá bílá stránka. Uvnitř Miowebu je #mc-root zanořený ve WP
@@ -1279,29 +1279,30 @@
   .dk-row .p{ display:block; margin-top:4px; font-size:14px; line-height:1.4; color:var(--soft); }
   .dk-row .n{ display:block; margin-top:7px; font-size:12.5px; font-weight:600; color:var(--tone); }
 
-  /* Karta balíčku: roh s číslem jako na tištěných kartách, název, pár vět, dvě věty z hlavy, Do hloubky + srdíčko. */
-  .mc-swipe-card.dk .sc-body{ text-align:left; padding:0 24px 48px; }
-  .dk-in{ margin:auto 0; padding:34px 0 14px; }
-  .dk-corner{ position:absolute; top:0; right:0; width:86px; height:72px; background:var(--violet-b1); clip-path:polygon(0 0,100% 0,100% 100%); border-top-right-radius:19px; }
-  .dk-corner b{ position:absolute; top:12px; right:15px; font-family:var(--sans); font-size:19px; line-height:1; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
-  .dk-name{ padding-right:52px; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.14; letter-spacing:-.015em; color:var(--tone); font-variation-settings:'opsz' 72; text-wrap:balance; }
-  .dk-in .dk-text{ margin:14px 0 0; font-size:16.5px; line-height:1.55; color:var(--text); }
-  .dk-qs{ margin-top:18px; padding-left:15px; border-left:3px solid var(--violet-line); display:flex; flex-direction:column; gap:8px; }
+  /* Karta balíčku (23. 12. 2026, v barvách appky): nadpis vlevo nahoře, číslo patkově vpravo, popis, věty z hlavy;
+     dole jako ostatní karty počítadlo + Do hloubky vlevo, srdíčko vpravo. */
+  .mc-swipe-card.dk .sc-body{ text-align:left; justify-content:flex-start; padding:26px 24px 60px; }
+  .dk-head{ display:flex; align-items:flex-start; gap:14px; }
+  .dk-name{ flex:1; min-width:0; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.14; letter-spacing:-.015em; color:var(--tone); font-variation-settings:'opsz' 72; text-wrap:balance; }
+  .dk-no{ flex:0 0 auto; font-family:var(--serif); font-weight:400; font-size:28px; line-height:1.14; color:var(--muted); font-variation-settings:'opsz' 72; font-variant-numeric:tabular-nums; }
+  .dk-in .dk-text{ margin:14px 0 0; font-size:16px; line-height:1.55; color:var(--text); }
+  .dk-in .dk-text + .dk-text{ margin-top:9px; }
+  .dk-qs{ margin-top:18px; padding-left:15px; border-left:3px solid var(--dk-line); display:flex; flex-direction:column; gap:7px; }
   .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--soft); font-variation-settings:'opsz' 24; }
-  .dk-act{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; }
-  .dk-go{ display:inline-flex; align-items:center; gap:9px; padding:12px 20px 12px 16px; border:0; border-radius:14px; cursor:pointer; background:var(--violet-b1); color:#fff; font-family:var(--sans); font-size:15.5px; font-weight:700; }
-  .dk-go svg{ width:20px; height:20px; display:block; }
-  .mc-swipe-card.dk .sc-heart{ margin:0; }
-  .mc-swipe-card.dk.intro .sc-body{ background:var(--violet-b1); border-color:var(--violet-b1); padding-bottom:28px; }
-  .mc-swipe-card.dk.intro .dk-name{ color:#fff; font-size:34px; padding-right:0; }
+  .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:5px; margin-left:12px; padding:6px 2px; border:0; background:none; cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14px; font-weight:700; }
+  .dk-more svg{ width:15px; height:15px; display:block; }
+  .mc-swipe-card.dk .sc-body .mc-heart .he{ color:var(--heart); }
+  .mc-swipe-card.dk .sc-body .mc-heart svg{ width:27px; height:27px; }
+  .mc-swipe-card.dk.intro .sc-body{ justify-content:center; background:var(--dk-b1); border-color:var(--dk-b1); padding:28px 24px; }
+  .mc-swipe-card.dk.intro .dk-name{ color:#fff; font-size:34px; }
   .mc-swipe-card.dk.intro .dk-text{ color:#fff; opacity:.94; font-size:16px; }
   .dk-swipe{ margin-top:22px; color:#fff; opacity:.8; font-size:14px; font-weight:600; }
   .mc-card.dk .dk-lh{ display:flex; gap:12px; align-items:baseline; }
-  .mc-card.dk .dk-lh .no{ flex:0 0 auto; min-width:20px; font-weight:700; font-size:14px; color:var(--tone); font-variant-numeric:tabular-nums; }
+  .mc-card.dk .dk-lh .no{ flex:0 0 auto; min-width:20px; font-family:var(--serif); font-weight:600; font-size:17px; color:var(--muted); font-variant-numeric:tabular-nums; font-variation-settings:'opsz' 24; }
   @media (max-height:700px){
-    .mc-swipe-card.dk .dk-qs span:nth-child(2){ display:none; } .dk-in{ padding-top:24px; } .dk-act{ margin-top:16px; }
+    .mc-swipe-card.dk .dk-qs span:nth-child(3){ display:none; } .mc-swipe-card.dk .sc-body{ padding-top:20px; }
     .mc-swipe-card.dk.intro .dk-text{ font-size:15px; line-height:1.48; margin-top:11px; }
-    .mc-swipe-card.dk.intro .sc-body{ padding-bottom:16px; } .mc-swipe-card.dk.intro .dk-in{ padding:16px 0 4px; } .mc-swipe-card.dk.intro .dk-name{ font-size:29px; } .mc-swipe-card.dk.intro .dk-swipe{ margin-top:13px; }
+    .mc-swipe-card.dk.intro .sc-body{ padding:16px 24px; } .mc-swipe-card.dk.intro .dk-name{ font-size:29px; } .mc-swipe-card.dk.intro .dk-swipe{ margin-top:13px; }
   }
 
   /* Do hloubky: celá obrazovka, hlavička s křížkem, pilulky kapitol, pod nimi všechno o jedné kartě. */
@@ -1312,59 +1313,62 @@
   .dp-nav{ display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; padding:0 var(--gutter) 12px; border-bottom:1px solid var(--border); flex-shrink:0; }
   .dp-nav::-webkit-scrollbar{ display:none; }
   .dp-nav button{ flex:0 0 auto; padding:7px 13px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--soft); font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
-  .dp-nav button.on{ background:var(--violet-b1); border-color:var(--violet-b1); color:#fff; }
+  .dp-nav button.on{ background:var(--dk-b1); border-color:var(--dk-b1); color:#fff; }
   .mc-ponor .fs-body{ position:relative; padding:0 0 36px; }
-  .dp-hero{ position:relative; overflow:hidden; padding:30px var(--gutter) 28px; background:var(--violet-b1); color:#fff; }
+  .dp-hero{ position:relative; overflow:hidden; padding:28px var(--gutter) 30px; background:var(--dk-b1); color:#fff; }
   .dp-hero .no{ position:relative; display:block; margin-bottom:8px; font-size:13.5px; font-weight:600; opacity:.85; }
   #mc-root .mc-ponor .dp-hero h2{ position:relative; margin:0; font-family:var(--serif); font-weight:600; font-size:31px; line-height:1.12; letter-spacing:-.015em; color:#fff; font-variation-settings:'opsz' 72; text-wrap:balance; }
   .dp-hero p{ position:relative; margin:12px 0 0; font-size:16px; line-height:1.55; color:#fff; opacity:.95; }
-  .mc-ponor .mc-alert{ margin:18px var(--gutter) 0; }
+  .mc-ponor .mc-alert{ margin:16px var(--gutter); }
   .dp-s{ padding:32px var(--gutter) 0; }
   #mc-root .mc-ponor .dp-s > h3{ margin:0 0 14px; font-family:var(--serif); font-weight:600; font-size:24px; line-height:1.2; letter-spacing:-.01em; color:var(--tone); font-variation-settings:'opsz' 36; }
-  #mc-root .mc-ponor .dp-s h4{ margin:26px 0 12px; font-family:var(--sans); font-size:15px; font-weight:700; line-height:1.3; color:var(--text); }
+  #mc-root .mc-ponor .dp-s h4{ margin:28px 0 12px; font-family:var(--serif); font-size:19px; font-weight:600; line-height:1.25; color:var(--text); font-variation-settings:'opsz' 24; }
   .dp-s p{ margin:0 0 12px; font-size:16px; line-height:1.6; color:var(--body); }
   .dp-s p:last-child{ margin-bottom:0; }
-  .dp-s .dp-shows{ margin-top:20px; padding:18px; border-radius:16px; background:var(--violet-soft); }
+  .dp-s .dp-shows{ margin-top:20px; padding:18px; border-radius:16px; background:var(--tone-soft); }
   #mc-root .mc-ponor .dp-s .dp-shows h4{ margin-top:0; color:var(--tone); }
-  .dp-feel{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .dp-feel span{ display:flex; align-items:center; justify-content:center; min-height:46px; padding:6px 8px; box-sizing:border-box; border-radius:12px; text-align:center; text-wrap:balance; font-size:14.5px; line-height:1.25; color:var(--text); border:1px dashed var(--violet-line); }
-  .dp-feel .l2{ background:var(--violet-soft); border:1px solid transparent; }
-  .dp-feel .l3{ background:var(--violet-b1); border:1px solid transparent; color:#fff; font-weight:700; font-size:15.5px; min-height:54px; }
+  /* Jádrové pocity jako seznam, ne tlačítka: síla = tečka a tučnost. */
+  .dp-feel{ display:grid; grid-template-columns:1fr 1fr; column-gap:16px; }
+  .dp-feel span{ position:relative; padding:7px 0 7px 19px; font-size:15.5px; line-height:1.35; color:var(--body); }
+  .dp-feel span::before{ content:""; position:absolute; left:2px; top:14px; width:7px; height:7px; border-radius:50%; box-sizing:border-box; border:1.5px solid var(--tone); }
+  .dp-feel .l2::before{ background:var(--tone); opacity:.55; border:0; }
+  .dp-feel .l3{ font-weight:700; color:var(--text); }
+  .dp-feel .l3::before{ background:var(--tone); border:0; width:9px; height:9px; left:1px; top:13px; }
+  .dp-feel .l1{ color:var(--soft); }
   .dp-flower{ display:block; width:100%; max-width:340px; margin:4px auto 0; }
   .dp-flower text{ fill:#fff; font-family:var(--sans); font-weight:700; text-anchor:middle; }
-  .dp-pairs{ border:1px solid var(--violet-line); border-radius:16px; overflow:hidden; background:var(--surface); }
+  .dp-pairs{ border:1px solid var(--dk-line); border-radius:16px; overflow:hidden; background:var(--surface); }
   .dp-pairs div{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--border); }
   .dp-pairs div:first-child{ border-top:0; }
   .dp-pairs span{ padding:9px 12px; font-size:14.5px; line-height:1.3; color:var(--soft); overflow-wrap:anywhere; }
   .dp-pairs span + span{ border-left:1px solid var(--border); }
   .dp-pairs .l2 span{ color:var(--text); font-weight:600; }
-  .dp-pairs .h span{ background:var(--violet-b1); color:#fff; font-weight:700; font-size:15px; }
-  .dp-pairs .h span + span{ background:var(--violet-b2); border-left:0; }
-  .dp-core{ padding:18px; border-radius:16px; background:var(--violet-b1); }
-  .dp-s .dp-core p{ margin:0; color:#fff; font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.35; font-variation-settings:'opsz' 24; }
-  .dp-s .dp-core p + p{ margin-top:10px; padding-top:10px; border-top:1px solid #ffffff33; }
+  .dp-pairs .h span{ background:var(--dk-b1); color:#fff; font-weight:700; font-size:15px; }
+  .dp-pairs .h span + span{ background:var(--dk-b2); border-left:0; }
+  .dp-core{ border-radius:16px; overflow:hidden; background:var(--dk-b1); }
+  .dp-s .dp-core p{ margin:0; padding:15px 18px; color:#fff; font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.35; font-variation-settings:'opsz' 24; }
+  .dp-s .dp-core p + p{ border-top:1px solid #ffffff33; }
   .dp-s .dp-li{ list-style:none; margin:0; padding:0; }
   .dp-s .dp-li li{ position:relative; margin:0; padding:9px 0 9px 20px; font-size:15.5px; line-height:1.5; color:var(--body); }
   .dp-li li::before{ content:""; position:absolute; left:3px; top:18px; width:6px; height:6px; border-radius:50%; background:var(--tone); }
-  .dp-li.line li + li{ border-top:1px solid var(--border); }
-  .dp-s .dp-core + .dp-li{ margin-top:10px; }
+    .dp-s .dp-core + .dp-li{ margin-top:10px; }
   .dp-voices{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
-  .dp-voices span{ max-width:92%; padding:10px 15px; border-radius:18px 18px 18px 5px; background:var(--violet-soft); font-family:var(--serif); font-style:italic; font-size:16.5px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
+  .dp-voices span{ max-width:92%; padding:10px 15px; border-radius:18px 18px 18px 5px; background:var(--surface); border:1px solid var(--border); font-family:var(--serif); font-style:italic; font-size:16.5px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
   .dp-voices span:nth-child(even){ align-self:flex-end; border-radius:18px 18px 5px 18px; }
   .dp-ex{ margin-top:16px; padding:13px 16px; border-left:3px solid var(--tone); border-radius:0 12px 12px 0; background:var(--surface); font-size:15px; line-height:1.5; color:var(--body); }
   .dp-ex b{ display:block; margin-bottom:3px; font-size:13px; color:var(--tone); }
-  .dp-st{ margin-top:18px; border:1px solid var(--violet-line); border-radius:18px; overflow:hidden; background:var(--surface); }
-  .dp-sth{ display:flex; align-items:center; gap:11px; padding:13px 18px; background:var(--violet-b1); color:#fff; font-family:var(--serif); font-weight:600; font-size:20px; line-height:1.2; font-variation-settings:'opsz' 36; }
+  .dp-st{ margin-top:18px; border:1px solid var(--dk-line); border-radius:18px; overflow:hidden; background:var(--surface); }
+  .dp-sth{ display:flex; align-items:center; gap:11px; padding:13px 18px; background:var(--dk-b1); color:#fff; font-family:var(--serif); font-weight:600; font-size:20px; line-height:1.2; font-variation-settings:'opsz' 36; }
   .dp-sth svg{ width:22px; height:22px; display:block; flex:0 0 auto; }
-  .dp-s .dp-st .lead{ margin:0; padding:15px 18px; background:var(--violet-soft); color:var(--text); font-size:15.5px; line-height:1.55; }
+  .dp-s .dp-st .lead{ margin:0; padding:15px 18px; background:var(--tone-soft); color:var(--text); font-size:15.5px; line-height:1.55; }
   .dp-stb{ padding:8px 18px 18px; }
   .dp-stb .dp-ex{ background:var(--bg); }
   .dp-part{ padding-top:12px; }
-  .dp-part + .dp-part{ margin-top:8px; border-top:1px solid var(--border); }
+  .dp-part + .dp-part{ margin:10px -18px 0; padding:14px 18px 0; border-top:1px solid var(--border); }
   .dp-pt{ font-weight:700; font-size:15px; color:var(--tone); }
   .dp-pt i{ margin-left:7px; font-style:normal; font-weight:400; font-size:13.5px; color:var(--soft); }
   .dp-s .dp-part .dp-li li{ padding:6px 0 6px 20px; } .dp-part .dp-li li::before{ top:15px; }
-  .dp-goal{ margin-top:18px; padding:18px; border-radius:16px; background:var(--violet-soft); border:1.5px solid var(--tone); }
+  .dp-goal{ margin-top:18px; padding:18px; border-radius:16px; background:var(--tone-soft); border:1.5px solid var(--tone); }
   .dp-goal b{ display:block; margin-bottom:6px; font-size:14px; color:var(--tone); }
   .dp-s .dp-goal p{ font-family:var(--serif); font-size:18px; line-height:1.45; color:var(--text); font-variation-settings:'opsz' 24; }
   /* Co s tím?: stejný výběr pocitů jako pod strachem a bolístkou, řádky lícují s textem ponoru. */
@@ -1373,6 +1377,7 @@
   .mc-ponor .dp-what .mc-under p{ margin:12px 0 0; }
   .mc-ponor .dp-what .mc-list{ padding:16px 0 0; margin:0; }
   .dp-back{ display:flex; justify-content:center; padding:28px var(--gutter) 0; }
+  .dp-back .mc-fab.ghost{ background:var(--surface); }
   #mc-root[data-player] .mc-ponor .fs-body{ padding-bottom:calc(var(--pl-h) + 24px); }
   /* Moje oblíbené s balíčky: Všechny karty přes celou šířku, pod ní dvě dvojice. */
   #mc-root[data-page="favhome"] .mc-fav-pack.five .mc-tiles{ grid-template-rows:auto repeat(2,minmax(84px,1fr)); }
@@ -1393,9 +1398,9 @@
     .mc-swipe-card .sc-text.md{ font-size:18.5px; }
     .mc-swipe-card .sc-text.sm{ font-size:16px; }
     .ct-nums{ width:90px; }
-    .mc-swipe-card.dk .sc-body{ padding-left:19px; padding-right:19px; } .dk-name{ font-size:24px; } .dk-in .dk-text{ font-size:15.5px; line-height:1.5; } .dk-qs span{ font-size:16px; }
+    .mc-swipe-card.dk .sc-body{ padding-left:19px; padding-right:19px; } .dk-name, .dk-no{ font-size:24px; } .dk-in .dk-text{ font-size:15.5px; line-height:1.5; } .dk-qs span{ font-size:16px; }
     .mc-swipe-card.dk.intro .dk-name{ font-size:29px; } .dk-row{ gap:14px; padding:16px 13px; }
-    #mc-root .mc-ponor .dp-hero h2{ font-size:27px; } #mc-root .mc-ponor .dp-s > h3{ font-size:21px; } .dp-pairs span{ padding:8px 9px; font-size:14px; } .dp-feel span{ font-size:14px; }
+    #mc-root .mc-ponor .dp-hero h2{ font-size:27px; } #mc-root .mc-ponor .dp-s > h3{ font-size:21px; } .dp-pairs span{ padding:8px 9px; font-size:14px; } .dp-feel span{ font-size:14.5px; }
     .kz-th{ width:72px; height:41px; }
     #mc-root .mc-sec-head.pg-wh h1{ font-size:20px; }
     .pg-nb{ font-size:12.5px; padding:6px 5px; } .pg-nc{ font-size:16px; }
@@ -1499,9 +1504,9 @@
     // Balíčky karet: karty, ponor do hloubky, tři strategie
     deck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="3.5" width="11" height="15" rx="2" transform="rotate(9 14 11)"/><path d="M7 6.2 4.6 7a2 2 0 0 0-1.3 2.5l3.3 9.8a2 2 0 0 0 2.5 1.3l3-1"/></svg>',
     deep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c1.5 1.3 3 1.3 4.5 0S10.5 3.7 12 5s3 1.3 4.5 0S19.5 3.7 21 5"/><path d="M12 10v10.5M7.5 16l4.5 4.5 4.5-4.5"/></svg>',
-    stgive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a4 4 0 0 1 4 4v10M12 14l5 5 5-5"/></svg>',
-    stavoid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20v-7a5 5 0 0 0-5-5H4M9 3 4 8l5 5"/></svg>',
-    stfight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.500c0 4.500 3 7.800 7 9.500 4-1.700 7-5 7-9.500V6z"/></svg>',
+    stgive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-2.5 4.25 2.5 4.25H5"/></svg>',
+    stavoid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H13"/><path d="M10 12h11M17.5 8.5 21 12l-3.5 3.5"/></svg>',
+    stfight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 11.5V8a1.75 1.75 0 0 1 3.5 0v3M11 10.5V7a1.75 1.75 0 0 1 3.5 0v3.5M14.5 10.5V8a1.75 1.75 0 0 1 3.5 0v5.5a7 7 0 0 1-7 7h-.5a6 6 0 0 1-6-6V13a2 2 0 0 1 2-2h3.25a1.75 1.75 0 0 1 0 3.5H9.5"/></svg>',
     // Kurz (V1 F4): dlaždice, typy položek, zámek, přehrávač
     program:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-5h4v-4h4V7h4V4"/><circle cx="19" cy="4" r="1.2" fill="currentColor"/></svg>',
     kurz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><polygon points="10 8.5 15 11 10 13.5 10 8.5" fill="currentColor"/><path d="M8 21h8"/></svg>',
@@ -3909,9 +3914,10 @@
   }
   // Tělo karty v proudu (volá swipeView). Karta z Oblíbených po konci předplatného nemá depth → tlačítko se zámkem.
   function deckCardBody(it,cnt){
-    return '<span class="dk-corner"><b>'+it.sort_order+'</b></span>'+cnt+'<div class="dk-in"><div class="dk-name">'+esc(it.name)+'</div><p class="dk-text">'+esc(deckText(it.text))+'</p>'+
-      '<div class="dk-qs">'+(it.quotes||[]).map(function(q){ return '<span>„'+esc(deckText(q))+'“</span>'; }).join("")+'</div>'+
-      '<div class="dk-act"><button class="dk-go" onclick="'+(it.depth?"MC.deep('"+it.id+"')":"MC.cross('open','premium')")+'">'+(it.depth?IC.deep:IC.lock)+'Do hloubky</button><div class="sc-heart">'+heartBtn("deck_cards",it.id,isFav("deck_cards",it.id))+'</div></div></div>';
+    var more='<button class="dk-more" onclick="'+(it.depth?"MC.deep('"+it.id+"')":"MC.cross('open','premium')")+'">'+(it.depth?"":IC.lock)+'Do hloubky ›</button>';
+    return cnt.replace('</span></span>','</span>'+more+'</span>')+'<div class="dk-in"><div class="dk-head"><div class="dk-name">'+esc(it.name)+'</div><span class="dk-no">'+it.sort_order+'</span></div>'+
+      (it.card||[it.text]).map(function(t){ return '<p class="dk-text">'+esc(deckText(t))+'</p>'; }).join("")+
+      '<div class="dk-qs">'+(it.quotes||[]).map(function(q){ return '<span>„'+esc(deckText(q))+'“</span>'; }).join("")+'</div></div>'+heartBtn("deck_cards",it.id,isFav("deck_cards",it.id));
   }
   // Kytka nenaplněných dětských potřeb jako na tištěné kartě: nejdůležitější nahoře, pak po stranách, nejsvětlejší dole.
   function deckFlower(list){
@@ -3919,7 +3925,7 @@
     var h='<svg class="dp-flower" viewBox="0 0 340 330" role="img" aria-label="'+esc(list.map(function(c){ return c.t.join(" "); }).join(", "))+'">';
     [3,4,1,2,0].forEach(function(i){
       var c=list[i], p=at[i]; if(!c) return;
-      h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="68" style="fill:var(--violet-b'+(4-c.l)+')"/>';
+      h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="68" style="fill:var(--dk-b'+(4-c.l)+')"/>';
       // Dlouhá slova dostanou menší písmo, ať nepřelezou přes kruh.
       c.t.forEach(function(t,k){ var y=p[1]+5+(k-(c.t.length-1)/2)*19; h+='<text x="'+p[0]+'" y="'+y+'" font-size="'+(t.length>12?13.5:15.5)+'">'+esc(t)+'</text>'; });
     });
@@ -3941,8 +3947,8 @@
     var h='<div class="mc-fsheet mc-ponor dk" role="dialog" aria-label="'+esc(c.name)+'"><div class="fs-head"><span class="t">'+esc(c.name)+'</span>'+heartBtn("deck_cards",c.id,isFav("deck_cards",c.id))+
       '<button class="mc-icon-btn" onclick="MC.deepClose()" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>';
     h+='<nav class="dp-nav">'+DEEP_NAV.map(function(n,i){ return '<button data-k="'+n[0]+'"'+(i?'':' class="on"')+' onclick="MC.deepTo(\''+n[0]+'\')">'+n[1]+'</button>'; }).join("")+'</nav><div class="fs-body">';
-    h+='<div class="dp-hero"><span class="no">'+esc((deckById(c.deck_id)||{}).name||"")+' · '+c.sort_order+' z '+((deckById(c.deck_id)||{}).n||"")+'</span><h2>'+esc(c.name)+'</h2><p>'+esc(deckText(c.text))+'</p></div>'+alertBoxes([c.id]);
-    h+=sec("o","O čem to je",deepP(D.about)+'<div class="dp-shows"><h4>Jak se to projevuje</h4>'+deepP([D.shows])+'</div>');
+    h+=alertBoxes([c.id])+'<div class="dp-hero"><span class="no">'+esc((deckById(c.deck_id)||{}).name||"")+' · '+c.sort_order+' z '+((deckById(c.deck_id)||{}).n||"")+'</span><h2>'+esc(c.name)+'</h2></div>';
+    h+=sec("o","O čem to je",deepP(D.about)+(D.shows?'<div class="dp-shows"><h4>Jak se to projevuje</h4>'+deepP([D.shows])+'</div>':''));
     h+=sec("f","Jádrové pocity",'<div class="dp-feel">'+D.feelings.map(function(f){ return '<span class="l'+f.l+'">'+esc(f.t)+'</span>'; }).join("")+'</div>');
     h+=sec("c","Odkud se to bere",deepP(D.origin)+'<h4>Nenaplněné dětské potřeby</h4>'+deckFlower(D.child_needs));
     h+=sec("n","Potřeby a strachy",'<div class="dp-pairs"><div class="h"><span>Potřeby</span><span>Strachy</span></div>'+D.pairs.map(function(p){ return '<div class="l'+p.l+'"><span>'+esc(p.need)+'</span><span>'+esc(p.fear)+'</span></div>'; }).join("")+'</div>');

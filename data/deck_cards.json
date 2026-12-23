@@ -8,18 +8,23 @@
    "FAIL"
   ],
   "text": "Přesvědčení, že druzí jsou chytřejší, šikovnější a dál. Úspěchy se nepočítají, chyby ano. Někdo se proto výzvám vyhýbá, jiný dře až do úmoru, aby si dokázal opak.",
+  "card": [
+   "Vnitřní přesvědčení, že člověk je neschopný a nedostatečný, že selhal a selže znovu. V práci, ve škole, ve vztazích, nebo prostě ve všem. Druzí jsou v jeho očích vždycky chytřejší, šikovnější a dál.",
+   "Úspěchy se nepočítají, každá chyba je důkaz. Často to začíná v dětství plném kritiky a s málem povzbuzení. V dospělosti pak jeden výzvám raději uhýbá, jiný dře do úmoru, aby si úspěch vynutil."
+  ],
   "quotes": [
    "Všichni jsou lepší než já.",
-   "Nikdy nedokážu uspět."
+   "Když selžu, všichni mě odsoudí.",
+   "Jsem jedno velké zklamání."
   ],
   "added_at": "2026-12-21",
   "depth": {
    "about": [
-    "Schéma „Selhání“ popisuje vnitřní přesvědčení, že člověk je neschopný, nedostatečný a nikdy se mu nepodaří uspět. Člověk si připadá jako „věčný loser“, někdo, kdo selhal a selže znovu – ať už v práci, ve vztazích nebo v běžném životě.",
-    "Často se porovnává s ostatními a má pocit, že ostatní jsou chytřejší, šikovnější, vzdělanější nebo schopnější. Toto schéma může být zakořeněno v prostředí, kde dítě zažívalo neustálou kritiku, nedostatek povzbuzení nebo bylo často vystavováno situacím, které nezvládlo.",
-    "V dospělosti pak může člověk stagnovat, vyhýbat se výzvám, nebo naopak přehnaně dřít, aby si „důkaz o úspěchu“ vynutil."
+    "Citlivost na selhání je hluboké přesvědčení, že člověk je neschopný a nedostatečný. Že selhal a selhávat bude dál, v práci, ve škole, ve vztazích, nebo prostě po všech stránkách. Připadá si jako věčný „loser“, jako jedno velké zklamání.",
+    "Neustále se srovnává s ostatními, hlavně v úspěchu, ocenění a postavení, a pokaždé prohraje: druzí jsou v jeho očích chytřejší, vzdělanější, šikovnější a talentovanější, on jim nesahá ani po kotníky. Někdy se to týká jedné oblasti, třeba sportu nebo vzdělání, častěji ale jde o celkové sebehodnocení „jsem budižkničemu“.",
+    "Kořeny bývají v dětství, kde bylo hodně kritiky a málo povzbuzení, nebo kde dítě často stálo před úkoly, které nemohlo zvládnout.",
+    "V dospělosti pak člověk buď stagnuje a výzvám se vyhýbá, aby nemusel selhat, nebo naopak dře do úmoru, aby si důkaz o úspěchu vynutil. Úspěchy se přitom nepočítají, každá chyba ano."
    ],
-   "shows": "Žije v přesvědčení, že je jedním velkým zklamáním, že po všech stránkách selhal a bude nadále selhávat. Ve srovnání se svými vrstevníky si připadá jako nepopiratelně neschopný, bez talentu, bez úspěchu. Má pocit, že je nevzdělaný, hloupý nebo nešikovný, že ostatním obecně nesahá ani po kotníky. To se může více týkat nějaké konkrétní oblasti, např. sportu, zaměstnání či vzdělání, častěji ale jde o všeobjímající sebehodnocení „jsem loser“ nebo „budižkničemu“. Má nízké sebevědomí, neustále se srovnává s ostatními, hlavně v oblastech úspěchu, ocenění a společenského postavení.",
    "feelings": [
     {
      "t": "Selhání",
