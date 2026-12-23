@@ -62,7 +62,7 @@
     --g-vz-bg:#352C1C; --g-vz-tx:#DDBE80; --g-vz-on:#D2AC5E;
     --g-ch-bg:#25301F; --g-ch-tx:#AFCB9F; --g-ch-on:#97B886;
     /* Fialová balíčku Citlivosti (21. 12. 2026), odstíny z Bobových tištěných karet; b1–b3 = plochy s bílým písmem */
-    --dk-b1:#2C6459; --dk-b2:#265449; --dk-b3:#20463E; --dk-line:#2F4A44;
+    --dk-b1:#2C6459; --dk-b2:#265449; --dk-b3:#20463E; --dk-line:#2F4A44; --dk-ink:#8CCBB8;
     --empty:#3A3226; --done:#6FBBA6; --missed:#E08252;
 
     /* Tón sekce: akční sekce (První pomoc, Tělo, Přerámování, Cvičení) jedou
@@ -100,7 +100,7 @@
     --g-co-bg:#DCEAE5; --g-co-tx:#2F6457; --g-co-on:#3E7266;
     --g-vz-bg:#F5EBD6; --g-vz-tx:#7E5C1E; --g-vz-on:#A57D35;
     --g-ch-bg:#E6EEE0; --g-ch-tx:#4B6840; --g-ch-on:#66855A;
-    --dk-b1:#1F4F49; --dk-b2:#3E7266; --dk-b3:#5E8A80; --dk-line:#C5DCD5;
+    --dk-b1:#1F4F49; --dk-b2:#3E7266; --dk-b3:#5E8A80; --dk-line:#C5DCD5; --dk-ink:#1F4F49;
     --empty:#E8DFCE; --done:#3E7266; --missed:#B8562E;
   }
 
@@ -523,6 +523,9 @@
   #mc-root[data-page="fill"] .mc-folder{ min-height:calc(100vh - 69px); min-height:calc(100dvh - 69px); display:flex; flex-direction:column; }
   #mc-root[data-page="fill"] .mc-folder .mc-swipe-wrap{ flex:1; min-height:0; display:flex; flex-direction:column; }
   #mc-root[data-page="fill"] .mc-folder .mc-swipe{ flex:1; height:auto; min-height:300px; max-height:none; }
+  /* Balíček: proud má pevnou výšku obrazovky, delší karta scrolluje uvnitř (.dk-in), stránka se nenatahuje. */
+  #mc-root[data-page="fill"] .mc-folder.dkf{ height:calc(100vh - 69px); height:calc(100dvh - 69px); }
+  #mc-root[data-page="fill"] .mc-folder.dkf .mc-swipe{ min-height:0; }
   /* Symetrie (24. 11. 2026): řádek nad kartou (Zpět + záložky + přepínač, u Otázek a Citátů nadpis
      + Filtr + přepínač) i lišta pod kartou mají nad sebou a pod sebou stejných 16 px — vycentrované
      ve volném prostoru mezi horní lištou appky / spodkem obrazovky a kartou. */
@@ -1281,17 +1284,24 @@
 
   /* Karta balíčku (23. 12. 2026, v barvách appky): nadpis vlevo nahoře, číslo patkově vpravo, popis, věty z hlavy;
      dole jako ostatní karty počítadlo + Do hloubky vlevo, srdíčko vpravo. */
-  .mc-swipe-card.dk .sc-body{ text-align:left; justify-content:flex-start; padding:26px 24px 60px; }
+  .mc-swipe-card.dk .sc-body{ text-align:left; justify-content:flex-start; padding:26px 24px 66px; overflow:hidden; }
+  /* Malý telefon: obsah karty scrolluje uvnitř a dole se ztrácí, spodní řádek stojí. */
+  .mc-swipe-card.dk:not(.intro) .dk-in{ flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; padding-bottom:22px; -webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent); mask-image:linear-gradient(#000 calc(100% - 20px),transparent); }
+  .mc-swipe-card.dk .dk-in::-webkit-scrollbar{ display:none; }
+  .mc-swipe-card.dk .sc-foot-l{ bottom:12px; }
   .dk-head{ display:flex; align-items:flex-start; gap:14px; }
   .dk-name{ flex:1; min-width:0; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.14; letter-spacing:-.015em; color:var(--tone); font-variation-settings:'opsz' 72; text-wrap:balance; }
-  .dk-no{ flex:0 0 auto; font-family:var(--serif); font-weight:400; font-size:28px; line-height:1.14; color:var(--muted); font-variation-settings:'opsz' 72; font-variant-numeric:tabular-nums; }
+  /* Číslo v kroužku jako kroky cvičení. */
+  .dk-no{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:38px; height:38px; margin-top:1px; border-radius:50%; box-sizing:border-box; border:1.5px solid var(--tone); background:var(--tone-soft); color:var(--tone); font-family:var(--serif); font-weight:600; font-size:17px; font-variation-settings:'opsz' 24; font-variant-numeric:tabular-nums; }
   .dk-in .dk-text{ margin:14px 0 0; font-size:16px; line-height:1.55; color:var(--text); }
   .dk-in .dk-text + .dk-text{ margin-top:9px; }
   .dk-qs{ margin-top:18px; padding-left:15px; border-left:3px solid var(--dk-line); display:flex; flex-direction:column; gap:7px; }
   .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--soft); font-variation-settings:'opsz' 24; }
-  .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:5px; margin-left:12px; padding:6px 2px; border:0; background:none; cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14px; font-weight:700; }
-  .dk-more svg{ width:15px; height:15px; display:block; }
+  /* Do hloubky: jasné, ale střední tlačítko (obrys + světlý podklad tónu). */
+  .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:7px; margin-left:12px; padding:8px 15px 8px 12px; border:1.5px solid var(--tone); border-radius:999px; background:var(--tone-soft); cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1; }
+  .dk-more svg{ width:17px; height:17px; display:block; }
   .mc-swipe-card.dk .sc-body .mc-heart .he{ color:var(--heart); }
+  .mc-swipe-card.dk .sc-body .mc-heart{ bottom:11px; }
   .mc-swipe-card.dk .sc-body .mc-heart svg{ width:27px; height:27px; }
   .mc-swipe-card.dk.intro .sc-body{ justify-content:center; background:var(--dk-b1); border-color:var(--dk-b1); padding:28px 24px; }
   .mc-swipe-card.dk.intro .dk-name{ color:#fff; font-size:34px; }
@@ -1300,7 +1310,7 @@
   .mc-card.dk .dk-lh{ display:flex; gap:12px; align-items:baseline; }
   .mc-card.dk .dk-lh .no{ flex:0 0 auto; min-width:20px; font-family:var(--serif); font-weight:600; font-size:17px; color:var(--muted); font-variant-numeric:tabular-nums; font-variation-settings:'opsz' 24; }
   @media (max-height:700px){
-    .mc-swipe-card.dk .dk-qs span:nth-child(3){ display:none; } .mc-swipe-card.dk .sc-body{ padding-top:20px; }
+    .mc-swipe-card.dk .sc-body{ padding-top:20px; }
     .mc-swipe-card.dk.intro .dk-text{ font-size:15px; line-height:1.48; margin-top:11px; }
     .mc-swipe-card.dk.intro .sc-body{ padding:16px 24px; } .mc-swipe-card.dk.intro .dk-name{ font-size:29px; } .mc-swipe-card.dk.intro .dk-swipe{ margin-top:13px; }
   }
@@ -1317,8 +1327,8 @@
   .mc-ponor .fs-body{ position:relative; padding:0 0 36px; }
   .dp-hero{ padding:22px var(--gutter) 0; }
   .dp-hero + .dp-s{ padding-top:24px; }
-  .dp-hero .no{ display:block; margin-bottom:6px; font-size:13.5px; font-weight:600; color:var(--muted); }
-  #mc-root .mc-ponor .dp-hero h2{ margin:0; font-family:var(--serif); font-weight:600; font-size:31px; line-height:1.12; letter-spacing:-.015em; color:var(--text); font-variation-settings:'opsz' 72; text-wrap:balance; }
+  .dp-hero .no{ display:block; margin-bottom:6px; font-size:13.5px; font-weight:600; color:var(--dk-ink); }
+  #mc-root .mc-ponor .dp-hero h2{ margin:0; font-family:var(--serif); font-weight:600; font-size:31px; line-height:1.12; letter-spacing:-.015em; color:var(--dk-ink); font-variation-settings:'opsz' 72; text-wrap:balance; }
   .mc-ponor .mc-alert{ margin:16px var(--gutter); }
   .dp-s{ padding:32px var(--gutter) 0; }
   #mc-root .mc-ponor .dp-s > h3{ margin:0 0 14px; font-family:var(--serif); font-weight:600; font-size:24px; line-height:1.2; letter-spacing:-.01em; color:var(--tone); font-variation-settings:'opsz' 36; }
@@ -1398,7 +1408,7 @@
     .mc-swipe-card .sc-text.md{ font-size:18.5px; }
     .mc-swipe-card .sc-text.sm{ font-size:16px; }
     .ct-nums{ width:90px; }
-    .mc-swipe-card.dk .sc-body{ padding-left:19px; padding-right:19px; } .dk-name, .dk-no{ font-size:24px; } .dk-in .dk-text{ font-size:15.5px; line-height:1.5; } .dk-qs span{ font-size:16px; }
+    .mc-swipe-card.dk .sc-body{ padding-left:19px; padding-right:19px; } .dk-name{ font-size:24px; } .dk-in .dk-text{ font-size:15.5px; line-height:1.5; } .dk-qs span{ font-size:16px; }
     .mc-swipe-card.dk.intro .dk-name{ font-size:29px; } .dk-row{ gap:14px; padding:16px 13px; }
     #mc-root .mc-ponor .dp-hero h2{ font-size:27px; } #mc-root .mc-ponor .dp-s > h3{ font-size:21px; } .dp-pairs span{ padding:8px 9px; font-size:14px; } .dp-feel span{ font-size:14.5px; }
     .kz-th{ width:72px; height:41px; }
@@ -3896,7 +3906,7 @@
   function viewDeck(d){
     var key="deck:"+d.id, all=deckCards(d.id), rest=d.n-all.length;
     if(viewMode()==="swipe"){
-      var h='<div class="mc-folder">'+folderTabs([],"","",["deckBack()","Balíčky"]);
+      var h='<div class="mc-folder dkf">'+folderTabs([],"","",["deckBack()","Balíčky"]);
       SWIPE_PREM=premMore(rest,"deck_cards","",true); SWIPE_KEEP=true;
       h+=swipeView("deck_cards",key,swipeItems("deck_cards",key,all),null,function(it){ return it.name; },0,deckIntro(d));
       SWIPE_PREM=""; SWIPE_KEEP=false; return h+swipeFoot(unseenCount("deck_cards",all))+'</div>';
@@ -3914,7 +3924,7 @@
   }
   // Tělo karty v proudu (volá swipeView). Karta z Oblíbených po konci předplatného nemá depth → tlačítko se zámkem.
   function deckCardBody(it,cnt){
-    var more='<button class="dk-more" onclick="'+(it.depth?"MC.deep('"+it.id+"')":"MC.cross('open','premium')")+'">'+(it.depth?"":IC.lock)+'Do hloubky ›</button>';
+    var more='<button class="dk-more" onclick="'+(it.depth?"MC.deep('"+it.id+"')":"MC.cross('open','premium')")+'">'+(it.depth?IC.deep:IC.lock)+'Do hloubky</button>';
     return cnt.replace('</span></span>','</span>'+more+'</span>')+'<div class="dk-in"><div class="dk-head"><div class="dk-name">'+esc(it.name)+'</div><span class="dk-no">'+it.sort_order+'</span></div>'+
       (it.card||[it.text]).map(function(t){ return '<p class="dk-text">'+esc(deckText(t))+'</p>'; }).join("")+
       '<div class="dk-qs">'+(it.quotes||[]).map(function(q){ return '<span>„'+esc(deckText(q))+'“</span>'; }).join("")+'</div></div>'+heartBtn("deck_cards",it.id,isFav("deck_cards",it.id));

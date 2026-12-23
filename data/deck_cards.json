@@ -9,12 +9,13 @@
   ],
   "text": "Přesvědčení, že druzí jsou chytřejší, šikovnější a dál. Úspěchy se nepočítají, chyby ano. Někdo se proto výzvám vyhýbá, jiný dře až do úmoru, aby si dokázal opak.",
   "card": [
-   "Vnitřní přesvědčení, že člověk je neschopný a nedostatečný, že selhal a selže znovu. V práci, ve škole, ve vztazích, nebo prostě ve všem. Druzí jsou v jeho očích vždycky chytřejší, šikovnější a dál.",
-   "Úspěchy se nepočítají, každá chyba je důkaz. Často to začíná v dětství plném kritiky a s málem povzbuzení. V dospělosti pak jeden výzvám raději uhýbá, jiný dře do úmoru, aby si úspěch vynutil."
+   "Vnitřní přesvědčení, že člověk je neschopný a nedostatečný, že selhal a selže znovu. V práci, ve škole, ve vztazích, nebo prostě ve všem. Druzí jsou v jeho očích vždycky chytřejší, šikovnější a dál, on jim nesahá ani po kotníky.",
+   "Úspěchy se nepočítají, každá chyba je důkaz. Často to začíná v dětství plném kritiky a s málem povzbuzení. V dospělosti pak jeden výzvám raději uhýbá a nechává věci napůl, aby nemusel selhat, jiný dře do úmoru, aby si úspěch vynutil."
   ],
   "quotes": [
    "Všichni jsou lepší než já.",
    "Když selžu, všichni mě odsoudí.",
+   "Stejně to pokazím.",
    "Jsem jedno velké zklamání."
   ],
   "added_at": "2026-12-21",
@@ -299,17 +300,23 @@
    "SUBJUG"
   ],
   "text": "Raději ustoupit než riskovat konflikt. Vlastní přání a názory zůstávají nevyslovené, až to vypadá, že ani žádné nejsou. Potlačený vztek si ale cestu ven většinou najde.",
+  "card": [
+   "Raději ustoupit než riskovat konflikt. Vlastní přání, názory i pocity zůstávají nevyslovené, až to vypadá, že ani žádné nejsou. Za tím bývá strach z hněvu, kritiky, výsměchu nebo odmítnutí a pocit, že vlastní potřeby nejsou důležité.",
+   "Život pak působí jako past, o které rozhodují druzí. Potlačený vztek si ale cestu ven obvykle najde: v drobných naschválech, mlčení, výbuchu z ničeho nic, nebo v těle jako napětí, bolest a únava."
+  ],
   "quotes": [
+   "Nemám právo něco chtít.",
    "Můj názor nikoho nezajímá.",
-   "Nemám právo něco chtít."
+   "Radši ustoupím.",
+   "Hlavně nikoho nenaštvat."
   ],
   "added_at": "2026-12-21",
   "depth": {
    "about": [
-    "Schéma „Podřízení se“ se týká lidí, kteří nadměrně potlačují své potřeby, přání a názory ve prospěch ostatních. Bojí se vyjádřit vlastní touhy nebo stanoviska ze strachu z konfliktu, kritiky, trestu nebo odmítnutí. Často vnímají sami sebe jako méněcenné nebo nepodstatné, a proto se raději přizpůsobují.",
-    "Tito lidé mohou žít s pocitem, že jejich život nemají pod kontrolou, že o něm rozhodují druzí. Často cítí frustraci a hněv, které mohou ventilovat buď skrytě – pasivně-agresivním chováním, nebo nárazovými výbuchy vzteku."
+    "Citlivost na podřízení se znamená, že člověk přehnaně potlačuje své potřeby, přání, názory i práva ve prospěch druhých. Považuje je za nepodstatné, nepřijatelné nebo neoprávněné. Potlačuje i své pocity a emoce.",
+    "Nejčastěji proto, že čeká hněv, kritiku, odplatu, výsměch, ponížení nebo odmítnutí. Bojí se konfliktu, a tak se raději přizpůsobí. Často se vnímá jako méněcenný, je poslušný, cítí se přehlížený a ovládaný a žije s pocitem, že jeho život nemá v rukou on, ale druzí.",
+    "Nahromaděná frustrace a hněv přitom nikam nemizí. Ventilují se skrytě, pasivně agresivním chováním, nebo nárazovými výbuchy vzteku. Vnitřní napětí se může ukázat i v těle, v nepřiměřeném chování nebo v sahání po návykových látkách."
    ],
-   "shows": "Přehnaně se podřizuje ve svých právech, názorech, potřebách a tužbách, považuje je za nepodstatné, nepřijatelné nebo neoprávněné. Vlastní preference potlačuje. Stejně tak může potlačovat své pocity a emoce. Nejčastěji proto, že očekává hněv, kritiku, popření, odplatu, výsměch, ponížení nebo odmítnutí. Je poslušný, cítí se přehlížený a ovládaný, prožívá svůj život jako v pasti. Nahromaděný hněv ventiluje pasivně-agresivním chováním nebo výbuchy vzteku. Vnitřní napětí se může projevovat psychosomatickými příznaky, nepřiměřeným chováním, nebo svádět k užívání návykových látek.",
    "feelings": [
     {
      "t": "Podřízení se",
@@ -585,17 +592,23 @@
    "SELFSAC"
   ],
   "text": "Druzí jsou na prvním místě, vlastní potřeby počkají. Pomáhat těší, někdy ale až do vyčerpání. A když se nic nevrací, ozve se únava, lítost nebo tichá zlost.",
+  "card": [
+   "Druzí jsou na prvním místě, vlastní potřeby počkají. Silná zodpovědnost za to, aby bylo ostatním dobře, a velká citlivost na jejich bolest. Říct „ne“ je skoro nemožné, i v únavě, protože by se ozvala vina a strach ze sobectví.",
+   "Pomáhat těší a dobré vztahy jsou to nejdůležitější. Jenže péče o sebe se zanedbává až do vyčerpání a vlastní život zůstává nenaplněný. A když se nic nevrací, ozve se únava, lítost nebo tichá zlost na ty, o které se člověk tolik stará."
+  ],
   "quotes": [
-   "Ostatní jsou důležitější než já.",
-   "Když řeknu ne, budu špatný člověk."
+   "Ostatní jsou důležitější.",
+   "Když řeknu ne, jsem sobecký(á).",
+   "Musím se postarat o všechny.",
+   "Já počkám."
   ],
   "added_at": "2026-12-21",
   "depth": {
    "about": [
-    "Schéma „Sebeobětování“ se týká lidí, kteří mají tendenci dlouhodobě upřednostňovat potřeby druhých před svými vlastními. Cítí silnou zodpovědnost za blaho ostatních, často na úkor svého zdraví, pohody a osobního rozvoje.",
-    "Často je pro ně těžké říci „ne“, i když jsou přetížení nebo vyčerpaní. Bojí se pocitu viny, pokud by odmítli pomoci, a často touží být vnímáni jako dobří a nesobečtí lidé."
+    "Citlivost na sebeobětování znamená, že člověk dlouhodobě dává potřeby druhých před své vlastní. Ochotně plní přání ostatních na úkor své spokojenosti, zdraví a osobního rozvoje, často až do úplného vyčerpání.",
+    "Cítí silnou zodpovědnost za blaho druhých a bere na sebe veškerou její tíhu. Bývá citlivý k bolesti druhých a těžko říká „ne“, i když je přetížený, protože ho děsí pocit viny a vlastní sobectví. Nejdůležitější jsou pro něj dobré vztahy a chce být vnímaný jako dobrý, nesobecký člověk.",
+    "Jeho vlastní život přitom často zůstává nenaplněný. Péči o sebe někdy zanedbává natolik, že k těm, o které se tolik stará, začne cítit závist nebo zášť."
    ],
-   "shows": "Dobrovolně plní přání ostatních na úkor vlastní spokojenosti, často až do úplného vyčerpání. Potřeby druhých považuje za důležitější než své vlastní. Příliš vysoké morální a etické standardy ho nutí k přehnané odpovědnosti za druhé, veškerou její tíhu bere na sebe. Bývá citlivý k bolesti druhých, vyhýbá se pocitům viny, děsí se vlastního sobectví. Nejdůležitější jsou pro něj dobré vztahy, chce být vnímaný jako dobrý člověk. Často trpí nedostatečnou seberealizací, a někdy péči o sebe natolik zanedbává, že pociťuje závist nebo zášť vůči těm, o jejichž blaho se tolik stará.",
    "feelings": [
     {
      "t": "Sebeobětování",
@@ -870,17 +883,23 @@
    "APPREC"
   ],
   "text": "Vlastní cena se měří v očích druhých. Záleží na tom, co řeknou, jak to vypadá a jestli pochválí. Snadno se pod tím ztratí otázka, co se vlastně líbí mně.",
+  "card": [
+   "Vlastní cena se měří v očích druhých. Záleží na tom, co řeknou, jak to vypadá, jestli pochválí a obdivují. Sebevědomí stojí na schválení zvenku, a proto je tak citlivé na kritiku, ponížení a odmítnutí.",
+   "Chování se přizpůsobuje očekáváním okolí, řeší se postavení, vzhled, majetek a úspěchy. Pravá tvář se schovává, aby to dobře vypadalo. Snadno se pod tím ztratí otázka, co se vlastně líbí mně, a s ní pocit, že žiju svůj vlastní život."
+  ],
   "quotes": [
    "Bez uznání jsem nikdo.",
-   "Musím se přizpůsobit, abych nezklamal(a)."
+   "Co tomu řeknou ostatní?",
+   "Hlavně abych nezklamal(a).",
+   "Musím vypadat dobře."
   ],
   "added_at": "2026-12-21",
   "depth": {
    "about": [
-    "Schéma „Hledání souhlasu a uznání“ se týká lidí, kteří nadměrně spoléhají na potvrzení a schválení z okolí. Jejich sebevědomí je závislé na vnějším hodnocení a často potlačují vlastní potřeby a autentické projevy, aby získali uznání a obdiv.",
-    "Tito lidé se obávají kritiky, odmítnutí nebo ztráty prestiže. Přizpůsobují se očekáváním druhých, někdy až do té míry, že se ztrácí jejich vlastní identita. Důležitější než jejich vlastní přání je, jak je vnímají ostatní."
+    "Citlivost na hledání souhlasu a uznání znamená, že pocit vlastní hodnoty závisí na reakcích druhých. Člověku přehnaně záleží na schválení, uznání, pozornosti a obdivu okolí a jeho sebevědomí stojí na tom, jak ho hodnotí ostatní.",
+    "Bojí se kritiky, ponížení, odmítnutí nebo ztráty prestiže, a tak se přizpůsobuje očekáváním druhých. Aby dobře zapadl, skrývá svou pravou tvář a potlačuje vlastní potřeby. Příliš řeší postavení, vzhled, majetek a úspěchy. Sám se sebou přitom spokojený nebývá.",
+    "Časem se v tom může ztratit vlastní identita. Člověk má pocit, že nežije svůj život, chybí mu autenticita, protože důležitá rozhodnutí dělal podle autorit a podle toho, jak to bude vypadat."
    ],
-   "shows": "Jeho pocit vlastní hodnoty závisí na reakcích druhých lidí. Přehnaně mu záleží na schválení, uznání, pozornosti nebo obdivu okolí. Aby mezi ostatní dobře zapadl, skrývá svou pravou tvář a popírá sám sebe. Příliš řeší postavení, vzhled, majetek a dosažené úspěchy. Často přizpůsobuje své chování, protože má strach z kritiky, ponížení nebo odmítnutí. Sám se sebou nebývá spokojený. Může mít pocit, že nežije svůj vlastní život, schází mu pocit autenticity, protože důležitá životní rozhodnutí činil pod taktovkou autorit.",
    "feelings": [
     {
      "t": "Potřebuji schválení",
@@ -1154,17 +1173,23 @@
    "USHYPER"
   ],
   "text": "Laťka, která se posune pokaždé, když je na dosah. Dobré nestačí a odpočinek se musí zasloužit. Uvnitř sedí kritik, který najde jedinou chybu a zbytku si nevšimne.",
+  "card": [
+   "Laťka, která se posune pokaždé, když je na dosah. Vysoké nároky na výkon, úspěch, vzhled i chování, k sobě i k druhým. Dobré nestačí, chce to dokonalé. Za perfekcionismem bývá strach z kritiky, odmítnutí a studu.",
+   "Odpočinek se musí zasloužit, a tak se nedá uvolnit ani dopřát radost. Uvnitř sedí kritik, který najde jedinou chybu a zbytku si nevšimne. Výsledkem je trvalý tlak, stres a vyčerpání, které dopadá na zdraví i na vztahy."
+  ],
   "quotes": [
    "Musím být perfektní.",
-   "Jsem dost dobrý(á) jen tehdy, když exceluji."
+   "Pořád to není dost dobré.",
+   "Odpočinek si musím zasloužit.",
+   "Kde je ta chyba?"
   ],
   "added_at": "2026-12-21",
   "depth": {
    "about": [
-    "Schéma „Nesplnitelné nároky a kritičnost“ se týká lidí, kteří na sebe nebo na druhé kladou přehnaně vysoké nároky a jsou neustále nespokojení. Jejich úsilí o perfekcionismus vychází ze strachu z kritiky, odmítnutí nebo pocitu studu.",
-    "Prožívají dlouhodobý stres a vyčerpání. Nedokážou si dopřát radost a odpočinek, protože mají pocit, že musí stále „dostát laťce“. Schéma negativně ovlivňuje vztahy i zdraví."
+    "Citlivost na nesplnitelné nároky a kritičnost znamená, že člověk klade na sebe, a často i na druhé, přehnaně vysoké nároky. Chce dostát často nesplnitelným měřítkům ve schopnostech, výkonu, úspěchu, chování, vzhledu, ale i v postojích a hodnotách.",
+    "Perfekcionismus ho chrání před kritikou, výsměchem, odmítnutím a studem. Pohání ho trvalý vnitřní tlak, nikdy si nepřipadá dost dobrý a je věčně nespokojený. Je přehnaně kritický k sobě i k ostatním. Když poleví ve výkonu, ztrácí půdu pod nohama.",
+    "Nedokáže se uvolnit, dopřát si radost a odpočinek, protože pořád musí dostát laťce. Prožívá dlouhodobý stres a vyčerpání, chybí mu pohoda a štěstí a trpí tím zdraví, vztahy i partnerský život."
    ],
-   "shows": "Je věčně nespokojený, protože chce ve všech ohledech dostát velmi vysokých, často nesplnitelných nároků na své schopnosti, výkon, úspěch, chování, vzhled, ale i na své postoje a hodnoty. Snaží se tak vyhnout kritice, výsměchu, odmítnutí nebo pocitu studu. Pohání ho trvalý vnitřní tlak, nikdy si nepřipadá dost dobrý, je svázaný příliš nízkým sebevědomím. Když poleví ve výkonu, připadá si bezprizorní. Je přehnaně kritický k sobě i k ostatním. Nedokáže se uvolnit, dopřát si potěšení a odpočinek. To negativně dopadá na jeho zdraví, vztahy s lidmi a partnerský život. Chybí pocit pohody a štěstí.",
    "feelings": [
     {
      "t": "Nesplnitelné nároky",
