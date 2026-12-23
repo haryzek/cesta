@@ -62,7 +62,7 @@
     --g-vz-bg:#352C1C; --g-vz-tx:#DDBE80; --g-vz-on:#D2AC5E;
     --g-ch-bg:#25301F; --g-ch-tx:#AFCB9F; --g-ch-on:#97B886;
     /* Fialová balíčku Citlivosti (21. 12. 2026), odstíny z Bobových tištěných karet; b1–b3 = plochy s bílým písmem */
-    --dk-b1:#2C6459; --dk-b2:#265449; --dk-b3:#20463E; --dk-line:#2F4A44;
+    --dk-b1:#6FBBA6; --dk-b2:#5DA592; --dk-b3:#4E8F7E; --dk-line:#2F4A44; --dk-sep:rgba(0,0,0,.16);
     --empty:#3A3226; --done:#6FBBA6; --missed:#E08252;
 
     /* Tón sekce: akční sekce (První pomoc, Tělo, Přerámování, Cvičení) jedou
@@ -100,7 +100,7 @@
     --g-co-bg:#DCEAE5; --g-co-tx:#2F6457; --g-co-on:#3E7266;
     --g-vz-bg:#F5EBD6; --g-vz-tx:#7E5C1E; --g-vz-on:#A57D35;
     --g-ch-bg:#E6EEE0; --g-ch-tx:#4B6840; --g-ch-on:#66855A;
-    --dk-b1:#1F4F49; --dk-b2:#3E7266; --dk-b3:#5E8A80; --dk-line:#C5DCD5;
+    --dk-b1:#3E7266; --dk-b2:#5A8B80; --dk-b3:#77A095; --dk-line:#C5DCD5; --dk-sep:rgba(255,255,255,.24);
     --empty:#E8DFCE; --done:#3E7266; --missed:#B8562E;
   }
 
@@ -1291,22 +1291,22 @@
   .mc-swipe-card.dk .sc-foot-l{ bottom:12px; }
   .dk-head{ display:flex; align-items:flex-start; gap:14px; }
   .dk-name{ flex:1; min-width:0; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.14; letter-spacing:-.015em; color:var(--tone); font-variation-settings:'opsz' 72; text-wrap:balance; }
-  /* Číslo v kroužku jako kroky cvičení. */
-  .dk-no{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:38px; height:38px; margin-top:1px; border-radius:50%; box-sizing:border-box; border:1.5px solid var(--tone); background:var(--tone-soft); color:var(--tone); font-family:var(--serif); font-weight:600; font-size:17px; font-variation-settings:'opsz' 24; font-variant-numeric:tabular-nums; }
+  /* Číslo karty jako číslo kapitoly v Kurzu a týdne v Programu (.kz-ic.num). */
+  .dk-no{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin-top:3px; border-radius:10px; background:var(--tone-soft); color:var(--tone); font-family:var(--serif); font-weight:600; font-size:16px; font-variation-settings:'opsz' 24; font-variant-numeric:tabular-nums; }
   .dk-in .dk-text{ margin:14px 0 0; font-size:16px; line-height:1.55; color:var(--text); }
   .dk-in .dk-text + .dk-text{ margin-top:9px; }
-  .dk-qs{ margin-top:18px; padding-left:15px; border-left:3px solid var(--dk-line); display:flex; flex-direction:column; gap:7px; }
-  .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--soft); font-variation-settings:'opsz' 24; }
+  .dk-qs{ margin-top:18px; padding-left:15px; border-left:3px solid var(--tone); display:flex; flex-direction:column; gap:7px; }
+  .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
   /* Do hloubky: jasné, ale střední tlačítko (obrys + světlý podklad tónu). */
   .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:7px; margin-left:12px; padding:8px 15px 8px 12px; border:1.5px solid var(--tone); border-radius:999px; background:var(--tone-soft); cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1; }
   .dk-more svg{ width:17px; height:17px; display:block; }
   .mc-swipe-card.dk .sc-body .mc-heart .he{ color:var(--heart); }
   .mc-swipe-card.dk .sc-body .mc-heart{ bottom:11px; }
   .mc-swipe-card.dk .sc-body .mc-heart svg{ width:27px; height:27px; }
-  .mc-swipe-card.dk.intro .sc-body{ justify-content:center; background:var(--dk-b1); border-color:var(--dk-b1); padding:28px 24px; }
-  .mc-swipe-card.dk.intro .dk-name{ color:#fff; font-size:34px; }
-  .mc-swipe-card.dk.intro .dk-text{ color:#fff; opacity:.94; font-size:16px; }
-  .dk-swipe{ margin-top:22px; color:#fff; opacity:.8; font-size:14px; font-weight:600; }
+  .mc-swipe-card.dk.intro .sc-body{ justify-content:center; background:var(--tone); border-color:var(--tone); padding:28px 24px; }
+  .mc-swipe-card.dk.intro .dk-name{ color:var(--on-accent); font-size:34px; }
+  .mc-swipe-card.dk.intro .dk-text{ color:var(--on-accent); opacity:.94; font-size:16px; }
+  .dk-swipe{ margin-top:22px; color:var(--on-accent); opacity:.8; font-size:14px; font-weight:600; }
   .mc-card.dk .dk-lh{ display:flex; gap:12px; align-items:baseline; }
   .mc-card.dk .dk-lh .no{ flex:0 0 auto; min-width:20px; font-family:var(--serif); font-weight:600; font-size:17px; color:var(--muted); font-variant-numeric:tabular-nums; font-variation-settings:'opsz' 24; }
   @media (max-height:700px){
@@ -1323,7 +1323,7 @@
   .dp-nav{ display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; padding:0 var(--gutter) 12px; border-bottom:1px solid var(--border); flex-shrink:0; }
   .dp-nav::-webkit-scrollbar{ display:none; }
   .dp-nav button{ flex:0 0 auto; padding:7px 13px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--soft); font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
-  .dp-nav button.on{ background:var(--dk-b1); border-color:var(--dk-b1); color:#fff; }
+  .dp-nav button.on{ background:var(--tone); border-color:var(--tone); color:var(--on-accent); }
   .mc-ponor .fs-body{ position:relative; padding:0 0 36px; }
   .dp-hero{ padding:22px var(--gutter) 0; }
   .dp-hero + .dp-s{ padding-top:24px; }
@@ -1337,38 +1337,41 @@
   .dp-s p:last-child{ margin-bottom:0; }
   .dp-s .dp-shows{ margin-top:20px; padding:18px; border-radius:16px; background:var(--tone-soft); }
   #mc-root .mc-ponor .dp-s .dp-shows h4{ margin-top:0; color:var(--tone); }
-  /* Jádrové pocity jako seznam, ne tlačítka: síla = tečka a tučnost. */
-  .dp-feel{ display:grid; grid-template-columns:1fr 1fr; column-gap:16px; }
-  .dp-feel span{ position:relative; padding:7px 0 7px 19px; font-size:15.5px; line-height:1.35; color:var(--body); }
-  .dp-feel span::before{ content:""; position:absolute; left:2px; top:14px; width:7px; height:7px; border-radius:50%; box-sizing:border-box; border:1.5px solid var(--tone); }
-  .dp-feel .l2::before{ background:var(--tone); opacity:.55; border:0; }
-  .dp-feel .l3{ font-weight:700; color:var(--text); }
-  .dp-feel .l3::before{ background:var(--tone); border:0; width:9px; height:9px; left:1px; top:13px; }
-  .dp-feel .l1{ color:var(--soft); }
+  /* Jádrové pocity jako políčka (ne tlačítka: žádný stín, plochý obrys): nejsilnější světle zelená výplň, střední zelený obrys, slabé bílé. */
+  .dp-feel{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .dp-feel span{ display:flex; align-items:center; justify-content:center; min-height:46px; padding:6px 10px; box-sizing:border-box; border-radius:12px; text-align:center; text-wrap:balance; font-size:14.5px; line-height:1.25; background:var(--surface); border:1px solid var(--border); color:var(--soft); }
+  .dp-feel .l2{ border:1.5px solid var(--tone); color:var(--tone); font-weight:600; }
+  .dp-feel .l3{ min-height:52px; background:var(--tone-soft); border:1.5px solid var(--tone); color:var(--tone); font-weight:700; font-size:15.5px; }
   .dp-flower{ display:block; width:100%; max-width:340px; margin:4px auto 0; }
-  .dp-flower text{ fill:#fff; font-family:var(--sans); font-weight:700; text-anchor:middle; }
+  .dp-flower text{ fill:var(--on-accent); font-family:var(--sans); font-weight:700; text-anchor:middle; }
   .dp-pairs{ border:1px solid var(--dk-line); border-radius:16px; overflow:hidden; background:var(--surface); }
   .dp-pairs div{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--border); }
   .dp-pairs div:first-child{ border-top:0; }
   .dp-pairs span{ padding:9px 12px; font-size:14.5px; line-height:1.3; color:var(--soft); overflow-wrap:anywhere; }
   .dp-pairs span + span{ border-left:1px solid var(--border); }
   .dp-pairs .l2 span{ color:var(--text); font-weight:600; }
-  .dp-pairs .h span{ background:var(--dk-b1); color:#fff; font-weight:700; font-size:15px; }
-  .dp-pairs .h span + span{ background:var(--dk-b2); border-left:0; }
-  .dp-core{ border-radius:16px; overflow:hidden; background:var(--dk-b1); }
-  .dp-s .dp-core p{ margin:0; padding:15px 18px; color:#fff; font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.35; font-variation-settings:'opsz' 24; }
-  .dp-s .dp-core p + p{ border-top:1px solid #ffffff33; }
+  .dp-pairs .h span{ background:var(--tone); color:var(--on-accent); font-weight:700; font-size:15px; }
+  .dp-pairs .h span + span{ border-left:1px solid var(--dk-sep); }
+  .dp-core{ border-radius:16px; overflow:hidden; background:var(--tone); }
+  .dp-s .dp-core p{ margin:0; padding:15px 18px; color:var(--on-accent); font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.35; font-variation-settings:'opsz' 24; }
+  .dp-s .dp-core p + p{ border-top:1px solid var(--dk-sep); }
   .dp-s .dp-li{ list-style:none; margin:0; padding:0; }
   .dp-s .dp-li li{ position:relative; margin:0; padding:9px 0 9px 20px; font-size:15.5px; line-height:1.5; color:var(--body); }
   .dp-li li::before{ content:""; position:absolute; left:3px; top:18px; width:6px; height:6px; border-radius:50%; background:var(--tone); }
     .dp-s .dp-core + .dp-li{ margin-top:10px; }
-  .dp-voices{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
-  .dp-voices span{ max-width:92%; padding:10px 15px; border-radius:18px 18px 18px 5px; background:var(--surface); border:1px solid var(--border); font-family:var(--serif); font-style:italic; font-size:16.5px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
-  .dp-voices span:nth-child(even){ align-self:flex-end; border-radius:18px 18px 5px 18px; }
+  /* Jak to zní v hlavě: komiksové bubliny, střídavě vlevo a vpravo, zobáček dolů, plovou nad stránkou. */
+  .dp-voices{ display:flex; flex-direction:column; align-items:flex-start; gap:30px; padding:4px 2px 22px; }
+  .dp-voices span{ position:relative; max-width:84%; padding:13px 18px; border-radius:24px; background:var(--surface); border:1.5px solid var(--tone); box-shadow:0 12px 24px -12px rgba(31,79,73,.45); font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; transform:rotate(-1deg); }
+  .dp-voices span::before, .dp-voices span::after{ content:""; position:absolute; border-style:solid; }
+  .dp-voices span::before{ left:28px; bottom:-23px; border-width:23px 19px 0 0; border-color:var(--tone) transparent transparent transparent; }
+  .dp-voices span::after{ left:29.5px; bottom:-19px; border-width:19px 15.5px 0 0; border-color:var(--surface) transparent transparent transparent; }
+  .dp-voices span:nth-child(even){ align-self:flex-end; transform:rotate(1deg); }
+  .dp-voices span:nth-child(even)::before{ left:auto; right:28px; border-width:23px 0 0 19px; }
+  .dp-voices span:nth-child(even)::after{ left:auto; right:29.5px; border-width:19px 0 0 15.5px; }
   .dp-ex{ margin-top:16px; padding:13px 16px; border-left:3px solid var(--tone); border-radius:0 12px 12px 0; background:var(--surface); font-size:15px; line-height:1.5; color:var(--body); }
   .dp-ex b{ display:block; margin-bottom:3px; font-size:13px; color:var(--tone); }
   .dp-st{ margin-top:18px; border:1px solid var(--dk-line); border-radius:18px; overflow:hidden; background:var(--surface); }
-  .dp-sth{ display:flex; align-items:center; gap:11px; padding:13px 18px; background:var(--dk-b1); color:#fff; font-family:var(--serif); font-weight:600; font-size:20px; line-height:1.2; font-variation-settings:'opsz' 36; }
+  .dp-sth{ display:flex; align-items:center; gap:11px; padding:13px 18px; background:var(--tone); color:var(--on-accent); font-family:var(--serif); font-weight:600; font-size:20px; line-height:1.2; font-variation-settings:'opsz' 36; }
   .dp-sth svg{ width:22px; height:22px; display:block; flex:0 0 auto; }
   .dp-s .dp-st .lead{ margin:0; padding:15px 18px; background:var(--tone-soft); color:var(--text); font-size:15.5px; line-height:1.55; }
   .dp-stb{ padding:8px 18px 18px; }
