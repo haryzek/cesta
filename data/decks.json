@@ -149,5 +149,31 @@
    "krasa"
   ],
   "n": 24
+ },
+ {
+  "id": "deck_0007",
+  "name": "Emoce",
+  "perex": "Slova pro to, co se ve vás děje. Které se ozve?",
+  "section": "hry",
+  "kind": "words",
+  "icon": "dface",
+  "closed": true,
+  "sort_order": 7,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "Emoce",
+   "text": [
+    "Listujte a všímejte si, která emoce se ve vás ozve. Můžete se dívat na život obecně, nebo jen na dnešek.",
+    "Velké slovo je emoce, menší slova pod ním jsou její odstíny. Někdy sedne až ten odstín.",
+    "Když vás některá zastaví, chvíli u ní zůstaňte. Proč zrovna tahle?"
+   ]
+  },
+  "n": 51,
+  "levels": [
+   10,
+   32,
+   51
+  ]
  }
 ]

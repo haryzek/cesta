@@ -1449,5 +1449,190 @@
    "cl_0102"
   ],
   "tier": "free"
+ },
+ {
+  "id": "dc_0019",
+  "deck_id": "deck_0007",
+  "sort_order": 1,
+  "name": "Radost",
+  "stars": 3,
+  "near": [
+   "Potěšení",
+   "Hravost"
+  ],
+  "far": [
+   "Euforie",
+   "Živost",
+   "Pobavení",
+   "Rozptýlení"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Potěšení, Hravost, Euforie, Živost, Pobavení, Rozptýlení",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0020",
+  "deck_id": "deck_0007",
+  "sort_order": 2,
+  "name": "Smutek",
+  "stars": 3,
+  "near": [
+   "Žal",
+   "Ztráta"
+  ],
+  "far": [
+   "Stesk",
+   "Zármutek"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Žal, Ztráta, Stesk, Zármutek",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0021",
+  "deck_id": "deck_0007",
+  "sort_order": 3,
+  "name": "Strach",
+  "stars": 3,
+  "near": [
+   "Děs",
+   "Panika"
+  ],
+  "far": [
+   "Ohrožení",
+   "Teror",
+   "Zamrznutí",
+   "Pohotovost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Děs, Panika, Ohrožení, Teror, Zamrznutí, Pohotovost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0022",
+  "deck_id": "deck_0007",
+  "sort_order": 4,
+  "name": "Láska",
+  "stars": 3,
+  "near": [
+   "Sympatie",
+   "Vřelost"
+  ],
+  "far": [
+   "Přátelství",
+   "Náklonnost",
+   "Intimita",
+   "Něha"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Sympatie, Vřelost, Přátelství, Náklonnost, Intimita, Něha",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0023",
+  "deck_id": "deck_0007",
+  "sort_order": 5,
+  "name": "Hněv",
+  "stars": 3,
+  "near": [
+   "Vztek",
+   "Agresivita"
+  ],
+  "far": [
+   "Podráždění",
+   "Rozčilení",
+   "Útočnost",
+   "Zuřivost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Vztek, Agresivita, Podráždění, Rozčilení, Útočnost, Zuřivost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0024",
+  "deck_id": "deck_0007",
+  "sort_order": 6,
+  "name": "Překvapení",
+  "stars": 3,
+  "near": [
+   "Údiv, úžas",
+   "Šok"
+  ],
+  "far": [
+   "Rozčarování",
+   "Ohromení",
+   "Zaskočení",
+   "Konsternace"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Údiv, úžas, Šok, Rozčarování, Ohromení, Zaskočení, Konsternace",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0025",
+  "deck_id": "deck_0007",
+  "sort_order": 7,
+  "name": "Hnus",
+  "stars": 3,
+  "near": [
+   "Odpor",
+   "Nechuť"
+  ],
+  "far": [
+   "Odpuzení",
+   "Averze",
+   "Nevolnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Odpor, Nechuť, Odpuzení, Averze, Nevolnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0026",
+  "deck_id": "deck_0007",
+  "sort_order": 8,
+  "name": "Očekávání",
+  "stars": 3,
+  "near": [
+   "Nedočkavost",
+   "Touha"
+  ],
+  "far": [
+   "Lačnost",
+   "Dychtivost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nedočkavost, Touha, Lačnost, Dychtivost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0027",
+  "deck_id": "deck_0007",
+  "sort_order": 9,
+  "name": "Tělesné příznaky",
+  "stars": 3,
+  "near": [
+   "Psychosomatika",
+   "Nevolnost"
+  ],
+  "far": [],
+  "added_at": "2026-12-24",
+  "text": "Psychosomatika, Nevolnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0028",
+  "deck_id": "deck_0007",
+  "sort_order": 10,
+  "name": "Chtíč",
+  "stars": 3,
+  "near": [
+   "Přitažlivost",
+   "Sexuální touha"
+  ],
+  "far": [],
+  "added_at": "2026-12-24",
+  "text": "Přitažlivost, Sexuální touha",
+  "tier": "free"
  }
 ]

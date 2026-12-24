@@ -1304,6 +1304,26 @@
   .dk-in .dk-text + .dk-text{ margin-top:9px; }
   .dk-qs{ margin-top:16px; padding-left:15px; border-left:3px solid var(--tone); display:flex; flex-direction:column; gap:7px; }
   .dk-qs span{ font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--text); font-variation-settings:'opsz' 24; }
+  /* Slovní karta (hry, 24. 12. 2026): velké slovo, pod ním bližší a menší vzdálenější odstíny, jako na tištěných kartách. */
+  .dk-word{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; text-align:center; font-family:var(--serif); }
+  .dk-word .w{ font-weight:600; font-size:44px; line-height:1.1; letter-spacing:-.02em; color:var(--tone); font-variation-settings:'opsz' 72; }
+  .dk-word .w.long{ font-size:34px; }
+  .dk-word span{ display:block; }
+  .dk-word .a{ margin-top:20px; font-size:23px; line-height:1.42; color:var(--soft); font-variation-settings:'opsz' 36; }
+  .dk-word .b{ margin-top:12px; font-size:17px; line-height:1.5; color:var(--muted); font-variation-settings:'opsz' 24; }
+  /* Přepínač hloubky: na návodu (na tónu) i nad seznamem. */
+  .dk-lv{ padding:18px var(--gutter) 0; }
+  .dk-lv .t{ font-size:14px; font-weight:600; color:var(--soft); }
+  .dk-lv .r{ display:flex; gap:8px; margin-top:9px; }
+  .dk-lv button{ flex:1; padding:9px 4px 8px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--text); font-family:var(--sans); cursor:pointer; }
+  .dk-lv button b{ display:block; font-size:15px; font-weight:600; line-height:1.25; }
+  .dk-lv button span{ display:flex; align-items:center; justify-content:center; gap:4px; font-size:13px; line-height:1.35; opacity:.8; }
+  .dk-lv button svg{ width:12px; height:12px; }
+  .dk-lv button.on{ background:var(--tone); border-color:var(--tone); color:var(--on-accent); }
+  .intro .dk-lv{ padding:22px 0 0; }
+  .intro .dk-lv .t{ color:var(--on-accent); }
+  .intro .dk-lv button{ background:transparent; border-color:color-mix(in srgb, var(--on-accent) 45%, transparent); color:var(--on-accent); }
+  .intro .dk-lv button.on{ background:var(--on-accent); border-color:var(--on-accent); color:var(--tone); }
   /* Do hloubky: jasné, ale střední tlačítko (obrys + světlý podklad tónu). */
   .mc-swipe-card .sc-foot-l .dk-more{ display:inline-flex; align-items:center; gap:7px; margin-left:12px; padding:8px 14px 8px 11px; border:1px solid var(--dk-line); border-radius:10px; background:var(--tone-soft); cursor:pointer; color:var(--tone); font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1; }
   .dk-more svg{ width:17px; height:17px; display:block; }
@@ -1524,6 +1544,7 @@
     // Balíčky karet: karty, ponor do hloubky, tři strategie
     // Balíčky otázek (24. 12. 2026): domek, dva lidé, člověk, klíček, hora.
     dhome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+    dface:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2c.8 1.3 2 2 3.4 2s2.6-.7 3.4-2M9 9.6v.6M15 9.6v.6"/></svg>',
     dpeople:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><path d="M2.8 19.5c0-3.6 2.4-5.8 5.7-5.8s5.7 2.2 5.7 5.8"/><path d="M15.2 5.3a3 3 0 0 1 0 5.4M17 14.2c2.6.6 4.2 2.6 4.2 5.3"/></svg>',
     dperson:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 2.9-6.4 7-6.4s7 2.4 7 6.4"/></svg>',
     dsprout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5V11"/><path d="M12 13.5C12 9.8 9.3 7.4 4.5 7.4c0 4.2 2.8 6.4 7.5 6.1z"/><path d="M12 10.8c0-4 2.6-6.5 7.5-6.8.2 4.6-2.6 7-7.5 6.8z"/></svg>',
@@ -1647,7 +1668,7 @@
 
   // ===================== UŽIVATELSKÁ DATA =====================
   var USER=loadUser();
-  function emptyUser(){ var u={favorites:{},read:[],last_seen:{},profile:{},daily:null,seen:{},onlyNew:true,rfSel:[],since:null,path:null,relax:[],favText:{}}; FAV_STORES.forEach(function(s){u.favorites[s]=[];}); return u; }
+  function emptyUser(){ var u={favorites:{},read:[],last_seen:{},profile:{},daily:null,seen:{},onlyNew:true,rfSel:[],since:null,path:null,relax:[],favText:{},deckLevel:{}}; FAV_STORES.forEach(function(s){u.favorites[s]=[];}); return u; }
   function loadUser(){
     var u=emptyUser();
     try{ var d=JSON.parse(localStorage.getItem(STORE_KEY));
@@ -1663,6 +1684,7 @@
         if(typeof d.since==="string") u.since=d.since;
         if(d.path&&typeof d.path==="object") u.path=d.path;       // program (V1 F5)
         if(Array.isArray(d.relax)) u.relax=d.relax;               // deník relaxací (V1 F5)
+        if(d.deckLevel&&typeof d.deckLevel==="object") u.deckLevel=d.deckLevel;   // hloubka her v Balíčcích karet
         if(d.favText&&typeof d.favText==="object") u.favText=d.favText;   // texty uložených karet (tiery 18. 12. 2026)
       }
     }catch(e){}
@@ -1863,7 +1885,10 @@
   var FREE={ deck:20, pause:10, feelings:10, fav:30, favShow:25 };
   function freeUser(){ return LOGIN&&!hasPremium(); }
   // „Jen nové“ (paměť viděných) je v předplatném. Zápis viděných běží potichu i zdarma, ať po koupi hned funguje.
-  function onlyNewOn(){ return USER.onlyNew&&!freeUser(); }
+  function onlyNewOn(){ return USER.onlyNew&&!freeUser()&&!SWIPE_FLAT; }
+  // Ucelený balíček (`closed`, 24. 12. 2026, Bob): nepřibývá, prochází se dokola → bez „Jen nové“ a bez pauz po deseti.
+  // Balíčky, které porostou (Imaginace), `closed` nemají.
+  var SWIPE_FLAT=false, SWIPE_MORE="";
   function freeCap(n){ return freeUser()?Math.min(n,FREE.deck):n; }
   function favCards(){ return favCountOf(FAV_SENT); }
   function favFull(store,id){ return freeUser()&&FAV_SENT.indexOf(store)>-1&&!isFav(store,id)&&favCards()>=FREE.fav; }
@@ -1884,7 +1909,7 @@
     var m={};
     FAV_SENT.forEach(function(st){ var dk=favDataKey(st); USER.favorites[st].forEach(function(id){
       var k=st+":"+id, it=(itemIndex[dk]||{})[id];
-      if(it&&!it._fav){ var o={ text:it._t0!=null?it._t0:it.text }; ["text_f","cluster_id","meta","author","year","name","quotes","deck_id","sort_order"].forEach(function(p){ if(it[p]!=null) o[p]=it[p]; }); m[k]=o; }
+      if(it&&!it._fav){ var o={ text:it._t0!=null?it._t0:it.text }; ["text_f","cluster_id","meta","author","year","name","quotes","deck_id","sort_order","near","far"].forEach(function(p){ if(it[p]!=null) o[p]=it[p]; }); m[k]=o; }
       else if(USER.favText[k]) m[k]=USER.favText[k];
     }); });
     if(JSON.stringify(m)!==JSON.stringify(USER.favText)){ USER.favText=m; saveUser(); }
@@ -3944,26 +3969,48 @@
   }
   var DECK_SECS=[["cteni","Čtení"],["otazky","Otázky"],["hry","Hry"]];
   function viewDeck(d){
-    var key="deck:"+d.id, st=deckStore(d), all=deckCards(d.id), rest=d.n-all.length, own=st==="deck_cards";
+    var st=deckStore(d), all=deckCards(d.id), rest=d.n-all.length, own=st==="deck_cards", lv=deckLevel(d), key=deckKey(d);
+    if(d.levels&&!freeUser()) all=all.slice(0,d.levels[lv]);
     if(viewMode()==="swipe"){
       var h='<div class="mc-folder dkf">'+folderTabs([],"","",["deckBack()","Balíčky"]);
-      SWIPE_PREM=premMore(rest,st,"",true); SWIPE_KEEP=true;
+      SWIPE_PREM=premMore(rest,st,"",true); SWIPE_KEEP=true; SWIPE_FLAT=!!d.closed;
+      if(d.levels) SWIPE_MORE=deckEnd(d,lv);
       h+=swipeView(st,key,swipeItems(st,key,all),own?null:function(){ return esc(d.name); },function(it){ return own?it.name:d.name; },0,deckIntro(d));
-      SWIPE_PREM=""; SWIPE_KEEP=false; return h+swipeFoot(unseenCount(st,all))+'</div>';
+      SWIPE_PREM=SWIPE_MORE=""; SWIPE_KEEP=SWIPE_FLAT=false; return h+swipeFoot(d.closed?null:unseenCount(st,all))+'</div>';
     }
-    var l='<button class="mc-back" onclick="MC.deckBack()">← Balíčky</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+esc(d.name)+'</h1>'+viewToggle()+'</div><p>'+esc(d.perex)+'</p></div><ul class="mc-cards">';
+    var l='<button class="mc-back" onclick="MC.deckBack()">← Balíčky</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+esc(d.name)+'</h1>'+viewToggle()+'</div><p>'+esc(d.perex)+'</p></div>'+deckLevels(d)+'<ul class="mc-cards">';
     all.forEach(function(c){ l+=own?deckLi(c):quoteCard(CONTENT[st],c); });
     return l+premMore(rest,st,"")+'</ul>';
   }
+  // Hry ze slovních karet (24. 12. 2026): hloubka = prvních N karet (Bobovy hvězdičky, `levels` počítá build).
+  // Volba se pamatuje (USER.deckLevel). Zdarma je Základ, větší hloubka vede na Předplatné.
+  var DECK_LV=["Základ","Víc","Všechno"];
+  function deckLevel(d){ return d.levels&&!freeUser()?Math.min(2,Math.max(0,USER.deckLevel[d.id]|0)):0; }
+  function deckKey(d){ return "deck:"+d.id+(d.levels?":"+deckLevel(d):""); }
+  function deckLevels(d){
+    if(!d.levels) return "";
+    var lv=deckLevel(d);
+    return '<div class="dk-lv"><div class="t">Kolik karet chcete?</div><div class="r">'+DECK_LV.map(function(n,i){
+      var lock=i>0&&freeUser();
+      return '<button class="'+(i===lv?"on":"")+'" aria-pressed="'+(i===lv)+'" onclick="'+(lock?"MC.cross('open','premium')":"MC.deckLv("+i+")")+'"><b>'+n+'</b><span>'+(lock?IC.lock:"")+d.levels[i]+'</span></button>'; }).join("")+'</div></div>';
+  }
+  function deckEnd(d,lv){
+    var more=lv<2?d.levels[lv+1]-d.levels[lv]:0;
+    return '<div class="mc-swipe-card break end"><div class="sc-body"><div class="sc-text lg">'+(more?"Prošli jste celý "+["Základ","výběr Víc"][lv]+".":"To je všechno.")+'</div><div class="sc-actions col">'+
+      (more?'<button class="mc-fab" onclick="MC.deckLv('+(lv+1)+',1)">Přidat '+plKind(more,"deck_cards")+' ›</button>':'')+'<div class="sc-act-row"><button class="mc-fab ghost" onclick="MC.swipeClose()">Zavřít</button></div></div></div></div>';
+  }
   function deckLi(c){
+    if(c.near) return '<li class="mc-card dk mc-in"><div class="mc-card-title">'+esc(c.name)+'</div><div class="mc-card-text">'+esc(c.text)+'</div>'+heartBtn("deck_cards",c.id,isFav("deck_cards",c.id),true)+'</li>';
     return '<li class="mc-card dk clickable mc-in" onclick="MC.deep(\''+c.id+'\')"><div class="dk-lh"><span class="no">'+c.sort_order+'</span><div class="mc-card-title">'+esc(c.name)+'</div></div><div class="mc-card-text">'+esc(deckText(c.text))+'</div>'+heartBtn("deck_cards",c.id,isFav("deck_cards",c.id),true)+'</li>';
   }
   function deckIntro(d){
     return '<div class="mc-swipe-card dk intro"><div class="sc-body"><div class="dk-in"><div class="dk-name">'+esc(d.intro.title)+'</div>'+
-      d.intro.text.map(function(t){ return '<p class="dk-text">'+esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+'</p>'; }).join("")+'<div class="dk-swipe">Posuňte prstem doleva</div></div></div></div>';
+      d.intro.text.map(function(t){ return '<p class="dk-text">'+esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+'</p>'; }).join("")+deckLevels(d)+'<div class="dk-swipe">Posuňte prstem doleva</div></div></div></div>';
   }
   // Tělo karty v proudu (volá swipeView). Karta z Oblíbených po konci předplatného nemá depth → tlačítko se zámkem.
   function deckCardBody(it,cnt){
+    if(it.near) return cnt+'<div class="dk-word"><div class="w'+(Math.max.apply(null,it.name.split(" ").map(function(x){ return x.length; }))>11?" long":"")+'">'+esc(it.name)+'</div><div class="a">'+it.near.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join("")+'</div>'+
+      (it.far.length?'<div class="b">'+it.far.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join("")+'</div>':'')+'</div>'+heartBtn("deck_cards",it.id,isFav("deck_cards",it.id));
     var more='<button class="dk-more" onclick="'+(it.depth?"MC.deep('"+it.id+"')":"MC.cross('open','premium')")+'">'+(it.depth?IC.deep:IC.lock)+'Do hloubky</button>';
     return cnt.replace('</span></span>','</span>'+more+'</span>')+'<div class="dk-in"><div class="dk-head"><div class="dk-name">'+esc(it.name)+'</div><span class="dk-no">'+it.sort_order+'</span></div>'+
       (it.card||[it.text]).map(function(t){ return '<p class="dk-text">'+esc(deckText(t))+'</p>'; }).join("")+
@@ -4056,7 +4103,7 @@
       var dk=favDataKey(st);
       alive(st,USER.favorites[st].slice().reverse().map(function(id){ return (itemIndex[dk]||{})[id]; }).filter(Boolean)).forEach(function(it){
         var e={ id:it.id, text:it.text||"", cluster_id:it.cluster_id, meta:it.meta, author:it.author, _st:st };
-        if(st==="deck_cards") ["name","quotes","deck_id","sort_order","depth"].forEach(function(p){ e[p]=it[p]; });
+        if(st==="deck_cards") ["name","quotes","deck_id","sort_order","depth","near","far"].forEach(function(p){ e[p]=it[p]; });
         FAV_ENTRY[it.id]=e; out.push(e);
       });
     });
@@ -4130,7 +4177,7 @@
       if(items.length===0) return;
       h+='<div class="mc-fav-group">'+(stores&&stores.length===1?'':'<h2>'+esc(fv.label)+' <span class="c">'+items.length+'</span></h2>')+'<ul class="mc-cards" style="padding-left:0;padding-right:0">';
       items.forEach(function(it){
-        if(fv.kind==="deck"&&it.depth){ h+=deckLi(it); return; }
+        if(fv.kind==="deck"&&(it.depth||it.near)){ h+=deckLi(it); return; }
         h+='<li class="mc-card mc-in'+(fv.detail?' clickable':'')+'"'+
            (fv.detail?' onclick="MC.detail(\''+fv.dataKey+'\',\''+it.id+'\')"':'')+'>';
         if(fv.kind==="title") h+='<div class="mc-card-title">'+esc(it.title||"")+'</div>'+(it.perex?'<div class="mc-card-text">'+esc(it.perex)+'</div>':'');
@@ -4451,6 +4498,7 @@
     if(v!==USER.onlyNew){ USER.onlyNew=v; saveUser(); }
   }
   function swipeItems(store,key,all){
+    if(SWIPE_FLAT) return all;
     streamOnlyNew(store,key,all);
     if(!onlyNewOn()) return all;
     var keep=state.swipe.key===key?state.swipe.ids:[];
@@ -4486,11 +4534,12 @@
       // Zdarma: jediná pauza po deseti kartách, na konci zeď. Jinak měkký řez a předěl po deseti.
       if(wall){ if(i+1===FREE.pause&&list.length>FREE.pause+2) h+=freePause(list.length); }
       else if(softCut && i+1===softCut && i<list.length-1) h+=softBreakHtml(true);
-      else if((i+1)%SWIPE_BREAK===0 && i<list.length-1) h+='<div class="mc-swipe-card break"><div class="sc-body"><div class="sc-text lg">Stačí pro dnes?</div><div class="sc-actions"><button class="mc-fab ghost" onclick="MC.swipeClose()">Zavřít</button><button class="mc-fab" onclick="MC.swipeNext()">Ještě pár</button></div></div></div>';
+      else if(!SWIPE_FLAT && (i+1)%SWIPE_BREAK===0 && i<list.length-1) h+='<div class="mc-swipe-card break"><div class="sc-body"><div class="sc-text lg">Stačí pro dnes?</div><div class="sc-actions"><button class="mc-fab ghost" onclick="MC.swipeClose()">Zavřít</button><button class="mc-fab" onclick="MC.swipeNext()">Ještě pár</button></div></div></div>';
     });
     var nxt=SWIPE_NEXT;
     if(wall) return h+freeWall(SWIPE_PREM,nxt)+'</div></div>';
     if(SWIPE_FAV){ h+='<div class="mc-swipe-card break end"><div class="sc-body"><div class="sc-text lg">To je všechno.</div><div class="sc-actions col"><div class="sc-act-row"><button class="mc-fab ghost" onclick="MC.swipeClose()">Zavřít</button></div></div></div></div>'; return h+'</div></div>'; }
+    if(SWIPE_MORE) return h+SWIPE_MORE+'</div></div>';
     // Konec: při „Jen nové“ nabídnout zopakování (přepne na všechno, zamíchaně) — opakování je dobrá věc, ne prázdný stav.
     h+='<div class="mc-swipe-card break end"><div class="sc-body"><div class="sc-text lg">'+(onlyNewOn()?"Viděli jste všechno.":"To je všechno.")+'</div><div class="sc-actions col">'+
       (nxt?'<button class="mc-fab" onclick="MC.rfType(\''+nxt.key+'\')">Pokračovat na '+nxt.label+' ›</button>':'')+
@@ -4756,6 +4805,13 @@
     // balíčky karet
     deck:function(id){ state.decks.id=id; state.swipe.key=null; state.swipe.ids=[]; scrollTop(); render(); },
     deckSec:function(k){ state.decks.sec=k||null; scrollTop(); render(); },
+    // Změna hloubky: z návodu se zůstává na návodu, z konce proudu (go) se pokračuje první přidanou kartou.
+    deckLv:function(i,go){
+      var d=deckById(state.decks.id); if(!d||!d.levels) return;
+      var at=go?d.levels[i-1]+1:0; USER.deckLevel[d.id]=i; saveUser();
+      state.swipe.key=deckKey(d); state.swipe.ids=deckCards(d.id).slice(0,d.levels[i]).map(function(c){ return c.id; }); state.swipe.index=at; state.swipe.shuffle=false; HINTED[state.swipe.key]=1;
+      render();
+    },
     deckBack:function(){ state.decks.id=null; scrollTop(); render(); },
     deep:function(id){ state.deep=id; state.deepSel={}; render(); },
     deepToggle:function(cid){ var s=state.deepSel; if(s[cid]) delete s[cid]; else s[cid]=1; render(); },
@@ -4898,7 +4954,7 @@
     goBack:function(){ var t=backTarget(); if(t) t(); return !!t; },
     favTile:function(t){ state.fav.tile=t; if(t==="reframing") state.fav.type="reframings"; state.swipe.key=null; state.swipe.ids=[]; scrollTop(); render(); },
     favType:function(k){ state.fav.type=k; state.swipe.key=null; state.swipe.ids=[]; render(); },
-    swipeClose:function(){ if(state.page==="favorites"){ MC.favTile(null); return; } if(state.section==="reframing"){ var rf=state.rf; if(rf.view==="detail") MC.rfBack(); else if(rf.view==="pain") MC.rfPainBack(); else MC.home(); } else MC.home(); },
+    swipeClose:function(){ if(state.page==="favorites"){ MC.favTile(null); return; } if(state.section==="decks"){ MC.deckBack(); return; } if(state.section==="reframing"){ var rf=state.rf; if(rf.view==="detail") MC.rfBack(); else if(rf.view==="pain") MC.rfPainBack(); else MC.home(); } else MC.home(); },
     // Enter v hledání zavře klávesnici. Na mobilu jinak není jak ji schovat —
     // filtruje se průběžně, takže není co odesílat.
     searchKey:function(e){ if(e&&e.key==="Enter"){ e.preventDefault(); if(e.target&&e.target.blur) e.target.blur(); } },
@@ -4926,6 +4982,7 @@
   }
   function swipeFoot(nNew){
     var on=USER.onlyNew;
+    if(nNew===null) return '<div class="mc-sfoot"><span class="sp"></span><button class="mc-fbf" onclick="MC.fbCurrent()" aria-label="Napsat k téhle kartě">'+FB_ICON+'</button></div>';
     // Zdarma: přepínač vidět, vypnutý, se zámkem → stránka Předplatné.
     if(freeUser()) return '<div class="mc-sfoot"><button class="mc-onlylock" onclick="MC.cross(\'open\',\'premium\')" aria-label="Jen nové je v předplatném"><span class="mc-switch" aria-hidden="true"></span><span class="lbl">Jen nové '+IC.lock+'</span></button>'+
       '<span class="sp"></span><button class="mc-fbf" onclick="MC.fbCurrent()" aria-label="Napsat k téhle větě">'+FB_ICON+'</button></div>';
