@@ -280,5 +280,27 @@
    23,
    60
   ]
+ },
+ {
+  "id": "deck_0012",
+  "name": "36 otázek",
+  "perex": "Pro dva, kteří se chtějí opravdu poznat. Nebo znovu najít.",
+  "section": "otazky",
+  "kind": "pair",
+  "who": "pro dva",
+  "icon": "dpair",
+  "closed": true,
+  "sort_order": 12,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "36 otázek",
+   "text": [
+    "Otázky pro dva. Sestavil je psycholog Arthur Aron, když zkoumal, jak mezi lidmi vzniká blízkost.",
+    "Čtěte je nahlas jednu po druhé a na každou odpovězte oba. Jdou postupně do hloubky, proto na pořadí záleží. Kterou nechcete, klidně vynechte.",
+    "Najděte si klidné místo a aspoň hodinu času. Hlavně poslouchejte, nehodnoťte."
+   ]
+  },
+  "n": 36
  }
 ]

@@ -1717,6 +1717,56 @@
   "tier": "free"
  },
  {
+  "id": "dc_0284",
+  "deck_id": "deck_0012",
+  "sort_order": 1,
+  "name": "36 otázek",
+  "set": "I",
+  "text": "Kdyby k tobě mohl na večeři přijít kdokoliv na světě, kdo by to byl?",
+  "added_at": "2026-12-24",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0285",
+  "deck_id": "deck_0012",
+  "sort_order": 2,
+  "name": "36 otázek",
+  "set": "I",
+  "text": "Láká tě sláva? V jakém smyslu?",
+  "added_at": "2026-12-24",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0286",
+  "deck_id": "deck_0012",
+  "sort_order": 3,
+  "name": "36 otázek",
+  "set": "I",
+  "text": "Přemýšlíš někdy, co přesně řekneš, než někomu zavoláš? Proč?",
+  "added_at": "2026-12-24",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0287",
+  "deck_id": "deck_0012",
+  "sort_order": 4,
+  "name": "36 otázek",
+  "set": "I",
+  "text": "Jak by vypadal tvůj „dokonalý“ den?",
+  "added_at": "2026-12-24",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0288",
+  "deck_id": "deck_0012",
+  "sort_order": 5,
+  "name": "36 otázek",
+  "set": "I",
+  "text": "Zpíváš si někdy jen tak pro sebe? Kdy to bylo naposledy? A kdy pro někoho jiného?",
+  "added_at": "2026-12-24",
+  "tier": "free"
+ },
+ {
   "id": "dc_0070",
   "deck_id": "deck_0008",
   "sort_order": 1,
