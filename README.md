@@ -340,11 +340,14 @@ Univerzální seberozvojové otázky v samomluvě / ich-formě („Kdy se cítí
   "id": "quest_0001",
   "text": "Kdy se cítím nejvíc sám / sama sebou?",
   "tags": ["identita", "autenticita", "sebepoznání"],
+  "need": "identita",
   "tier": "free",
   "sort_order": 1,
   "added_at": "2026-09-11"
 }
 ```
+
+**`need`** (od 24. 12. 2026) = kód jedné ze 17 lidských potřeb (`local/data_wip/potreby.json`, 5 skupin). Skládá balíčky otázek v Balíčkách karet; štítky jsou na něm nezávislé. Nová otázka = doplnit `need` a pustit `build_decks.py`.
 
 ### 12. Strachy — `fears.json` + `situations.json`
 
@@ -688,9 +691,9 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ### Balíčky karet (jen ostrá appka, od 21. 12. 2026)
 
-První široká dlaždice na úvodní stránce. Rozcestník: Citlivosti, Otázky k zamyšlení, Citáty (poslední dva vedou do svých sekcí). **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál a „Co s tím?“ (pět jádrových pocitů z `cluster_ids`, vedou do Přerámování).
+První široká dlaždice na úvodní stránce. Rozcestník má od 24. 12. 2026 sekce s nadpisy **Čtení** (Citlivosti, Citáty), **Otázky** (Základ, Vztahy, Já, Živost, Přesah, Všechny otázky) a **Hry** (zatím prázdná, nekreslí se); pilulky nahoře ukážou jen jednu sekci. Citáty a Všechny otázky vedou do svých sekcí. **Balíček otázek** je okno do `questions.json` podle pole `need`: srdíčka a viděné jsou společné se sekcí Otázky k zamyšlení, otázky jsou proložené podle potřeb (`spreadBy`), první karta je návod. **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál a „Co s tím?“ (pět jádrových pocitů z `cluster_ids`, vedou do Přerámování).
 
-- `decks.json`: `id` (`deck_NNNN`), `name`, `perex`, `sort_order`, `added_at`, `tone`, `intro` {`title`, `text[]`}, `n` (počet karet celkem).
+- `decks.json`: `id` (`deck_NNNN`), `name`, `perex`, `sort_order`, `added_at`, `tone`, `section` (`cteni` / `otazky` / `hry`), `intro` {`title`, `text[]`}, `n` (počet karet celkem). Balíček otázek navíc `source: "questions"`, `group`, `needs[]`, `icon`.
 - `deck_cards.json`: `id` (`dc_NNNN`), `deck_id`, `sort_order`, `name`, `schemas`, `cluster_ids` (5), `text`, `quotes[2]`, `tier`, `added_at`, `depth` {…}. **Ve veřejném repu jsou jen karty zdarma**, zbytek jde do prémiového balíku.
 - Rod v textech: `ý(á)`, `(a)` a nepravidelné tvary `{sám|sama}`; rozepisuje `deckText`.
 

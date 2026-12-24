@@ -3,6 +3,7 @@
   "id": "deck_0001",
   "name": "Citlivosti",
   "perex": "Osmnáct citlivých míst, která si neseme z dětství. Poznáte se v některém?",
+  "section": "cteni",
   "sort_order": 1,
   "added_at": "2026-12-21",
   "tone": "teal",
@@ -16,5 +17,137 @@
    ]
   },
   "n": 18
+ },
+ {
+  "id": "deck_0002",
+  "name": "Základ",
+  "perex": "Tělo, klid, bezpečí a domov. O co se dá opřít.",
+  "section": "otazky",
+  "source": "questions",
+  "group": "zaklad",
+  "icon": "dhome",
+  "sort_order": 2,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "Základ",
+   "text": [
+    "Tělo, odpočinek, bezpečí, domov. Věci, kterých si všimneme, hlavně když chybí.",
+    "Listujte pomalu. Když vás některá otázka zastaví, nechte ji chvíli znít a všímejte si, co se ozve. Správná odpověď neexistuje.",
+    "Nemusíte projít všechny. Jedna klidně vystačí na celý den."
+   ]
+  },
+  "needs": [
+   "telo",
+   "bezpeci",
+   "domov"
+  ],
+  "n": 32
+ },
+ {
+  "id": "deck_0003",
+  "name": "Vztahy",
+  "perex": "Láska, přátelství a uznání. Já a druzí.",
+  "section": "otazky",
+  "source": "questions",
+  "group": "vztahy",
+  "icon": "dpeople",
+  "sort_order": 3,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "Vztahy",
+   "text": [
+    "S kým je vám dobře, komu věříte a kdo vás bere vážně. A taky co druhým dáváte vy.",
+    "Listujte pomalu. Když vás některá otázka zastaví, nechte ji chvíli znít a všímejte si, co se ozve. Správná odpověď neexistuje.",
+    "Nemusíte projít všechny. Jedna klidně vystačí na celý den."
+   ]
+  },
+  "needs": [
+   "laska",
+   "sounalezitost",
+   "vyznam",
+   "prinos"
+  ],
+  "n": 32
+ },
+ {
+  "id": "deck_0004",
+  "name": "Já",
+  "perex": "Kdo jsem, co dokážu a co si volím.",
+  "section": "otazky",
+  "source": "questions",
+  "group": "ja",
+  "icon": "dperson",
+  "sort_order": 4,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "Já",
+   "text": [
+    "Kdo jste, když zrovna nehrajete žádnou roli. Čemu o sobě věříte, co si volíte sami a kam chcete růst. Některé otázky vedou až do dětství.",
+    "Listujte pomalu. Když vás některá otázka zastaví, nechte ji chvíli znít a všímejte si, co se ozve. Správná odpověď neexistuje.",
+    "Nemusíte projít všechny. Jedna klidně vystačí na celý den."
+   ]
+  },
+  "needs": [
+   "identita",
+   "kompetence",
+   "svoboda",
+   "rust"
+  ],
+  "n": 79
+ },
+ {
+  "id": "deck_0005",
+  "name": "Živost",
+  "perex": "Radost, hravost a chuť objevovat.",
+  "section": "otazky",
+  "source": "questions",
+  "group": "zivost",
+  "icon": "dsprout",
+  "sort_order": 5,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "Živost",
+   "text": [
+    "Obyčejné radosti, chvíle, kdy se cítíte naživu, a chuť zkusit něco nového. Sem se dá chodit i jen tak pro potěšení.",
+    "Listujte pomalu. Když vás některá otázka zastaví, nechte ji chvíli znít a všímejte si, co se ozve. Správná odpověď neexistuje.",
+    "Nemusíte projít všechny. Jedna klidně vystačí na celý den."
+   ]
+  },
+  "needs": [
+   "zivost",
+   "zmena",
+   "poznani"
+  ],
+  "n": 29
+ },
+ {
+  "id": "deck_0006",
+  "name": "Přesah",
+  "perex": "Smysl, naděje a čas, který máme.",
+  "section": "otazky",
+  "source": "questions",
+  "group": "presah",
+  "icon": "dpeak",
+  "sort_order": 6,
+  "added_at": "2026-12-24",
+  "tone": "teal",
+  "intro": {
+   "title": "Přesah",
+   "text": [
+    "Co dává životu smysl a na čem vám opravdu záleží. Hodně otázek se na život dívá od konce, protože odtud bývá vidět nejlíp.",
+    "Listujte pomalu. Když vás některá otázka zastaví, nechte ji chvíli znít a všímejte si, co se ozve. Správná odpověď neexistuje.",
+    "Když jsou na vás dnes moc těžké, vraťte se k nim jindy."
+   ]
+  },
+  "needs": [
+   "smysl",
+   "nadeje",
+   "krasa"
+  ],
+  "n": 24
  }
 ]

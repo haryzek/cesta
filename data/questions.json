@@ -7,6 +7,7 @@
       "autenticita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 1,
     "added_at": "2026-09-11"
@@ -20,6 +21,7 @@
       "sebeláska",
       "sebevědomí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 2,
     "added_at": "2026-09-11"
@@ -33,6 +35,7 @@
       "uznání",
       "nezávislost"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 3,
     "added_at": "2026-09-11"
@@ -45,6 +48,7 @@
       "sebeláska",
       "přijetí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 4,
     "added_at": "2026-09-11"
@@ -58,6 +62,7 @@
       "hranice",
       "přijetí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 5,
     "added_at": "2026-09-11"
@@ -72,6 +77,7 @@
       "sebevědomí",
       "uznání"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 6,
     "added_at": "2026-09-11"
@@ -84,6 +90,7 @@
       "sebevědomí",
       "uznání"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 7,
     "added_at": "2026-09-11"
@@ -97,6 +104,7 @@
       "přijetí",
       "sebevědomí"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 8,
     "added_at": "2026-09-11"
@@ -110,6 +118,7 @@
       "motivace",
       "sebepoznání"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 9,
     "added_at": "2026-09-11"
@@ -122,6 +131,7 @@
       "sebepoznání",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 10,
     "added_at": "2026-09-11"
@@ -136,6 +146,7 @@
       "hodnoty",
       "sebevědomí"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 11,
     "added_at": "2026-09-11"
@@ -148,6 +159,7 @@
       "sebeláska",
       "přijetí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 12,
     "added_at": "2026-09-11"
@@ -160,6 +172,7 @@
       "sebevědomí",
       "odvaha"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 13,
     "added_at": "2026-09-11"
@@ -173,6 +186,7 @@
       "sebeláska",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 14,
     "added_at": "2026-09-11"
@@ -184,6 +198,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 15,
     "added_at": "2026-09-11"
@@ -196,6 +211,7 @@
       "sebepoznání",
       "růst"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 16,
     "added_at": "2026-09-11"
@@ -209,6 +225,7 @@
       "přijetí",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 17,
     "added_at": "2026-09-11"
@@ -220,6 +237,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 18,
     "added_at": "2026-09-11"
@@ -232,6 +250,7 @@
       "růst",
       "sebepoznání"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 19,
     "added_at": "2026-09-11"
@@ -245,6 +264,7 @@
       "autenticita",
       "růst"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 20,
     "added_at": "2026-09-11"
@@ -257,6 +277,7 @@
       "štěstí",
       "hodnoty"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 21,
     "added_at": "2026-09-11"
@@ -268,6 +289,7 @@
       "štěstí",
       "sebepoznání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 22,
     "added_at": "2026-09-11"
@@ -280,6 +302,7 @@
       "hodnoty",
       "sebepoznání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 23,
     "added_at": "2026-09-11"
@@ -292,6 +315,7 @@
       "hodnoty",
       "volný čas"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 24,
     "added_at": "2026-09-11"
@@ -304,6 +328,7 @@
       "plné prožívání",
       "volný čas"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 25,
     "added_at": "2026-09-11"
@@ -315,6 +340,7 @@
       "štěstí",
       "vztahy"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 26,
     "added_at": "2026-09-11"
@@ -327,6 +353,7 @@
       "odolnost",
       "sebepoznání"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 27,
     "added_at": "2026-09-11"
@@ -339,6 +366,7 @@
       "přítomnost",
       "plné prožívání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 28,
     "added_at": "2026-09-11"
@@ -351,6 +379,7 @@
       "smysl života",
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 29,
     "added_at": "2026-09-11"
@@ -362,6 +391,7 @@
       "štěstí",
       "motivace"
     ],
+    "need": "nadeje",
     "tier": "free",
     "sort_order": 30,
     "added_at": "2026-09-11"
@@ -373,6 +403,7 @@
       "štěstí",
       "vztahy"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 31,
     "added_at": "2026-09-11"
@@ -385,6 +416,7 @@
       "minulost",
       "plné prožívání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 32,
     "added_at": "2026-09-11"
@@ -397,6 +429,7 @@
       "štěstí",
       "přítomnost"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 33,
     "added_at": "2026-09-11"
@@ -409,6 +442,7 @@
       "štěstí",
       "přítomnost"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 34,
     "added_at": "2026-09-11"
@@ -421,6 +455,7 @@
       "minulost",
       "plné prožívání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 35,
     "added_at": "2026-09-11"
@@ -433,6 +468,7 @@
       "vděčnost",
       "fyzické zdraví"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 36,
     "added_at": "2026-09-11"
@@ -445,6 +481,7 @@
       "volný čas",
       "samostatnost"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 37,
     "added_at": "2026-09-11"
@@ -457,6 +494,7 @@
       "štěstí",
       "růst"
     ],
+    "need": "poznani",
     "tier": "free",
     "sort_order": 38,
     "added_at": "2026-09-11"
@@ -470,6 +508,7 @@
       "vztahy",
       "přínos"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 39,
     "added_at": "2026-09-11"
@@ -483,6 +522,7 @@
       "vztahy",
       "sounáležitost"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 40,
     "added_at": "2026-09-11"
@@ -495,6 +535,7 @@
       "hodnoty",
       "sounáležitost"
     ],
+    "need": "sounalezitost",
     "tier": "free",
     "sort_order": 41,
     "added_at": "2026-09-11"
@@ -506,6 +547,7 @@
       "vztahy",
       "láska"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 42,
     "added_at": "2026-09-11"
@@ -518,6 +560,7 @@
       "sounáležitost",
       "samota"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 43,
     "added_at": "2026-09-11"
@@ -530,6 +573,7 @@
       "komunikace",
       "odvaha"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 44,
     "added_at": "2026-09-11"
@@ -543,6 +587,7 @@
       "autenticita",
       "smutek"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 45,
     "added_at": "2026-09-11"
@@ -554,6 +599,7 @@
       "vztahy",
       "bezpečí"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 46,
     "added_at": "2026-09-11"
@@ -567,6 +613,7 @@
       "komunikace",
       "vina"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 47,
     "added_at": "2026-09-11"
@@ -579,6 +626,7 @@
       "láska",
       "hodnoty"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 48,
     "added_at": "2026-09-11"
@@ -591,6 +639,7 @@
       "láska",
       "přijetí"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 49,
     "added_at": "2026-09-11"
@@ -603,6 +652,7 @@
       "láska",
       "moudrost"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 50,
     "added_at": "2026-09-11"
@@ -615,6 +665,7 @@
       "láska",
       "hodnoty"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 51,
     "added_at": "2026-09-11"
@@ -626,6 +677,7 @@
       "vztahy",
       "láska"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 52,
     "added_at": "2026-09-11"
@@ -638,6 +690,7 @@
       "autenticita",
       "komunikace"
     ],
+    "need": "sounalezitost",
     "tier": "free",
     "sort_order": 53,
     "added_at": "2026-09-11"
@@ -650,6 +703,7 @@
       "autenticita",
       "bezpečí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 54,
     "added_at": "2026-09-11"
@@ -662,6 +716,7 @@
       "autenticita",
       "hranice"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 55,
     "added_at": "2026-09-11"
@@ -674,6 +729,7 @@
       "ztráta",
       "láska"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 56,
     "added_at": "2026-09-11"
@@ -686,6 +742,7 @@
       "vztahy",
       "přijetí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 57,
     "added_at": "2026-09-11"
@@ -698,6 +755,7 @@
       "přijetí",
       "vina"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 58,
     "added_at": "2026-09-11"
@@ -710,6 +768,7 @@
       "láska",
       "uznání"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 59,
     "added_at": "2026-09-11"
@@ -721,6 +780,7 @@
       "vztahy",
       "bezpečí"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 60,
     "added_at": "2026-09-11"
@@ -733,6 +793,7 @@
       "strach",
       "změna"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 61,
     "added_at": "2026-09-11"
@@ -745,6 +806,7 @@
       "změna",
       "motivace"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 62,
     "added_at": "2026-09-11"
@@ -758,6 +820,7 @@
       "motivace",
       "svoboda"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 63,
     "added_at": "2026-09-11"
@@ -770,6 +833,7 @@
       "růst",
       "motivace"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 64,
     "added_at": "2026-09-11"
@@ -782,6 +846,7 @@
       "změna",
       "motivace"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 65,
     "added_at": "2026-09-11"
@@ -794,6 +859,7 @@
       "strach",
       "svoboda"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 66,
     "added_at": "2026-09-11"
@@ -806,6 +872,7 @@
       "myšlenky",
       "odvaha"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 67,
     "added_at": "2026-09-11"
@@ -818,6 +885,7 @@
       "myšlenky",
       "odolnost"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 68,
     "added_at": "2026-09-11"
@@ -831,6 +899,7 @@
       "autenticita",
       "uznání"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 69,
     "added_at": "2026-09-11"
@@ -843,6 +912,7 @@
       "strach",
       "úspěch"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 70,
     "added_at": "2026-09-11"
@@ -856,6 +926,7 @@
       "růst",
       "úspěch"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 71,
     "added_at": "2026-09-11"
@@ -868,6 +939,7 @@
       "hranice",
       "komunikace"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 72,
     "added_at": "2026-09-11"
@@ -880,6 +952,7 @@
       "myšlenky",
       "motivace"
     ],
+    "need": "nadeje",
     "tier": "free",
     "sort_order": 73,
     "added_at": "2026-09-11"
@@ -891,6 +964,7 @@
       "odvaha",
       "sebevědomí"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 74,
     "added_at": "2026-09-11"
@@ -903,6 +977,7 @@
       "strach",
       "růst"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 75,
     "added_at": "2026-09-11"
@@ -915,6 +990,7 @@
       "smysl života",
       "přítomnost"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 76,
     "added_at": "2026-09-11"
@@ -927,6 +1003,7 @@
       "smysl života",
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 77,
     "added_at": "2026-09-11"
@@ -939,6 +1016,7 @@
       "změna",
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 78,
     "added_at": "2026-09-11"
@@ -951,6 +1029,7 @@
       "smysl života",
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 79,
     "added_at": "2026-09-11"
@@ -964,6 +1043,7 @@
       "svoboda",
       "hodnoty"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 80,
     "added_at": "2026-09-11"
@@ -977,6 +1057,7 @@
       "přítomnost",
       "láska"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 81,
     "added_at": "2026-09-11"
@@ -989,6 +1070,7 @@
       "myšlenky",
       "moudrost"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 82,
     "added_at": "2026-09-11"
@@ -1001,6 +1083,7 @@
       "hodnoty",
       "smysl života"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 83,
     "added_at": "2026-09-11"
@@ -1013,6 +1096,7 @@
       "hodnoty",
       "rozhodování"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 84,
     "added_at": "2026-09-11"
@@ -1025,6 +1109,7 @@
       "motivace",
       "změna"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 85,
     "added_at": "2026-09-11"
@@ -1037,6 +1122,7 @@
       "motivace",
       "změna"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 86,
     "added_at": "2026-09-11"
@@ -1049,6 +1135,7 @@
       "přijetí",
       "smysl života"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 87,
     "added_at": "2026-09-11"
@@ -1062,6 +1149,7 @@
       "plné prožívání",
       "autenticita"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 88,
     "added_at": "2026-09-11"
@@ -1073,6 +1161,7 @@
       "smrt",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 89,
     "added_at": "2026-09-11"
@@ -1085,6 +1174,7 @@
       "moudrost",
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 90,
     "added_at": "2026-09-11"
@@ -1098,6 +1188,7 @@
       "smysl života",
       "vztahy"
     ],
+    "need": "prinos",
     "tier": "free",
     "sort_order": 91,
     "added_at": "2026-09-11"
@@ -1111,6 +1202,7 @@
       "komunikace",
       "rodina"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 92,
     "added_at": "2026-09-11"
@@ -1124,6 +1216,7 @@
       "vztahy",
       "smrt"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 93,
     "added_at": "2026-09-11"
@@ -1137,6 +1230,7 @@
       "plné prožívání",
       "štěstí"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 94,
     "added_at": "2026-09-11"
@@ -1147,6 +1241,7 @@
     "tags": [
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 95,
     "added_at": "2026-09-11"
@@ -1158,6 +1253,7 @@
       "smysl života",
       "hodnoty"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 96,
     "added_at": "2026-09-11"
@@ -1170,6 +1266,7 @@
       "odvaha",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 97,
     "added_at": "2026-09-11"
@@ -1182,6 +1279,7 @@
       "změna",
       "myšlenky"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 98,
     "added_at": "2026-09-11"
@@ -1194,6 +1292,7 @@
       "hodnoty",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 99,
     "added_at": "2026-09-11"
@@ -1205,6 +1304,7 @@
       "úspěch",
       "hodnoty"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 100,
     "added_at": "2026-09-11"
@@ -1217,6 +1317,7 @@
       "hodnoty",
       "identita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 101,
     "added_at": "2026-09-11"
@@ -1229,6 +1330,7 @@
       "hodnoty",
       "sebevědomí"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 102,
     "added_at": "2026-09-11"
@@ -1240,6 +1342,7 @@
       "hodnoty",
       "moudrost"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 103,
     "added_at": "2026-09-11"
@@ -1252,6 +1355,7 @@
       "odolnost",
       "sebepoznání"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 104,
     "added_at": "2026-09-11"
@@ -1263,6 +1367,7 @@
       "hodnoty",
       "přínos"
     ],
+    "need": "prinos",
     "tier": "free",
     "sort_order": 105,
     "added_at": "2026-09-11"
@@ -1274,6 +1379,7 @@
       "hodnoty",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 106,
     "added_at": "2026-09-11"
@@ -1286,6 +1392,7 @@
       "odpovědnost",
       "láska"
     ],
+    "need": "prinos",
     "tier": "free",
     "sort_order": 107,
     "added_at": "2026-09-11"
@@ -1298,6 +1405,7 @@
       "hodnoty",
       "přínos"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 108,
     "added_at": "2026-09-11"
@@ -1310,6 +1418,7 @@
       "autenticita",
       "volný čas"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 109,
     "added_at": "2026-09-11"
@@ -1321,6 +1430,7 @@
       "smysl života",
       "tvoření"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 110,
     "added_at": "2026-09-11"
@@ -1334,6 +1444,7 @@
       "štěstí",
       "přítomnost"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 111,
     "added_at": "2026-09-11"
@@ -1346,6 +1457,7 @@
       "autenticita",
       "rodina"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 112,
     "added_at": "2026-09-11"
@@ -1358,6 +1470,7 @@
       "sebepoznání",
       "odvaha"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 113,
     "added_at": "2026-09-11"
@@ -1370,6 +1483,7 @@
       "přijetí",
       "duševní pohoda"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 114,
     "added_at": "2026-09-11"
@@ -1382,6 +1496,7 @@
       "odvaha",
       "růst"
     ],
+    "need": "zmena",
     "tier": "free",
     "sort_order": 115,
     "added_at": "2026-09-11"
@@ -1394,6 +1509,7 @@
       "motivace",
       "růst"
     ],
+    "need": "zmena",
     "tier": "free",
     "sort_order": 116,
     "added_at": "2026-09-11"
@@ -1406,6 +1522,7 @@
       "změna",
       "sebepoznání"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 117,
     "added_at": "2026-09-11"
@@ -1419,6 +1536,7 @@
       "smysl života",
       "růst"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 118,
     "added_at": "2026-09-11"
@@ -1432,6 +1550,7 @@
       "změna",
       "sebepoznání"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 119,
     "added_at": "2026-09-11"
@@ -1445,6 +1564,7 @@
       "hodnoty",
       "růst"
     ],
+    "need": "zmena",
     "tier": "free",
     "sort_order": 120,
     "added_at": "2026-09-11"
@@ -1457,6 +1577,7 @@
       "odvaha",
       "růst"
     ],
+    "need": "zmena",
     "tier": "free",
     "sort_order": 121,
     "added_at": "2026-09-11"
@@ -1470,6 +1591,7 @@
       "moudrost",
       "odolnost"
     ],
+    "need": "poznani",
     "tier": "free",
     "sort_order": 122,
     "added_at": "2026-09-11"
@@ -1483,6 +1605,7 @@
       "motivace",
       "odvaha"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 123,
     "added_at": "2026-09-11"
@@ -1495,6 +1618,7 @@
       "přijetí",
       "sebepoznání"
     ],
+    "need": "zmena",
     "tier": "free",
     "sort_order": 124,
     "added_at": "2026-09-11"
@@ -1508,6 +1632,7 @@
       "růst",
       "myšlenky"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 125,
     "added_at": "2026-09-11"
@@ -1521,6 +1646,7 @@
       "myšlenky",
       "vina"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 126,
     "added_at": "2026-09-11"
@@ -1534,6 +1660,7 @@
       "hodnoty",
       "úspěch"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 127,
     "added_at": "2026-09-11"
@@ -1547,6 +1674,7 @@
       "moudrost",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 128,
     "added_at": "2026-09-11"
@@ -1560,6 +1688,7 @@
       "přijetí",
       "moudrost"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 129,
     "added_at": "2026-09-11"
@@ -1573,6 +1702,7 @@
       "myšlenky",
       "sebevědomí"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 130,
     "added_at": "2026-09-11"
@@ -1585,6 +1715,7 @@
       "motivace",
       "návyky"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 131,
     "added_at": "2026-09-11"
@@ -1597,6 +1728,7 @@
       "odvaha",
       "svoboda"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 132,
     "added_at": "2026-09-11"
@@ -1609,6 +1741,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 133,
     "added_at": "2026-09-11"
@@ -1621,6 +1754,7 @@
       "sebepoznání",
       "fyzické zdraví"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 134,
     "added_at": "2026-09-11"
@@ -1633,6 +1767,7 @@
       "bezpečí",
       "přítomnost"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 135,
     "added_at": "2026-09-11"
@@ -1645,6 +1780,7 @@
       "duševní pohoda",
       "volný čas"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 136,
     "added_at": "2026-09-11"
@@ -1657,6 +1793,7 @@
       "fyzické zdraví",
       "sebepoznání"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 137,
     "added_at": "2026-09-11"
@@ -1669,6 +1806,7 @@
       "sebepoznání",
       "plné prožívání"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 138,
     "added_at": "2026-09-11"
@@ -1682,6 +1820,7 @@
       "fyzické zdraví",
       "přijetí"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 139,
     "added_at": "2026-09-11"
@@ -1694,6 +1833,7 @@
       "přítomnost",
       "duševní pohoda"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 140,
     "added_at": "2026-09-11"
@@ -1707,6 +1847,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 141,
     "added_at": "2026-09-11"
@@ -1719,6 +1860,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 142,
     "added_at": "2026-09-11"
@@ -1731,6 +1873,7 @@
       "mindfulness",
       "tělo"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 143,
     "added_at": "2026-09-11"
@@ -1743,6 +1886,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 144,
     "added_at": "2026-09-11"
@@ -1755,6 +1899,7 @@
       "sebepoznání",
       "fyzické zdraví"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 145,
     "added_at": "2026-09-11"
@@ -1767,6 +1912,7 @@
       "mindfulness",
       "emoce"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 146,
     "added_at": "2026-09-11"
@@ -1779,6 +1925,7 @@
       "přijetí",
       "sebeláska"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 147,
     "added_at": "2026-09-11"
@@ -1791,6 +1938,7 @@
       "sebeláska",
       "přijetí"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 148,
     "added_at": "2026-09-11"
@@ -1803,6 +1951,7 @@
       "emoce",
       "plné prožívání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 149,
     "added_at": "2026-09-11"
@@ -1816,6 +1965,7 @@
       "přijetí",
       "sebeláska"
     ],
+    "need": "laska",
     "tier": "free",
     "sort_order": 150,
     "added_at": "2026-09-11"
@@ -1828,6 +1978,7 @@
       "přítomnost",
       "štěstí"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 151,
     "added_at": "2026-09-11"
@@ -1841,6 +1992,7 @@
       "přítomnost",
       "volný čas"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 152,
     "added_at": "2026-09-11"
@@ -1854,6 +2006,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "need": "telo",
     "tier": "free",
     "sort_order": 153,
     "added_at": "2026-09-11"
@@ -1867,6 +2020,7 @@
       "mindfulness",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 154,
     "added_at": "2026-09-11"
@@ -1878,6 +2032,7 @@
       "dětství",
       "sebepoznání"
     ],
+    "need": "domov",
     "tier": "free",
     "sort_order": 155,
     "added_at": "2026-09-11"
@@ -1891,6 +2046,7 @@
       "bezpečí",
       "sebepoznání"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 156,
     "added_at": "2026-09-11"
@@ -1903,6 +2059,7 @@
       "bezpečí",
       "sebepoznání"
     ],
+    "need": "domov",
     "tier": "free",
     "sort_order": 157,
     "added_at": "2026-09-11"
@@ -1915,6 +2072,7 @@
       "volný čas",
       "sebepoznání"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 158,
     "added_at": "2026-09-11"
@@ -1928,6 +2086,7 @@
       "sebepoznání",
       "tvoření"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 159,
     "added_at": "2026-09-11"
@@ -1941,6 +2100,7 @@
       "hodnoty",
       "svoboda"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 160,
     "added_at": "2026-09-11"
@@ -1954,6 +2114,7 @@
       "komunikace",
       "sebepoznání"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 161,
     "added_at": "2026-09-11"
@@ -1967,6 +2128,7 @@
       "vztahy",
       "sebevědomí"
     ],
+    "need": "vyznam",
     "tier": "free",
     "sort_order": 162,
     "added_at": "2026-09-11"
@@ -1980,6 +2142,7 @@
       "sounáležitost",
       "identita"
     ],
+    "need": "sounalezitost",
     "tier": "free",
     "sort_order": 163,
     "added_at": "2026-09-11"
@@ -1992,6 +2155,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 164,
     "added_at": "2026-09-11"
@@ -2005,6 +2169,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 165,
     "added_at": "2026-09-11"
@@ -2017,6 +2182,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 166,
     "added_at": "2026-09-11"
@@ -2029,6 +2195,7 @@
       "sebeláska",
       "moudrost"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 167,
     "added_at": "2026-09-11"
@@ -2042,6 +2209,7 @@
       "bezpečí",
       "sebepoznání"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 168,
     "added_at": "2026-09-11"
@@ -2055,6 +2223,7 @@
       "tvoření",
       "volný čas"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 169,
     "added_at": "2026-09-11"
@@ -2067,6 +2236,7 @@
       "minulost",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 170,
     "added_at": "2026-09-11"
@@ -2079,6 +2249,7 @@
       "sebepoznání",
       "motivace"
     ],
+    "need": "rust",
     "tier": "free",
     "sort_order": 171,
     "added_at": "2026-09-11"
@@ -2093,6 +2264,7 @@
       "myšlenky",
       "změna"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 172,
     "added_at": "2026-09-11"
@@ -2106,6 +2278,7 @@
       "tvoření",
       "volný čas"
     ],
+    "need": "zivost",
     "tier": "free",
     "sort_order": 173,
     "added_at": "2026-09-11"
@@ -2119,6 +2292,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 174,
     "added_at": "2026-09-11"
@@ -2131,6 +2305,7 @@
       "odvaha",
       "svoboda"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 175,
     "added_at": "2026-09-11"
@@ -2143,6 +2318,7 @@
       "rozhodování",
       "odpovědnost"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 176,
     "added_at": "2026-09-11"
@@ -2155,6 +2331,7 @@
       "motivace",
       "odvaha"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 177,
     "added_at": "2026-09-11"
@@ -2168,6 +2345,7 @@
       "svoboda",
       "rodina"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 178,
     "added_at": "2026-09-11"
@@ -2181,6 +2359,7 @@
       "odvaha",
       "nezávislost"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 179,
     "added_at": "2026-09-11"
@@ -2194,6 +2373,7 @@
       "myšlenky",
       "nezávislost"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 180,
     "added_at": "2026-09-11"
@@ -2207,6 +2387,7 @@
       "samostatnost",
       "nezávislost"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 181,
     "added_at": "2026-09-11"
@@ -2220,6 +2401,7 @@
       "svoboda",
       "moudrost"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 182,
     "added_at": "2026-09-11"
@@ -2233,6 +2415,7 @@
       "rozhodování",
       "bezmoc"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 183,
     "added_at": "2026-09-11"
@@ -2246,6 +2429,7 @@
       "svoboda",
       "sebevědomí"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 184,
     "added_at": "2026-09-11"
@@ -2258,6 +2442,7 @@
       "svoboda",
       "rozhodování"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 185,
     "added_at": "2026-09-11"
@@ -2271,6 +2456,7 @@
       "konflikty",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 186,
     "added_at": "2026-09-11"
@@ -2283,6 +2469,7 @@
       "hodnoty",
       "sebepoznání"
     ],
+    "need": "smysl",
     "tier": "free",
     "sort_order": 187,
     "added_at": "2026-09-11"
@@ -2296,6 +2483,7 @@
       "rozhodování",
       "přijetí"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 188,
     "added_at": "2026-09-11"
@@ -2309,6 +2497,7 @@
       "identita",
       "sebepoznání"
     ],
+    "need": "kompetence",
     "tier": "free",
     "sort_order": 189,
     "added_at": "2026-09-11"
@@ -2321,6 +2510,7 @@
       "strach",
       "sebepoznání"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 190,
     "added_at": "2026-09-11"
@@ -2334,6 +2524,7 @@
       "vztahy",
       "nezávislost"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 191,
     "added_at": "2026-09-11"
@@ -2348,6 +2539,7 @@
       "rozhodování",
       "identita"
     ],
+    "need": "svoboda",
     "tier": "free",
     "sort_order": 192,
     "added_at": "2026-09-11"
@@ -2360,6 +2552,7 @@
       "sebeláska",
       "hranice"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 193,
     "added_at": "2026-09-11"
@@ -2372,6 +2565,7 @@
       "fyzické zdraví",
       "rozhodování"
     ],
+    "need": "bezpeci",
     "tier": "free",
     "sort_order": 194,
     "added_at": "2026-09-11"
@@ -2385,6 +2579,7 @@
       "přijetí",
       "autenticita"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 195,
     "added_at": "2026-09-11"
@@ -2397,6 +2592,7 @@
       "autenticita",
       "odolnost"
     ],
+    "need": "identita",
     "tier": "free",
     "sort_order": 196,
     "added_at": "2026-09-11"

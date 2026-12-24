@@ -1269,6 +1269,11 @@
   /* ===== BALÍČKY KARET (21. 12. 2026) — jen s window.MC_LOGIN ===== */
   /* Rozcestník balíčků: vlevo paklík (tři karty přes sebe) v barvě balíčku. */
   .dk-list{ display:flex; flex-direction:column; gap:12px; padding:22px var(--gutter) 0; }
+  /* Sekce Čtení / Otázky / Hry (24. 12. 2026): nadpis jako v Oblíbených, pilulky jako jinde. */
+  .dk-secs{ padding-top:16px; }
+  .dk-sec{ padding-top:20px; }
+  #mc-root .dk-sec h2{ margin:0; padding:0 var(--gutter); font-family:var(--serif); font-weight:600; font-size:22px; line-height:1.2; color:var(--tone); font-variation-settings:'opsz' 36; }
+  .dk-sec .dk-list{ padding-top:12px; }
   .dk-row{ display:flex; align-items:center; gap:18px; width:100%; padding:18px 16px; text-align:left; font-family:var(--sans); cursor:pointer;
     background:var(--surface); border:1px solid var(--border); border-radius:18px; transition:transform .1s ease; }
   .dk-row:active{ transform:scale(.985); }
@@ -1517,6 +1522,12 @@
   // ===================== IKONY =====================
   var IC = {
     // Balíčky karet: karty, ponor do hloubky, tři strategie
+    // Balíčky otázek (24. 12. 2026): domek, dva lidé, člověk, klíček, hora.
+    dhome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+    dpeople:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><path d="M2.8 19.5c0-3.6 2.4-5.8 5.7-5.8s5.7 2.2 5.7 5.8"/><path d="M15.2 5.3a3 3 0 0 1 0 5.4M17 14.2c2.6.6 4.2 2.6 4.2 5.3"/></svg>',
+    dperson:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 2.9-6.4 7-6.4s7 2.4 7 6.4"/></svg>',
+    dsprout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5V11"/><path d="M12 13.5C12 9.8 9.3 7.4 4.5 7.4c0 4.2 2.8 6.4 7.5 6.1z"/><path d="M12 10.8c0-4 2.6-6.5 7.5-6.8.2 4.6-2.6 7-7.5 6.8z"/></svg>',
+    dpeak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 19.5 9.6 7.5l3.8 6.6 2.1-3.4 5.7 8.8z"/><circle cx="17.5" cy="5.5" r="1.8"/></svg>',
     deck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="3.5" width="11" height="15" rx="2" transform="rotate(9 14 11)"/><path d="M7 6.2 4.6 7a2 2 0 0 0-1.3 2.5l3.3 9.8a2 2 0 0 0 2.5 1.3l3-1"/></svg>',
     deep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c1.5 1.3 3 1.3 4.5 0S10.5 3.7 12 5s3 1.3 4.5 0S19.5 3.7 21 5"/><path d="M12 10v10.5M7.5 16l4.5 4.5 4.5-4.5"/></svg>',
     stgive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-2.5 4.25 2.5 4.25H5"/></svg>',
@@ -1609,7 +1620,7 @@
     login:{ step:"email", email:"" },   // přihlášení (jen s window.MC_LOGIN): email | code
     kurz:{ b:null, g:null, lock:null, v:null, pending:false },
     prog:{ week:null, intro:false, entry:null, fin:false },   // Program: otevřený týden, úvod, zápis relaxace (modal)   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
-    decks:{ id:null },          // Balíčky karet: otevřený balíček
+    decks:{ id:null, sec:null },   // Balíčky karet: otevřený balíček, zapnutá pilulka sekce (cteni | otazky | hry)
     deepSel:{},                 // pocity zaškrtnuté na konci Do hloubky („Co s tím?“)
     deep:null,                  // Do hloubky: ID karty, vrstva přes celou obrazovku (i z Oblíbených)
     contacts:{ centers:false, kraj:null, chats:false, last:ctKrajSaved() },
@@ -3164,7 +3175,7 @@
     // dřív každé ťuknutí (pilulka, zaškrtnutí pocitu) přehrálo najetí položek i fade panelu = problikávání.
     var sig=[state.page,state.section,state.rf.view,state.rf.activeType,state.rf.situation,state.rf.pain,
       state.detail?state.detail.type+":"+state.detail.id+":"+state.detail.tab:"",state.fav.tile,state.fav.type,
-      state.journey.sectionId,state.journey.tab,viewMode(),state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.decks.id].join("|");
+      state.journey.sectionId,state.journey.tab,viewMode(),state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.decks.id,state.decks.sec].join("|");
     var fsOpen=h.indexOf('class="mc-fsheet')>-1;
     setStill(root,"data-still",sig===STILL.sig);
     setStill(root,"data-fs-still",fsOpen&&STILL.fs);
@@ -3895,30 +3906,54 @@
   // První balíček Citlivosti: co karta, to jedno schéma, pořadí a obsah z Bobových tištěných karet. Pořadí je
   // pevné (nemíchá se ani zdarma). Zdroj local/data_wip/balicky_wip/, karty v předplatném jdou v prémiovém balíku.
   function deckById(id){ return id?(DB.decks||[]).filter(function(d){ return d.id===id; })[0]||null:null; }
-  function deckCards(id){ return (flat.deck_cards||[]).filter(function(c){ return c.deck_id===id; }); }
-  function deckCount(free,total){ return (free<total?free+" zdarma · ":"")+plKind(total,"deck_cards"); }
+  // Balíček s `source` (24. 12. 2026) nemá vlastní karty, je to okno do sekce: otázky, jejichž chlíveček (`need`)
+  // patří do balíčku. Srdíčka, viděné i úpravy v adminu jsou proto společné se sekcí Otázky k zamyšlení.
+  function deckStore(d){ return d.source||"deck_cards"; }
+  function deckCards(id){
+    var d=deckById(id), st=deckStore(d);
+    if(st==="deck_cards") return (flat.deck_cards||[]).filter(function(c){ return c.deck_id===id; });
+    return spreadBy(alive(st,(flat[st]||[]).filter(function(q){ return d.needs.indexOf(q.need)>-1; })),"need");
+  }
+  // Rovnoměrně proložit podle pole k, ať nejde deset otázek o tomtéž za sebou. Pořadí je pokaždé stejné.
+  function spreadBy(list,k){
+    var n={}, i={}; list.forEach(function(x){ n[x[k]]=(n[x[k]]||0)+1; });
+    return list.map(function(x,j){ i[x[k]]=(i[x[k]]||0)+1; return { x:x, p:(i[x[k]]-0.5)/n[x[k]], j:j }; })
+      .sort(function(a,b){ return a.p-b.p||a.j-b.j; }).map(function(o){ return o.x; });
+  }
+  function deckCount(free,total,kind){ return (free<total?free+" zdarma · ":"")+plKind(total,kind||"deck_cards"); }
   function deckRow(tone,icon,name,perex,cnt,call){
     return '<button class="dk-row mc-in" style="--tone:var(--'+tone+')" onclick="'+call+'"><span class="dk-pile"><i></i><i></i><i>'+icon+'</i></span><span><b>'+esc(name)+'</b><span class="p">'+esc(perex)+'</span><span class="n">'+cnt+'</span></span></button>';
   }
   function viewDecks(){
     var d=deckById(state.decks.id); if(d) return viewDeck(d);
-    var h=secHead("decks","Balíčky karet","Vytáhněte si kartu, přečtěte ji a chvíli s ní zůstaňte.")+'<div class="dk-list">', pn=DB.premium_n||{};
-    (DB.decks||[]).forEach(function(x){ h+=deckRow(x.tone||"teal",IC.deck,x.name,x.perex,deckCount(deckCards(x.id).length,x.n),"MC.deck('"+x.id+"')"); });
-    [["questions","Otázky k zamyšlení","Nemají správné odpovědi. Jedna klidně vystačí na celý den."],["inspirations","Citáty","Slova, která stojí za to nechat doznít."]].forEach(function(a){
-      var n=(flat[a[0]]||[]).length; h+=deckRow("teal",IC[a[0]],a[1],a[2],deckCount(n,hasPremium()?n:n+(pn[a[0]]||0)),"MC.cross('open','"+a[0]+"')"); });
-    return h+'</div>';
+    var pn=DB.premium_n||{}, rows={ cteni:[], otazky:[], hry:[] };
+    // Okno do celé sekce (Citáty, Všechny otázky): odtud vede i filtr podle štítků.
+    var all=function(key,icon,name,perex){ var n=(flat[key]||[]).length; return deckRow("teal",icon,name,perex,deckCount(n,hasPremium()?n:n+(pn[key]||0),key),"MC.cross('open','"+key+"')"); };
+    (DB.decks||[]).forEach(function(x){
+      var st=deckStore(x), n=deckCards(x.id).length;
+      (rows[x.section]||rows.cteni).push(deckRow(x.tone||"teal",IC[x.icon]||IC.deck,x.name,x.perex,deckCount(n,hasPremium()&&st!=="deck_cards"?n:x.n,st),"MC.deck('"+x.id+"')"));
+    });
+    rows.cteni.push(all("inspirations",IC.inspirations,"Citáty","Slova, která stojí za to nechat doznít."));
+    if(rows.otazky.length) rows.otazky.push(all("questions",IC.questions,"Všechny otázky","Celý balík dohromady, s filtrem podle témat."));
+    // Sekce s nadpisy a pilulky nahoře (24. 12. 2026): pilulka ukáže jen svou sekci. Prázdná sekce se nekreslí.
+    var secs=DECK_SECS.filter(function(a){ return rows[a[0]].length; }), cur=state.decks.sec;
+    var h=secHead("decks","Balíčky karet","Vytáhněte si kartu, přečtěte ji a chvíli s ní zůstaňte.")+'<div class="mc-submenu dk-secs">'+
+      [["","Vše"]].concat(secs).map(function(a){ return '<button class="'+((cur||"")===a[0]?"active":"")+'" onclick="MC.deckSec(\''+a[0]+'\')">'+a[1]+'</button>'; }).join("")+'</div>';
+    secs.forEach(function(a){ if(!cur||cur===a[0]) h+='<section class="dk-sec" data-sec="'+a[0]+'"><h2>'+a[1]+'</h2><div class="dk-list">'+rows[a[0]].join("")+'</div></section>'; });
+    return h;
   }
+  var DECK_SECS=[["cteni","Čtení"],["otazky","Otázky"],["hry","Hry"]];
   function viewDeck(d){
-    var key="deck:"+d.id, all=deckCards(d.id), rest=d.n-all.length;
+    var key="deck:"+d.id, st=deckStore(d), all=deckCards(d.id), rest=d.n-all.length, own=st==="deck_cards";
     if(viewMode()==="swipe"){
       var h='<div class="mc-folder dkf">'+folderTabs([],"","",["deckBack()","Balíčky"]);
-      SWIPE_PREM=premMore(rest,"deck_cards","",true); SWIPE_KEEP=true;
-      h+=swipeView("deck_cards",key,swipeItems("deck_cards",key,all),null,function(it){ return it.name; },0,deckIntro(d));
-      SWIPE_PREM=""; SWIPE_KEEP=false; return h+swipeFoot(unseenCount("deck_cards",all))+'</div>';
+      SWIPE_PREM=premMore(rest,st,"",true); SWIPE_KEEP=true;
+      h+=swipeView(st,key,swipeItems(st,key,all),own?null:function(){ return esc(d.name); },function(it){ return own?it.name:d.name; },0,deckIntro(d));
+      SWIPE_PREM=""; SWIPE_KEEP=false; return h+swipeFoot(unseenCount(st,all))+'</div>';
     }
     var l='<button class="mc-back" onclick="MC.deckBack()">← Balíčky</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+esc(d.name)+'</h1>'+viewToggle()+'</div><p>'+esc(d.perex)+'</p></div><ul class="mc-cards">';
-    all.forEach(function(c){ l+=deckLi(c); });
-    return l+premMore(rest,"deck_cards","")+'</ul>';
+    all.forEach(function(c){ l+=own?deckLi(c):quoteCard(CONTENT[st],c); });
+    return l+premMore(rest,st,"")+'</ul>';
   }
   function deckLi(c){
     return '<li class="mc-card dk clickable mc-in" onclick="MC.deep(\''+c.id+'\')"><div class="dk-lh"><span class="no">'+c.sort_order+'</span><div class="mc-card-title">'+esc(c.name)+'</div></div><div class="mc-card-text">'+esc(deckText(c.text))+'</div>'+heartBtn("deck_cards",c.id,isFav("deck_cards",c.id),true)+'</li>';
@@ -4592,7 +4627,7 @@
     open:function(key){
       RET=[]; state.menuOpen=false; state.detail=null; state.deep=null;
       if(key==="favorites"){ state.page="favorites"; state.section=null; state.fav.tile=null; }
-      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="decks") state.decks.id=null; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } if(key==="program"){ state.prog.week=pgOn()?USER.path.week:null; state.prog.intro=false; state.prog.fin=false; } }
+      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="decks") state.decks={ id:null, sec:null }; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } if(key==="program"){ state.prog.week=pgOn()?USER.path.week:null; state.prog.intro=false; state.prog.fin=false; } }
       scrollTop(); render();
     },
     // Přerámování
@@ -4720,6 +4755,7 @@
     journeyTab:function(t){ state.journey.tab=t; scrollTop(); render(); },
     // balíčky karet
     deck:function(id){ state.decks.id=id; state.swipe.key=null; state.swipe.ids=[]; scrollTop(); render(); },
+    deckSec:function(k){ state.decks.sec=k||null; scrollTop(); render(); },
     deckBack:function(){ state.decks.id=null; scrollTop(); render(); },
     deep:function(id){ state.deep=id; state.deepSel={}; render(); },
     deepToggle:function(cid){ var s=state.deepSel; if(s[cid]) delete s[cid]; else s[cid]=1; render(); },
