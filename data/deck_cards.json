@@ -1,5 +1,84 @@
 [
  {
+  "id": "dc_0224",
+  "deck_id": "deck_0011",
+  "sort_order": 1,
+  "name": "Zdravý dospělý",
+  "stars": 3,
+  "above": [
+   "Vyrovnaný"
+  ],
+  "below": [
+   "Dospělý",
+   "Zkušený"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Vyrovnaný, Dospělý, Zkušený",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0225",
+  "deck_id": "deck_0011",
+  "sort_order": 2,
+  "name": "Žena / Muž",
+  "stars": 3,
+  "above": [],
+  "below": [],
+  "added_at": "2026-12-24",
+  "text": "Žena / Muž",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0226",
+  "deck_id": "deck_0011",
+  "sort_order": 3,
+  "name": "Rodič",
+  "stars": 3,
+  "above": [
+   "Babička",
+   "Máma"
+  ],
+  "below": [
+   "Táta",
+   "Děda"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Babička, Máma, Táta, Děda",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0227",
+  "deck_id": "deck_0011",
+  "sort_order": 4,
+  "name": "Dítě",
+  "stars": 3,
+  "above": [
+   "Dcera"
+  ],
+  "below": [
+   "Syn"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Dcera, Syn",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0228",
+  "deck_id": "deck_0011",
+  "sort_order": 5,
+  "name": "Sourozenec",
+  "stars": 3,
+  "above": [
+   "Sestra"
+  ],
+  "below": [
+   "Bratr"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Sestra, Bratr",
+  "tier": "free"
+ },
+ {
   "id": "dc_0006",
   "deck_id": "deck_0001",
   "sort_order": 6,
@@ -1456,18 +1535,18 @@
   "sort_order": 1,
   "name": "Radost",
   "stars": 3,
-  "near": [
-   "Potěšení",
-   "Hravost"
-  ],
-  "far": [
+  "above": [
    "Euforie",
    "Živost",
+   "Potěšení"
+  ],
+  "below": [
+   "Hravost",
    "Pobavení",
    "Rozptýlení"
   ],
   "added_at": "2026-12-24",
-  "text": "Potěšení, Hravost, Euforie, Živost, Pobavení, Rozptýlení",
+  "text": "Euforie, Živost, Potěšení, Hravost, Pobavení, Rozptýlení",
   "tier": "free"
  },
  {
@@ -1476,16 +1555,16 @@
   "sort_order": 2,
   "name": "Smutek",
   "stars": 3,
-  "near": [
-   "Žal",
-   "Ztráta"
-  ],
-  "far": [
+  "above": [
    "Stesk",
+   "Žal"
+  ],
+  "below": [
+   "Ztráta",
    "Zármutek"
   ],
   "added_at": "2026-12-24",
-  "text": "Žal, Ztráta, Stesk, Zármutek",
+  "text": "Stesk, Žal, Ztráta, Zármutek",
   "tier": "free"
  },
  {
@@ -1494,18 +1573,18 @@
   "sort_order": 3,
   "name": "Strach",
   "stars": 3,
-  "near": [
-   "Děs",
-   "Panika"
-  ],
-  "far": [
+  "above": [
    "Ohrožení",
    "Teror",
+   "Děs"
+  ],
+  "below": [
+   "Panika",
    "Zamrznutí",
    "Pohotovost"
   ],
   "added_at": "2026-12-24",
-  "text": "Děs, Panika, Ohrožení, Teror, Zamrznutí, Pohotovost",
+  "text": "Ohrožení, Teror, Děs, Panika, Zamrznutí, Pohotovost",
   "tier": "free"
  },
  {
@@ -1514,18 +1593,18 @@
   "sort_order": 4,
   "name": "Láska",
   "stars": 3,
-  "near": [
-   "Sympatie",
-   "Vřelost"
-  ],
-  "far": [
+  "above": [
    "Přátelství",
    "Náklonnost",
+   "Sympatie"
+  ],
+  "below": [
+   "Vřelost",
    "Intimita",
    "Něha"
   ],
   "added_at": "2026-12-24",
-  "text": "Sympatie, Vřelost, Přátelství, Náklonnost, Intimita, Něha",
+  "text": "Přátelství, Náklonnost, Sympatie, Vřelost, Intimita, Něha",
   "tier": "free"
  },
  {
@@ -1534,18 +1613,18 @@
   "sort_order": 5,
   "name": "Hněv",
   "stars": 3,
-  "near": [
-   "Vztek",
-   "Agresivita"
-  ],
-  "far": [
+  "above": [
    "Podráždění",
    "Rozčilení",
+   "Vztek"
+  ],
+  "below": [
+   "Agresivita",
    "Útočnost",
    "Zuřivost"
   ],
   "added_at": "2026-12-24",
-  "text": "Vztek, Agresivita, Podráždění, Rozčilení, Útočnost, Zuřivost",
+  "text": "Podráždění, Rozčilení, Vztek, Agresivita, Útočnost, Zuřivost",
   "tier": "free"
  },
  {
@@ -1554,18 +1633,18 @@
   "sort_order": 6,
   "name": "Překvapení",
   "stars": 3,
-  "near": [
-   "Údiv, úžas",
-   "Šok"
-  ],
-  "far": [
+  "above": [
    "Rozčarování",
    "Ohromení",
+   "Údiv, úžas"
+  ],
+  "below": [
+   "Šok",
    "Zaskočení",
    "Konsternace"
   ],
   "added_at": "2026-12-24",
-  "text": "Údiv, úžas, Šok, Rozčarování, Ohromení, Zaskočení, Konsternace",
+  "text": "Rozčarování, Ohromení, Údiv, úžas, Šok, Zaskočení, Konsternace",
   "tier": "free"
  },
  {
@@ -1574,17 +1653,17 @@
   "sort_order": 7,
   "name": "Hnus",
   "stars": 3,
-  "near": [
-   "Odpor",
-   "Nechuť"
-  ],
-  "far": [
+  "above": [
    "Odpuzení",
+   "Odpor"
+  ],
+  "below": [
+   "Nechuť",
    "Averze",
    "Nevolnost"
   ],
   "added_at": "2026-12-24",
-  "text": "Odpor, Nechuť, Odpuzení, Averze, Nevolnost",
+  "text": "Odpuzení, Odpor, Nechuť, Averze, Nevolnost",
   "tier": "free"
  },
  {
@@ -1593,16 +1672,16 @@
   "sort_order": 8,
   "name": "Očekávání",
   "stars": 3,
-  "near": [
-   "Nedočkavost",
-   "Touha"
-  ],
-  "far": [
+  "above": [
    "Lačnost",
+   "Nedočkavost"
+  ],
+  "below": [
+   "Touha",
    "Dychtivost"
   ],
   "added_at": "2026-12-24",
-  "text": "Nedočkavost, Touha, Lačnost, Dychtivost",
+  "text": "Lačnost, Nedočkavost, Touha, Dychtivost",
   "tier": "free"
  },
  {
@@ -1611,11 +1690,12 @@
   "sort_order": 9,
   "name": "Tělesné příznaky",
   "stars": 3,
-  "near": [
-   "Psychosomatika",
+  "above": [
+   "Psychosomatika"
+  ],
+  "below": [
    "Nevolnost"
   ],
-  "far": [],
   "added_at": "2026-12-24",
   "text": "Psychosomatika, Nevolnost",
   "tier": "free"
@@ -1626,13 +1706,837 @@
   "sort_order": 10,
   "name": "Chtíč",
   "stars": 3,
-  "near": [
-   "Přitažlivost",
+  "above": [
+   "Přitažlivost"
+  ],
+  "below": [
    "Sexuální touha"
   ],
-  "far": [],
   "added_at": "2026-12-24",
   "text": "Přitažlivost, Sexuální touha",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0070",
+  "deck_id": "deck_0008",
+  "sort_order": 1,
+  "name": "Zdravý život",
+  "stars": 3,
+  "above": [
+   "Sex",
+   "Pohyb",
+   "Teplo, oblečení, úkryt",
+   "Spánek a odpočinek"
+  ],
+  "below": [
+   "Zdravá strava",
+   "Čistota, hygiena",
+   "Čistý vzduch",
+   "Ticho"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Sex, Pohyb, Teplo, oblečení, úkryt, Spánek a odpočinek, Zdravá strava, Čistota, hygiena, Čistý vzduch, Ticho",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0071",
+  "deck_id": "deck_0008",
+  "sort_order": 2,
+  "name": "Bezpečí",
+  "stars": 3,
+  "above": [
+   "Bezpečná vazba",
+   "Zajištění"
+  ],
+  "below": [
+   "Ochrana",
+   "Opatrnost a ostražitost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Bezpečná vazba, Zajištění, Ochrana, Opatrnost a ostražitost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0072",
+  "deck_id": "deck_0008",
+  "sort_order": 3,
+  "name": "Jistota a stabilita",
+  "stars": 3,
+  "above": [
+   "Sebeovládání",
+   "Přehlednost",
+   "Předvídatelnost",
+   "Mít kontrolu"
+  ],
+  "below": [
+   "Řád a pořádek",
+   "Pravidla",
+   "Organizovanost",
+   "Definitiva"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Sebeovládání, Přehlednost, Předvídatelnost, Mít kontrolu, Řád a pořádek, Pravidla, Organizovanost, Definitiva",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0073",
+  "deck_id": "deck_0008",
+  "sort_order": 4,
+  "name": "Sounáležitost",
+  "stars": 3,
+  "above": [
+   "Tým",
+   "Partnerství",
+   "Spolupráce",
+   "Začlenění"
+  ],
+  "below": [
+   "Společnost",
+   "Komunita a kolektiv",
+   "Jednota",
+   "Zapadat"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Tým, Partnerství, Spolupráce, Začlenění, Společnost, Komunita a kolektiv, Jednota, Zapadat",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0074",
+  "deck_id": "deck_0008",
+  "sort_order": 5,
+  "name": "Milovat",
+  "stars": 3,
+  "above": [
+   "Zajímat se o někoho",
+   "Sebeodevzdání"
+  ],
+  "below": [
+   "Dát důvěru",
+   "Věnovat někomu pozornost",
+   "Dávat"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Zajímat se o někoho, Sebeodevzdání, Dát důvěru, Věnovat někomu pozornost, Dávat",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0075",
+  "deck_id": "deck_0008",
+  "sort_order": 6,
+  "name": "Vlastní identita",
+  "stars": 3,
+  "above": [
+   "Mít své místo",
+   "Vědět, kým jsem"
+  ],
+  "below": [
+   "Ztotožnění",
+   "Adekvátnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Mít své místo, Vědět, kým jsem, Ztotožnění, Adekvátnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0076",
+  "deck_id": "deck_0008",
+  "sort_order": 7,
+  "name": "Sex",
+  "stars": 3,
+  "above": [
+   "Přitažlivost",
+   "Chtíč"
+  ],
+  "below": [
+   "Orgasmus",
+   "Libido"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Přitažlivost, Chtíč, Orgasmus, Libido",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0077",
+  "deck_id": "deck_0008",
+  "sort_order": 8,
+  "name": "Růst",
+  "stars": 3,
+  "above": [
+   "Pokrok",
+   "Seberealizace"
+  ],
+  "below": [
+   "Využít svůj potenciál",
+   "Postupovat kupředu"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Pokrok, Seberealizace, Využít svůj potenciál, Postupovat kupředu",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0078",
+  "deck_id": "deck_0008",
+  "sort_order": 9,
+  "name": "Samostatnost",
+  "stars": 3,
+  "above": [
+   "Schopnost",
+   "Kompetence"
+  ],
+  "below": [
+   "Profesionalita",
+   "Mistrovství",
+   "Dovednost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Schopnost, Kompetence, Profesionalita, Mistrovství, Dovednost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0079",
+  "deck_id": "deck_0008",
+  "sort_order": 10,
+  "name": "Nezávislost",
+  "stars": 3,
+  "above": [
+   "Odpoutanost"
+  ],
+  "below": [
+   "Individualita",
+   "Odlišnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Odpoutanost, Individualita, Odlišnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0080",
+  "deck_id": "deck_0008",
+  "sort_order": 11,
+  "name": "Seberealizace",
+  "stars": 3,
+  "above": [
+   "Koníčky",
+   "Zájmy"
+  ],
+  "below": [
+   "Vášeň",
+   "Zaujetí",
+   "Flow"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Koníčky, Zájmy, Vášeň, Zaujetí, Flow",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0081",
+  "deck_id": "deck_0008",
+  "sort_order": 12,
+  "name": "Autenticita",
+  "stars": 3,
+  "above": [
+   "Spojení se sebou",
+   "Přirozenost"
+  ],
+  "below": [
+   "Pravost",
+   "Pravé já"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Spojení se sebou, Přirozenost, Pravost, Pravé já",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0082",
+  "deck_id": "deck_0008",
+  "sort_order": 13,
+  "name": "Smysl",
+  "stars": 3,
+  "above": [
+   "Mise",
+   "Naplnění",
+   "Účel"
+  ],
+  "below": [
+   "Mít poslání",
+   "Smysluplný svět",
+   "Přírodní řád"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Mise, Naplnění, Účel, Mít poslání, Smysluplný svět, Přírodní řád",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0083",
+  "deck_id": "deck_0008",
+  "sort_order": 14,
+  "name": "Sebeláska",
+  "stars": 3,
+  "above": [
+   "Spokojenost se sebou",
+   "Sebeocenění"
+  ],
+  "below": [
+   "Sebepřijetí",
+   "Péče o sebe",
+   "Sebepodpora"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Spokojenost se sebou, Sebeocenění, Sebepřijetí, Péče o sebe, Sebepodpora",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0084",
+  "deck_id": "deck_0008",
+  "sort_order": 15,
+  "name": "Zdraví",
+  "stars": 3,
+  "above": [
+   "Energie",
+   "Mládí"
+  ],
+  "below": [
+   "Živost",
+   "Fyzická forma"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Energie, Mládí, Živost, Fyzická forma",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0085",
+  "deck_id": "deck_0008",
+  "sort_order": 16,
+  "name": "Duševní pohoda",
+  "stars": 3,
+  "above": [
+   "Bez vnitřních konfliktů",
+   "Vyrovnanost",
+   "Čistá hlava",
+   "Spokojenost"
+  ],
+  "below": [
+   "Pocit štěstí",
+   "Bez starostí",
+   "Uvolnění",
+   "Harmonie a mír"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Bez vnitřních konfliktů, Vyrovnanost, Čistá hlava, Spokojenost, Pocit štěstí, Bez starostí, Uvolnění, Harmonie a mír",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0086",
+  "deck_id": "deck_0008",
+  "sort_order": 17,
+  "name": "Rozmanitost",
+  "stars": 3,
+  "above": [
+   "Podněty a zážitky",
+   "Zkušenosti",
+   "Různorodost",
+   "Změna"
+  ],
+  "below": [
+   "Novost a překvapení",
+   "Dobrodružství, objevování",
+   "Cestování, stěhování",
+   "Promiskuita"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Podněty a zážitky, Zkušenosti, Různorodost, Změna, Novost a překvapení, Dobrodružství, objevování, Cestování, stěhování, Promiskuita",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0087",
+  "deck_id": "deck_0008",
+  "sort_order": 18,
+  "name": "Svoboda",
+  "stars": 3,
+  "above": [
+   "Volnost",
+   "Čas"
+  ],
+  "below": [
+   "Prostor",
+   "Neomezenost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Volnost, Čas, Prostor, Neomezenost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0190",
+  "deck_id": "deck_0010",
+  "sort_order": 1,
+  "name": "Sebepoznání",
+  "stars": 3,
+  "above": [
+   "Bdělost",
+   "Znát své hodnoty",
+   "Vědět, kdo jsem",
+   "Znát svůj smysl"
+  ],
+  "below": [
+   "Znát svůj cíl a potřeby",
+   "Meditace a mindfulness",
+   "Psaní deníku",
+   "Terapie"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Bdělost, Znát své hodnoty, Vědět, kdo jsem, Znát svůj smysl, Znát svůj cíl a potřeby, Meditace a mindfulness, Psaní deníku, Terapie",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0191",
+  "deck_id": "deck_0010",
+  "sort_order": 2,
+  "name": "Motivace",
+  "stars": 3,
+  "above": [
+   "Vůle"
+  ],
+  "below": [
+   "Odhodlanost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Vůle, Odhodlanost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0192",
+  "deck_id": "deck_0010",
+  "sort_order": 3,
+  "name": "Samostatnost",
+  "stars": 3,
+  "above": [
+   "Nezávislost"
+  ],
+  "below": [
+   "Soběstačnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nezávislost, Soběstačnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0193",
+  "deck_id": "deck_0010",
+  "sort_order": 4,
+  "name": "Rozhodnost",
+  "stars": 3,
+  "above": [
+   "Akceschopnost"
+  ],
+  "below": [
+   "Vedení",
+   "Šéfování"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Akceschopnost, Vedení, Šéfování",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0194",
+  "deck_id": "deck_0010",
+  "sort_order": 5,
+  "name": "Sebevědomí",
+  "stars": 3,
+  "above": [
+   "Sebejistota"
+  ],
+  "below": [
+   "Sebedůvěra"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Sebejistota, Sebedůvěra",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0195",
+  "deck_id": "deck_0010",
+  "sort_order": 6,
+  "name": "Charakter",
+  "stars": 3,
+  "above": [
+   "Společenská etiketa",
+   "Zodpovědnost",
+   "Zásadovost",
+   "Integrita"
+  ],
+  "below": [
+   "Čest a etika",
+   "Férovost",
+   "Poctivost a spolehlivost",
+   "Upřímnost a důvěryhodnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Společenská etiketa, Zodpovědnost, Zásadovost, Integrita, Čest a etika, Férovost, Poctivost a spolehlivost, Upřímnost a důvěryhodnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0196",
+  "deck_id": "deck_0010",
+  "sort_order": 7,
+  "name": "Optimismus",
+  "stars": 3,
+  "above": [
+   "Dobrá víra"
+  ],
+  "below": [
+   "Pozitivní myšlení"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Dobrá víra, Pozitivní myšlení",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0130",
+  "deck_id": "deck_0009",
+  "sort_order": 1,
+  "name": "Nezdravý život",
+  "stars": 3,
+  "above": [
+   "Málo sexu",
+   "Málo pohybu",
+   "Bez tepla, bez oblečení, bez úkrytu",
+   "Nespavost a vyčerpání"
+  ],
+  "below": [
+   "Nezdravé stravování",
+   "Nehygienické podmínky",
+   "Znečištěný vzduch",
+   "Hluk"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Málo sexu, Málo pohybu, Bez tepla, bez oblečení, bez úkrytu, Nespavost a vyčerpání, Nezdravé stravování, Nehygienické podmínky, Znečištěný vzduch, Hluk",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0131",
+  "deck_id": "deck_0009",
+  "sort_order": 2,
+  "name": "Nebezpečí",
+  "stars": 3,
+  "above": [
+   "Nejistá vazba",
+   "Nezajištěnost"
+  ],
+  "below": [
+   "Bez ochrany",
+   "Neopatrnost a nepozornost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nejistá vazba, Nezajištěnost, Bez ochrany, Neopatrnost a nepozornost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0132",
+  "deck_id": "deck_0009",
+  "sort_order": 3,
+  "name": "Nejistota a labilita",
+  "stars": 3,
+  "above": [
+   "Neovládání se",
+   "Nepřehlednost",
+   "Nepředvídatelnost",
+   "Nemít kontrolu"
+  ],
+  "below": [
+   "Chaos",
+   "Žádná pravidla",
+   "Neorganizovanost",
+   "Provizorium"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Neovládání se, Nepřehlednost, Nepředvídatelnost, Nemít kontrolu, Chaos, Žádná pravidla, Neorganizovanost, Provizorium",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0133",
+  "deck_id": "deck_0009",
+  "sort_order": 4,
+  "name": "Odcizení",
+  "stars": 3,
+  "above": [
+   "Sólo",
+   "Bez partnerství",
+   "Nespolupráce",
+   "Vyčlenění"
+  ],
+  "below": [
+   "Izolovanost",
+   "Mimo komunitu",
+   "Nejednotnost",
+   "Nezapadat"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Sólo, Bez partnerství, Nespolupráce, Vyčlenění, Izolovanost, Mimo komunitu, Nejednotnost, Nezapadat",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0134",
+  "deck_id": "deck_0009",
+  "sort_order": 5,
+  "name": "Být lhostejný",
+  "stars": 3,
+  "above": [
+   "Nezajímat se",
+   "Sebestřednost"
+  ],
+  "below": [
+   "Nedůvěřovat",
+   "Přehlížet",
+   "Brát"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nezajímat se, Sebestřednost, Nedůvěřovat, Přehlížet, Brát",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0135",
+  "deck_id": "deck_0009",
+  "sort_order": 6,
+  "name": "Nejasná identita",
+  "stars": 3,
+  "above": [
+   "Nemít své místo",
+   "Nevědět, kým jsem"
+  ],
+  "below": [
+   "Bez ztotožnění",
+   "Neadekvátnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nemít své místo, Nevědět, kým jsem, Bez ztotožnění, Neadekvátnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0136",
+  "deck_id": "deck_0009",
+  "sort_order": 7,
+  "name": "Bez sexu",
+  "stars": 3,
+  "above": [
+   "Odpudivost",
+   "Frigidita"
+  ],
+  "below": [
+   "Bez orgasmu",
+   "Málo libida"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Odpudivost, Frigidita, Bez orgasmu, Málo libida",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0137",
+  "deck_id": "deck_0009",
+  "sort_order": 8,
+  "name": "Úpadek",
+  "stars": 3,
+  "above": [
+   "Zakrnění",
+   "Málo seberealizace"
+  ],
+  "below": [
+   "Nevyužít svůj potenciál",
+   "Stát na místě"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Zakrnění, Málo seberealizace, Nevyužít svůj potenciál, Stát na místě",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0138",
+  "deck_id": "deck_0009",
+  "sort_order": 9,
+  "name": "Nesamostatnost",
+  "stars": 3,
+  "above": [
+   "Neschopnost",
+   "Nekompetence"
+  ],
+  "below": [
+   "Neprofesionalita",
+   "Amaterismus",
+   "Nešikovnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Neschopnost, Nekompetence, Neprofesionalita, Amaterismus, Nešikovnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0139",
+  "deck_id": "deck_0009",
+  "sort_order": 10,
+  "name": "Závislost",
+  "stars": 3,
+  "above": [
+   "Připoutanost"
+  ],
+  "below": [
+   "Konformita",
+   "Stejnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Připoutanost, Konformita, Stejnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0140",
+  "deck_id": "deck_0009",
+  "sort_order": 11,
+  "name": "Bez seberealizace",
+  "stars": 3,
+  "above": [
+   "Málo koníčků",
+   "Málo zájmů"
+  ],
+  "below": [
+   "Bez vášně",
+   "Nezaujetí",
+   "Bez flow"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Málo koníčků, Málo zájmů, Bez vášně, Nezaujetí, Bez flow",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0141",
+  "deck_id": "deck_0009",
+  "sort_order": 12,
+  "name": "Přetvářka",
+  "stars": 3,
+  "above": [
+   "Odpojení od sebe",
+   "Nepřirozenost"
+  ],
+  "below": [
+   "Nepravost",
+   "Falešné já"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Odpojení od sebe, Nepřirozenost, Nepravost, Falešné já",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0142",
+  "deck_id": "deck_0009",
+  "sort_order": 13,
+  "name": "Nesmyslnost",
+  "stars": 3,
+  "above": [
+   "Bez mise",
+   "Nenaplnění",
+   "Bezúčelnost"
+  ],
+  "below": [
+   "Nemít poslání",
+   "Nesmyslný svět",
+   "Bez přírodního řádu"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Bez mise, Nenaplnění, Bezúčelnost, Nemít poslání, Nesmyslný svět, Bez přírodního řádu",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0143",
+  "deck_id": "deck_0009",
+  "sort_order": 14,
+  "name": "Málo sebelásky",
+  "stars": 3,
+  "above": [
+   "Nespokojenost se sebou",
+   "Sebeshazování"
+  ],
+  "below": [
+   "Sebeodmítání",
+   "Zanedbávání se",
+   "Omezování se"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nespokojenost se sebou, Sebeshazování, Sebeodmítání, Zanedbávání se, Omezování se",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0144",
+  "deck_id": "deck_0009",
+  "sort_order": 15,
+  "name": "Smrt",
+  "stars": 3,
+  "above": [
+   "Letargie",
+   "Stáří"
+  ],
+  "below": [
+   "Nemoc",
+   "Nebýt ve formě"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Letargie, Stáří, Nemoc, Nebýt ve formě",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0145",
+  "deck_id": "deck_0009",
+  "sort_order": 16,
+  "name": "Duševní nepohoda",
+  "stars": 3,
+  "above": [
+   "Vnitřní konflikty",
+   "Nevyrovnanost",
+   "Negativní myšlenky",
+   "Nespokojenost"
+  ],
+  "below": [
+   "Pocit neštěstí",
+   "Starosti",
+   "Napětí",
+   "Disharmonie a boj"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Vnitřní konflikty, Nevyrovnanost, Negativní myšlenky, Nespokojenost, Pocit neštěstí, Starosti, Napětí, Disharmonie a boj",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0146",
+  "deck_id": "deck_0009",
+  "sort_order": 17,
+  "name": "Jednotvárnost",
+  "stars": 3,
+  "above": [
+   "Nuda a stereotyp",
+   "Málo zkušeností",
+   "Monotónnost",
+   "Stálost"
+  ],
+  "below": [
+   "Nic nového",
+   "Málo dobrodružství, bez objevů",
+   "Necestovat, zabydlet se",
+   "Cudnost"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Nuda a stereotyp, Málo zkušeností, Monotónnost, Stálost, Nic nového, Málo dobrodružství, bez objevů, Necestovat, zabydlet se, Cudnost",
+  "tier": "free"
+ },
+ {
+  "id": "dc_0147",
+  "deck_id": "deck_0009",
+  "sort_order": 18,
+  "name": "Nesvoboda",
+  "stars": 3,
+  "above": [
+   "Uvěznění",
+   "Nedostatek času"
+  ],
+  "below": [
+   "Málo prostoru",
+   "Omezení"
+  ],
+  "added_at": "2026-12-24",
+  "text": "Uvěznění, Nedostatek času, Málo prostoru, Omezení",
   "tier": "free"
  }
 ]
