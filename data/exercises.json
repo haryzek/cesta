@@ -27,9 +27,7 @@
       "panická ataka"
     ],
     "schemas": [
-      "VULILL",
-      "NEGPES",
-      "EMOINH"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -64,9 +62,7 @@
       "úzkost"
     ],
     "schemas": [
-      "VULILL",
-      "EMOINH",
-      "NEGPES"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -101,9 +97,7 @@
       "přítomnost"
     ],
     "schemas": [
-      "NEGPES",
-      "VULILL",
-      "INDISC"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -137,9 +131,7 @@
       "úzkost"
     ],
     "schemas": [
-      "VULILL",
-      "INDISC",
-      "NEGPES"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -174,8 +166,7 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
-      "INDISC"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -209,9 +200,7 @@
       "úzkost"
     ],
     "schemas": [
-      "VULILL",
-      "INDISC",
-      "EMOINH"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -246,9 +235,7 @@
       "úzkost"
     ],
     "schemas": [
-      "VULILL",
-      "NEGPES",
-      "INDISC"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -283,9 +270,8 @@
       "tělo"
     ],
     "schemas": [
-      "VULILL",
       "EMODEP",
-      "MISAB"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -357,8 +343,8 @@
       "hranice"
     ],
     "schemas": [
-      "VULILL",
       "MISAB",
+      "VULILL",
       "SUBJUG"
     ],
     "tier": "free",
@@ -399,9 +385,8 @@
       "úzkost"
     ],
     "schemas": [
-      "VULILL",
-      "EMOINH",
-      "NEGPES"
+      "USHYPER",
+      "EMOINH"
     ],
     "tier": "free",
     "quality": 5,
@@ -436,9 +421,8 @@
       "spánek"
     ],
     "schemas": [
-      "VULILL",
-      "EMOINH",
-      "NEGPES"
+      "USHYPER",
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -473,8 +457,7 @@
     ],
     "schemas": [
       "VULILL",
-      "EMOINH",
-      "INDISC"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -509,8 +492,7 @@
     ],
     "schemas": [
       "VULILL",
-      "EMOINH",
-      "INDISC"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -545,8 +527,7 @@
     ],
     "schemas": [
       "VULILL",
-      "EMOINH",
-      "INDISC"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -579,8 +560,6 @@
       "tělo"
     ],
     "schemas": [
-      "VULILL",
-      "EMOINH",
       "USHYPER"
     ],
     "tier": "free",
@@ -617,8 +596,7 @@
     ],
     "schemas": [
       "VULILL",
-      "EMOINH",
-      "INDISC"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -690,9 +668,8 @@
       "přítomnost"
     ],
     "schemas": [
-      "VULILL",
       "NEGPES",
-      "EMOINH"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -731,9 +708,7 @@
       "úzkost"
     ],
     "schemas": [
-      "NEGPES",
-      "VULILL",
-      "EMOINH"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -768,9 +743,7 @@
       "hodnoty"
     ],
     "schemas": [
-      "LACKMEAN",
-      "VULILL",
-      "NEGPES"
+      "LACKMEAN"
     ],
     "tier": "free",
     "quality": 5,
@@ -805,8 +778,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "NEGPES",
-      "VULILL"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -842,8 +814,7 @@
     ],
     "schemas": [
       "USHYPER",
-      "NEGPES",
-      "EMOINH"
+      "INDISC"
     ],
     "tier": "free",
     "quality": 5,
@@ -879,8 +850,7 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
-      "EMOINH"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -914,8 +884,7 @@
     ],
     "schemas": [
       "NEGPES",
-      "INDISC",
-      "EMOINH"
+      "INDISC"
     ],
     "tier": "free",
     "quality": 5,
@@ -950,8 +919,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "NEGPES",
-      "VULILL"
+      "USHYPER"
     ],
     "tier": "free",
     "quality": 5,
@@ -985,9 +953,7 @@
       "emoce"
     ],
     "schemas": [
-      "EMOINH",
-      "NEGPES",
-      "LACKMEAN"
+      "EMOINH"
     ],
     "tier": "free",
     "quality": 5,
@@ -1022,9 +988,7 @@
       "sebeláska"
     ],
     "schemas": [
-      "EMOINH",
-      "VULILL",
-      "NEGPES"
+      "EMOINH"
     ],
     "tier": "free",
     "quality": 5,
@@ -1060,9 +1024,8 @@
       "přijetí"
     ],
     "schemas": [
-      "VULILL",
-      "NEGPES",
-      "EMOINH"
+      "EMOINH",
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -1101,9 +1064,7 @@
       "sebepoznání"
     ],
     "schemas": [
-      "NEGPES",
-      "VULILL",
-      "USHYPER"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -1189,8 +1150,8 @@
     ],
     "schemas": [
       "NEGPES",
-      "VULILL",
-      "DEPINC"
+      "DEPINC",
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -1226,8 +1187,8 @@
     ],
     "schemas": [
       "NEGPES",
-      "VULILL",
-      "DEPINC"
+      "DEPINC",
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -1300,7 +1261,7 @@
     "schemas": [
       "DEFSH",
       "FAIL",
-      "NEGPES"
+      "ABINST"
     ],
     "tier": "free",
     "quality": 5,
@@ -1334,9 +1295,7 @@
       "zklidnění"
     ],
     "schemas": [
-      "NEGPES",
-      "VULILL",
-      "INDISC"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -1371,7 +1330,6 @@
     ],
     "schemas": [
       "NEGPES",
-      "VULILL",
       "USHYPER"
     ],
     "tier": "free",
@@ -1408,8 +1366,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "NEGPES",
-      "VULILL"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -1451,8 +1408,8 @@
     ],
     "schemas": [
       "LACKCOH",
-      "EMOINH",
-      "EMODEP"
+      "EMODEP",
+      "EMOINH"
     ],
     "tier": "free",
     "quality": 5,
@@ -1486,8 +1443,7 @@
     ],
     "schemas": [
       "LACKCOH",
-      "NEGPES",
-      "EMOINH"
+      "LACKMEAN"
     ],
     "tier": "free",
     "quality": 5,
@@ -1524,8 +1480,8 @@
     ],
     "schemas": [
       "EMODEP",
-      "ABINST",
-      "DEFSH"
+      "DEFSH",
+      "ABINST"
     ],
     "tier": "free",
     "quality": 5,
@@ -1561,9 +1517,9 @@
       "přijetí"
     ],
     "schemas": [
+      "UNFAIR",
       "EMODEP",
-      "EMOINH",
-      "ABINST"
+      "PUNIT"
     ],
     "tier": "free",
     "quality": 5,
@@ -1604,8 +1560,8 @@
     ],
     "schemas": [
       "EMODEP",
-      "ABINST",
-      "EMOINH"
+      "EMOINH",
+      "SELFSAC"
     ],
     "tier": "free",
     "quality": 5,
@@ -1651,7 +1607,7 @@
     "schemas": [
       "EMOINH",
       "ABINST",
-      "SUBJUG"
+      "UNFAIR"
     ],
     "tier": "free",
     "quality": 5,
@@ -1725,8 +1681,7 @@
     ],
     "schemas": [
       "LACKCOH",
-      "ENMUND",
-      "APPREC"
+      "ENMUND"
     ],
     "tier": "free",
     "quality": 5,
@@ -1804,8 +1759,8 @@
       "psaní"
     ],
     "schemas": [
-      "PUNIT",
       "DEFSH",
+      "PUNIT",
       "FAIL"
     ],
     "tier": "free",
@@ -1842,8 +1797,8 @@
       "sebepoznání"
     ],
     "schemas": [
-      "EMODEP",
       "DEFSH",
+      "EMODEP",
       "ABINST"
     ],
     "tier": "free",
@@ -1879,8 +1834,8 @@
     ],
     "schemas": [
       "ENMUND",
-      "LACKCOH",
-      "SUBJUG"
+      "SELFSAC",
+      "LACKCOH"
     ],
     "tier": "free",
     "quality": 5,
@@ -1916,8 +1871,7 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
-      "DEPINC"
+      "FAIL"
     ],
     "tier": "free",
     "quality": 5,
@@ -1962,7 +1916,6 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
       "DEPINC"
     ],
     "tier": "free",
@@ -1999,7 +1952,6 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
       "DEPINC"
     ],
     "tier": "free",
@@ -2036,7 +1988,6 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
       "DEPINC"
     ],
     "tier": "free",
@@ -2073,7 +2024,7 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
+      "FAIL",
       "DEPINC"
     ],
     "tier": "free",
@@ -2111,7 +2062,7 @@
     ],
     "schemas": [
       "VULILL",
-      "NEGPES",
+      "FAIL",
       "DEPINC"
     ],
     "tier": "free",
@@ -2153,9 +2104,7 @@
       "dýchání"
     ],
     "schemas": [
-      "VULILL",
-      "NEGPES",
-      "DEPINC"
+      "VULILL"
     ],
     "tier": "free",
     "quality": 5,
@@ -2197,7 +2146,7 @@
     "schemas": [
       "USHYPER",
       "APPREC",
-      "SELFSAC"
+      "SUBJUG"
     ],
     "tier": "free",
     "quality": 5,
@@ -2233,8 +2182,7 @@
     ],
     "schemas": [
       "LACKCOH",
-      "EMOINH",
-      "EMODEP"
+      "DEFSH"
     ],
     "tier": "free",
     "quality": 5,
@@ -2275,8 +2223,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "LACKCOH",
-      "EMODEP"
+      "LACKCOH"
     ],
     "tier": "free",
     "quality": 5,
@@ -2317,8 +2264,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "EMODEP",
-      "LACKCOH"
+      "EMODEP"
     ],
     "tier": "free",
     "quality": 5,
@@ -2353,8 +2299,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "LACKCOH",
-      "EMODEP"
+      "LACKCOH"
     ],
     "tier": "free",
     "quality": 5,
@@ -2475,8 +2420,7 @@
     ],
     "schemas": [
       "EMOINH",
-      "MISAB",
-      "EMODEP"
+      "MISAB"
     ],
     "tier": "free",
     "quality": 5,
@@ -2516,8 +2460,7 @@
     ],
     "schemas": [
       "LACKMEAN",
-      "NEGPES",
-      "EMOINH"
+      "NEGPES"
     ],
     "tier": "free",
     "quality": 5,
@@ -2553,7 +2496,6 @@
     ],
     "schemas": [
       "LACKMEAN",
-      "NEGPES",
       "INDISC"
     ],
     "tier": "free",
@@ -2627,7 +2569,6 @@
     ],
     "schemas": [
       "LACKMEAN",
-      "LACKCOH",
       "USHYPER"
     ],
     "tier": "free",
@@ -2663,8 +2604,8 @@
       "motivace"
     ],
     "schemas": [
-      "NEGPES",
       "LACKMEAN",
+      "NEGPES",
       "FAIL"
     ],
     "tier": "free",
@@ -2700,8 +2641,7 @@
     ],
     "schemas": [
       "LACKCOH",
-      "LACKMEAN",
-      "NEGPES"
+      "LACKMEAN"
     ],
     "tier": "free",
     "quality": 5,

@@ -58,11 +58,11 @@ Napříč všemi soubory platí:
 - **`tier`** je vždy `free` nebo `premium`.
 - **Tagy** jsou vždy lowercase a berou se **výhradně** z `local/data_wip/tagy.json` (soukromá složka, mimo veřejné repo) — viz Tagy níže.
 - **Tagy jsou v datech seřazené podle priority** (první = téma položky, 2.–3. nesou váhu, zbytek tie-break) a **appka to čte**: filtr (12. 9. 2026) skóruje položky vahou podle pozice zaškrtnutého tagu — viz Filtrování níže.
-- **`schemas`** nese kódy Youngových schémat (viz EMS model níže), **seřazené podle priority**. U clusterů je jich pět, u obsahu tři — a není to nedůslednost, ale rozdíl rolí:
+- **`schemas`** nese kódy Youngových schémat (viz EMS model níže), **seřazené podle priority**. U clusterů je jich pět, u obsahu nula až tři — a není to nedůslednost, ale rozdíl rolí:
   - **Cluster je zdroj profilu.** Kliknutí na pocit nasype váhu do všech pěti schémat (5,4,3,2,1), takže se čte i pátá pozice. Pět je tam potřeba.
   - **Obsah je cíl, který se skóruje.** Doporučovadlo čte jen pozice 1–2, třetí je zdokumentovaná rezerva pro případné rozšíření na 1–3. Pozice 4–5 by nečetlo nic — ani dnes, ani po plánovaném rozšíření.
 
-  Nenafukuj počet u obsahu. Měření nad reálnými daty (14. 8. 2026) ukázalo, že pozice 4–5 nenesou informaci, ale výplň: u cvičení seděl na páté pozici 18× USHYPER, u clusterů 23× DEFSH — generátor plnil prázdný slot generickým kódem. Nutit model k pěti tvrzením tam, kde jsou obhajitelná dvě, navíc ředí kvalitu prvních dvou pozic. Cvičení a články se proto 14. 8. 2026 ořezaly z 5 na 3; pozice 1–2 se nezměnily ani u jedné položky, takže výstup doporučovadla je identický.
+  Nenafukuj počet u obsahu. Měření nad reálnými daty (14. 8. 2026) ukázalo, že pozice 4–5 nenesou informaci, ale výplň: u cvičení seděl na páté pozici 18× USHYPER, u clusterů 23× DEFSH — generátor plnil prázdný slot generickým kódem. Nutit model k pěti tvrzením tam, kde jsou obhajitelná dvě, navíc ředí kvalitu prvních dvou pozic. Cvičení a články se proto 14. 8. 2026 ořezaly z 5 na 3; pozice 1–2 se nezměnily ani u jedné položky, takže výstup doporučovadla je identický. **Od 25. 12. 2026 je u obsahu 0–3** (přeznačkováno znovu podle `local/data_wip/schemata_wip/pravidla.md`): co se dá obhájit, to se napíše, a když o schématu nic říct nejde, pole zůstane prázdné.
 
 ### Tagy — `local/data_wip/tagy.json`
 
@@ -153,7 +153,7 @@ Zkrácené verze blogových článků ze stestinaproti.cz, 1–5 minut čtení. 
 
 Krácení řídí prompt `local/_prompty/clanky_kraceni_prompt.md`: originál do 600 slov se nekrátí vůbec, delší se krátí na 600 slov (u výčtových článků nad 1800 slov na 750). Dřívější označení „mikročlánky" už neodpovídá — reálná sada má 112 článků o průměrné délce ~3 400 znaků.
 
-- **`schemas`** — tři schémata podle priority (váhy 3, 2, 1), slouží doporučování.
+- **`schemas`** — nula až tři schémata podle priority, slouží doporučování.
 - **`reading_time`** — v ostré verzi ho počítá admin z délky textu.
 - **`quality`** — kvalita/užitečnost na škále 1–5 (pětky se u Článků zobrazují v pilulce „Výběr redakce“; u Cvičení mají pětku všechna).
 - **`slug`** — v ostré verzi ho admin generuje z titulku.
@@ -190,7 +190,7 @@ Krácení řídí prompt `local/_prompty/clanky_kraceni_prompt.md`: originál do
 Hyperstručná cvičení napříč terapeutickými směry. Ve výchozím zobrazení je vidět postup (`body`); po klepnutí na info ikonu se rozbalí rozšířený kontext (`info` — k čemu to je, mindset, na co si dát pozor). Oba jsou markdown.
 
 - **`duration`** — délka v minutách.
-- **`schemas`** — tři schémata podle priority.
+- **`schemas`** — nula až tři schémata podle priority.
 - **`quality`** — 1–5.
 - Tagy se berou z `tagy.json` (viz Tagy níže), skupiny pro barevné odlišení ve filtru jsou tam taky.
 
@@ -312,7 +312,7 @@ Tři seznamy navázané vždy na jeden konkrétní klastr (ne na jednotlivý poc
 
 ### 10. Citáty (do 21. 12. 2026 „Inspirace“, soubor a klíče zůstaly) — `inspirations.json`
 
-Citáty, rady, moudra. `author` smí být `null` (lidová moudra, přísloví, vlastní výroky bez atribuce), `year` smí být `null`. **Bez pole `schemas`** — rozhodnuto 11. 9. 2026: citáty jsou lidsky univerzální, stejná logika jako u otázek; půl na půl (21 se schématy, 181 bez) by dělalo náhodný výběr tvářící se jako cílený. Inspirace tím stojí mimo doporučování.
+Citáty, rady, moudra. `author` smí být `null` (lidová moudra, přísloví, vlastní výroky bez atribuce), `year` smí být `null`. **`schemas`** 0–3 podle priority u všech od 25. 12. 2026 (36 prázdných = univerzálky); předtím od 11. 9. pole nemělo nic.
 
 Nasazeno 11. 9. 2026: **202 citátů** = 21 původních (přetagovaných) + 181 ze sklizně (`local/data_wip/inspirations_wip/old/sklizen.json`, prompt `local/_prompty/citaty.md`; pole `pole`/`zdroj`/`poznamka` ze sklizně se do dat nepřenáší). ID `inspir_0022`… navazují na původní.
 
@@ -333,7 +333,7 @@ Nasazeno 11. 9. 2026: **202 citátů** = 21 původních (přetagovaných) + 181 
 
 ### 11. Podnětné otázky — `questions.json`
 
-Univerzální seberozvojové otázky v samomluvě / ich-formě („Kdy se cítím nejvíc sám / sama sebou?"). **Bez pole `schemas`** — otázky vědomě stojí mimo doporučování, univerzálky nemají komu cílit. Nasazeno 11. 9. 2026: **251 otázek** = 193 ze sklizně (`local/data_wip/questions_wip/old/sklizen.json`, prompt `local/_prompty/otazky.md`) + 58 přepsaných z původní schema-sady (zkráceno, ich-forma, 5 dubletů sklizně vyhozeno). ID přečíslována od `quest_0001`.
+Univerzální seberozvojové otázky v samomluvě / ich-formě („Kdy se cítím nejvíc sám / sama sebou?"). **`schemas`** 0–3 podle priority od 25. 12. 2026 (31 prázdných = univerzálky; od 11. 9. do té doby otázky pole neměly). Nasazeno 11. 9. 2026: **251 otázek** = 193 ze sklizně (`local/data_wip/questions_wip/old/sklizen.json`, prompt `local/_prompty/otazky.md`) + 58 přepsaných z původní schema-sady (zkráceno, ich-forma, 5 dubletů sklizně vyhozeno). ID přečíslována od `quest_0001`.
 
 **Tagování (rozhodnuto 11. 9. 2026):** 3–6 tagů, typicky 4, **seřazených podle priority** — první tag je téma, ve kterém otázka leží, další dva nesou váhu, zbytek je tie-break. Pouštějí se skupiny „Chci pracovat na" a „Vztahy", z „Emoce" jen když je emoce jádrem otázky (strach, vina, stud…), z „Co se při tom dělá" jen `tělo` / `přítomnost` / `mindfulness` / `dýchání`. „Stavy a potíže" se u otázek nepoužívají vůbec — člověk, který klikne „panická ataka", je v akutním módu a seberozvojovka mu nepomůže. Důvod stropu: u OR filtru dělá přesnost málo tagů na položce, ne hodně; a tag na pozici 7+ nemá v žádném skórování váhu, která by ho odlišila od nuly (stejná logika jako `VAHY_POZIC` u doporučování). Appka zatím pořadí nečte (filtr je čistě OR), řazení výsledků podle váhy shodných tagů je budoucí krok.
 
@@ -429,14 +429,14 @@ Zdroj pravdy od 6. 11. 2026: `local/data_wip/bolistky_wip/pains_src.json`, build
 | feelings | — | — | `cluster_id` |
 | crisis | — | — | — |
 | body | — | — | — |
-| articles | 3 | `published_at` + `added_at` | — |
-| exercises | 3 | `added_at` | — |
+| articles | 0–3 | `published_at` + `added_at` | — |
+| exercises | 0–3 | `added_at` | — |
 | reframings / _questions / _actions | — | `added_at` | `cluster_id` |
 | fears | — | `added_at` | `cluster_ids` (5) |
 | situations | — | `added_at` | přes `fear_ids` |
 | pains | — | `added_at` | `cluster_ids` 1–2, volitelně (od 18. 11. 2026, jen jasné vazby) |
-| inspirations | — | `added_at` | — |
-| questions | — | `added_at` | — |
+| inspirations | 0–3 | `added_at` | — |
+| questions | 0–3 | `added_at` | — |
 
 ---
 
@@ -733,7 +733,7 @@ Režim škrtání pro Boba na road trip — tři akce nad koncovým obsahem, nic
 
 ## Doporučování obsahu
 
-Odpovídá na otázku „který obsah nabídnout na základě toho, co uživatel dlouhodobě prožívá". Platí **jen pro články a cvičení** — jediné typy s polem `schemas`. Každý typ se skóruje zvlášť, obsah se mezi typy nemíchá. Podnětné otázky (11. 9. 2026) i inspirace (11. 9. 2026) o `schemas` přišly a z doporučování vypadly: jsou lidsky univerzální a nemají komu cílit.
+Odpovídá na otázku „který obsah nabídnout na základě toho, co uživatel dlouhodobě prožívá". Platí pro typy s polem `schemas`: články, cvičení, otázky, citáty a Imaginace (poslední tři od 25. 12. 2026). Každý typ se skóruje zvlášť, obsah se mezi typy nemíchá. Položka s prázdným polem se nedoporučuje, jen se normálně zobrazuje.
 
 ### Profil
 

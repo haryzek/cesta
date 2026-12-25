@@ -9,6 +9,9 @@
       "utrpení",
       "odolnost"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 1,
     "added_at": "2026-04-02"
@@ -23,6 +26,10 @@
       "sebeláska",
       "změna"
     ],
+    "schemas": [
+      "DEFSH",
+      "USHYPER"
+    ],
     "tier": "free",
     "sort_order": 2,
     "added_at": "2026-06-05"
@@ -36,6 +43,10 @@
       "sebepoznání",
       "svoboda",
       "odpovědnost"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 3,
@@ -52,6 +63,9 @@
       "svoboda",
       "smysl života"
     ],
+    "schemas": [
+      "LACKCOH"
+    ],
     "tier": "free",
     "sort_order": 4,
     "added_at": "2026-06-05"
@@ -65,6 +79,10 @@
       "myšlenky",
       "strach",
       "přerámování myšlenek"
+    ],
+    "schemas": [
+      "VULILL",
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 5,
@@ -80,6 +98,11 @@
       "vztahy",
       "nezávislost"
     ],
+    "schemas": [
+      "DEPINC",
+      "ABINST",
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 6,
     "added_at": "2026-06-05"
@@ -94,6 +117,10 @@
       "růst",
       "změna"
     ],
+    "schemas": [
+      "USHYPER",
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 7,
     "added_at": "2026-06-05"
@@ -107,6 +134,10 @@
       "odvaha",
       "změna",
       "strach"
+    ],
+    "schemas": [
+      "VULILL",
+      "DEPINC"
     ],
     "tier": "free",
     "sort_order": 8,
@@ -123,6 +154,10 @@
       "přijetí",
       "svoboda"
     ],
+    "schemas": [
+      "UNFAIR",
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 9,
     "added_at": "2026-06-05"
@@ -136,6 +171,7 @@
       "moudrost",
       "hodnoty"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 10,
     "added_at": "2026-06-05"
@@ -149,6 +185,11 @@
       "plné prožívání",
       "odvaha",
       "autenticita"
+    ],
+    "schemas": [
+      "VULILL",
+      "EMOINH",
+      "MISAB"
     ],
     "tier": "free",
     "sort_order": 11,
@@ -165,6 +206,11 @@
       "stud",
       "sebeláska"
     ],
+    "schemas": [
+      "USHYPER",
+      "PUNIT",
+      "DEFSH"
+    ],
     "tier": "free",
     "sort_order": 12,
     "added_at": "2026-06-05"
@@ -178,6 +224,9 @@
       "emoce",
       "tělo",
       "autenticita"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 13,
@@ -193,6 +242,7 @@
       "přínos",
       "smysl života"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 14,
     "added_at": "2026-06-05"
@@ -206,6 +256,10 @@
       "samota",
       "láska",
       "nezávislost"
+    ],
+    "schemas": [
+      "DEPINC",
+      "ABINST"
     ],
     "tier": "free",
     "sort_order": 15,
@@ -221,6 +275,9 @@
       "myšlenky",
       "přerámování myšlenek"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 16,
     "added_at": "2026-06-05"
@@ -234,6 +291,10 @@
       "přijetí",
       "štěstí",
       "přítomnost"
+    ],
+    "schemas": [
+      "ENTGRAND",
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 17,
@@ -249,6 +310,9 @@
       "hněv",
       "vztahy"
     ],
+    "schemas": [
+      "PUNIT"
+    ],
     "tier": "free",
     "sort_order": 18,
     "added_at": "2026-06-05"
@@ -263,6 +327,9 @@
       "přijetí",
       "přítomnost"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 19,
     "added_at": "2026-06-05"
@@ -276,6 +343,9 @@
       "víra",
       "smysl života",
       "identita"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 20,
@@ -292,6 +362,10 @@
       "autenticita",
       "komunikace"
     ],
+    "schemas": [
+      "SUBJUG",
+      "SELFSAC"
+    ],
     "tier": "free",
     "sort_order": 21,
     "added_at": "2026-06-05"
@@ -305,6 +379,11 @@
       "sebeláska",
       "sebevědomí",
       "uznání"
+    ],
+    "schemas": [
+      "DEFSH",
+      "APPREC",
+      "SUBJUG"
     ],
     "tier": "free",
     "sort_order": 22,
@@ -320,6 +399,10 @@
       "sebeláska",
       "sebevědomí"
     ],
+    "schemas": [
+      "DEPINC",
+      "DEFSH"
+    ],
     "tier": "free",
     "sort_order": 23,
     "added_at": "2026-09-11"
@@ -334,6 +417,10 @@
       "vztahy",
       "přerámování myšlenek"
     ],
+    "schemas": [
+      "DEFSH",
+      "UNFAIR"
+    ],
     "tier": "free",
     "sort_order": 24,
     "added_at": "2026-09-11"
@@ -347,6 +434,9 @@
       "sebeláska",
       "hodnoty"
     ],
+    "schemas": [
+      "DEFSH"
+    ],
     "tier": "free",
     "sort_order": 25,
     "added_at": "2026-09-11"
@@ -358,6 +448,9 @@
     "year": "1895",
     "tags": [
       "sebeláska"
+    ],
+    "schemas": [
+      "DEFSH"
     ],
     "tier": "free",
     "sort_order": 26,
@@ -373,6 +466,10 @@
       "smysl života",
       "autenticita"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "EMOINH"
+    ],
     "tier": "free",
     "sort_order": 27,
     "added_at": "2026-09-11"
@@ -386,6 +483,11 @@
       "přijetí",
       "sebeláska",
       "uznání"
+    ],
+    "schemas": [
+      "DEFSH",
+      "APPREC",
+      "ISOLAL"
     ],
     "tier": "free",
     "sort_order": 28,
@@ -401,6 +503,10 @@
       "hranice",
       "sebeláska"
     ],
+    "schemas": [
+      "DEFSH",
+      "APPREC"
+    ],
     "tier": "free",
     "sort_order": 29,
     "added_at": "2026-09-11"
@@ -413,6 +519,10 @@
     "tags": [
       "autenticita",
       "identita"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG"
     ],
     "tier": "free",
     "sort_order": 30,
@@ -428,6 +538,11 @@
       "identita",
       "svoboda"
     ],
+    "schemas": [
+      "LACKCOH",
+      "APPREC",
+      "ENMUND"
+    ],
     "tier": "free",
     "sort_order": 31,
     "added_at": "2026-09-11"
@@ -442,6 +557,11 @@
       "přijetí",
       "změna"
     ],
+    "schemas": [
+      "DEFSH",
+      "LACKCOH",
+      "USHYPER"
+    ],
     "tier": "free",
     "sort_order": 32,
     "added_at": "2026-09-11"
@@ -454,6 +574,10 @@
     "tags": [
       "sebeláska",
       "přijetí"
+    ],
+    "schemas": [
+      "PUNIT",
+      "DEFSH"
     ],
     "tier": "free",
     "sort_order": 33,
@@ -470,6 +594,10 @@
       "svoboda",
       "sebepoznání"
     ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG"
+    ],
     "tier": "free",
     "sort_order": 34,
     "added_at": "2026-09-11"
@@ -483,6 +611,11 @@
       "sebevědomí",
       "sebeláska",
       "přerámování myšlenek"
+    ],
+    "schemas": [
+      "ISOLAL",
+      "UNFAIR",
+      "DEFSH"
     ],
     "tier": "free",
     "sort_order": 35,
@@ -498,6 +631,11 @@
       "identita",
       "odvaha"
     ],
+    "schemas": [
+      "SUBJUG",
+      "LACKCOH",
+      "ISOLAL"
+    ],
     "tier": "free",
     "sort_order": 36,
     "added_at": "2026-09-11"
@@ -511,6 +649,9 @@
       "identita",
       "autenticita",
       "růst"
+    ],
+    "schemas": [
+      "LACKCOH"
     ],
     "tier": "free",
     "sort_order": 37,
@@ -526,6 +667,10 @@
       "hodnoty",
       "sebevědomí"
     ],
+    "schemas": [
+      "DEFSH",
+      "APPREC"
+    ],
     "tier": "free",
     "sort_order": 38,
     "added_at": "2026-09-11"
@@ -539,6 +684,9 @@
       "sebevědomí",
       "sebepoznání"
     ],
+    "schemas": [
+      "DEFSH"
+    ],
     "tier": "free",
     "sort_order": 39,
     "added_at": "2026-09-11"
@@ -551,6 +699,9 @@
     "tags": [
       "identita",
       "autenticita"
+    ],
+    "schemas": [
+      "LACKCOH"
     ],
     "tier": "free",
     "sort_order": 40,
@@ -566,6 +717,10 @@
       "utrpení",
       "sebepoznání"
     ],
+    "schemas": [
+      "NEGPES",
+      "DEPINC"
+    ],
     "tier": "free",
     "sort_order": 41,
     "added_at": "2026-09-11"
@@ -579,6 +734,7 @@
       "vděčnost",
       "víra"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 42,
     "added_at": "2026-09-11"
@@ -592,6 +748,10 @@
       "vděčnost",
       "přijetí",
       "štěstí"
+    ],
+    "schemas": [
+      "NEGPES",
+      "ENTGRAND"
     ],
     "tier": "free",
     "sort_order": 43,
@@ -607,6 +767,9 @@
       "vděčnost",
       "pozitivní myšlení"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 44,
     "added_at": "2026-09-11"
@@ -619,6 +782,9 @@
     "tags": [
       "štěstí",
       "plné prožívání"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 45,
@@ -634,6 +800,10 @@
       "vztahy",
       "sounáležitost"
     ],
+    "schemas": [
+      "ISOLAL",
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 46,
     "added_at": "2026-09-11"
@@ -647,6 +817,9 @@
       "pozitivní myšlení",
       "vděčnost",
       "odolnost"
+    ],
+    "schemas": [
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 47,
@@ -662,6 +835,10 @@
       "přínos",
       "štěstí"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "SELFSAC"
+    ],
     "tier": "free",
     "sort_order": 48,
     "added_at": "2026-09-11"
@@ -676,6 +853,9 @@
       "přítomnost",
       "vděčnost"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 49,
     "added_at": "2026-09-11"
@@ -689,6 +869,7 @@
       "vděčnost",
       "hodnoty"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 50,
     "added_at": "2026-09-11"
@@ -702,6 +883,9 @@
       "vděčnost",
       "přítomnost",
       "štěstí"
+    ],
+    "schemas": [
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 51,
@@ -717,6 +901,7 @@
       "víra",
       "štěstí"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 52,
     "added_at": "2026-09-11"
@@ -730,6 +915,9 @@
       "vděčnost",
       "přítomnost",
       "plné prožívání"
+    ],
+    "schemas": [
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 53,
@@ -745,6 +933,10 @@
       "přijetí",
       "moudrost"
     ],
+    "schemas": [
+      "NEGPES",
+      "ENTGRAND"
+    ],
     "tier": "free",
     "sort_order": 54,
     "added_at": "2026-09-11"
@@ -758,6 +950,7 @@
       "vděčnost",
       "štěstí"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 55,
     "added_at": "2026-09-11"
@@ -772,6 +965,9 @@
       "přítomnost",
       "stáří"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 56,
     "added_at": "2026-09-11"
@@ -784,6 +980,9 @@
     "tags": [
       "štěstí",
       "volný čas"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 57,
@@ -798,6 +997,7 @@
       "vděčnost",
       "přítomnost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 58,
     "added_at": "2026-09-11"
@@ -812,6 +1012,7 @@
       "přátelství",
       "vztahy"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 59,
     "added_at": "2026-09-11"
@@ -826,6 +1027,10 @@
       "přijetí",
       "štěstí"
     ],
+    "schemas": [
+      "ABINST",
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 60,
     "added_at": "2026-09-11"
@@ -838,6 +1043,9 @@
     "tags": [
       "přátelství",
       "láska"
+    ],
+    "schemas": [
+      "ISOLAL"
     ],
     "tier": "free",
     "sort_order": 61,
@@ -853,6 +1061,10 @@
       "štěstí",
       "hodnoty"
     ],
+    "schemas": [
+      "ISOLAL",
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 62,
     "added_at": "2026-09-11"
@@ -865,6 +1077,10 @@
     "tags": [
       "přátelství",
       "sounáležitost"
+    ],
+    "schemas": [
+      "ISOLAL",
+      "EMODEP"
     ],
     "tier": "free",
     "sort_order": 63,
@@ -880,6 +1096,10 @@
       "autenticita",
       "komunikace"
     ],
+    "schemas": [
+      "EMOINH",
+      "ISOLAL"
+    ],
     "tier": "free",
     "sort_order": 64,
     "added_at": "2026-09-11"
@@ -892,6 +1112,9 @@
     "tags": [
       "přátelství",
       "růst"
+    ],
+    "schemas": [
+      "ISOLAL"
     ],
     "tier": "free",
     "sort_order": 65,
@@ -906,6 +1129,9 @@
       "přátelství",
       "smysl života"
     ],
+    "schemas": [
+      "ISOLAL"
+    ],
     "tier": "free",
     "sort_order": 66,
     "added_at": "2026-09-11"
@@ -918,6 +1144,10 @@
     "tags": [
       "přátelství",
       "sounáležitost"
+    ],
+    "schemas": [
+      "ISOLAL",
+      "ABINST"
     ],
     "tier": "free",
     "sort_order": 67,
@@ -933,6 +1163,11 @@
       "přijetí",
       "láska"
     ],
+    "schemas": [
+      "DEFSH",
+      "EMODEP",
+      "ISOLAL"
+    ],
     "tier": "free",
     "sort_order": 68,
     "added_at": "2026-09-11"
@@ -946,6 +1181,9 @@
       "vztahy",
       "změna",
       "růst"
+    ],
+    "schemas": [
+      "ISOLAL"
     ],
     "tier": "free",
     "sort_order": 69,
@@ -962,6 +1200,10 @@
       "samota",
       "nezávislost"
     ],
+    "schemas": [
+      "EMODEP",
+      "ISOLAL"
+    ],
     "tier": "free",
     "sort_order": 70,
     "added_at": "2026-09-11"
@@ -977,6 +1219,10 @@
       "vztahy",
       "autenticita"
     ],
+    "schemas": [
+      "DEFSH",
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 71,
     "added_at": "2026-09-11"
@@ -990,6 +1236,9 @@
       "vztahy",
       "uznání",
       "komunikace"
+    ],
+    "schemas": [
+      "EMODEP"
     ],
     "tier": "free",
     "sort_order": 72,
@@ -1005,6 +1254,9 @@
       "komunikace",
       "emoce"
     ],
+    "schemas": [
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 73,
     "added_at": "2026-09-11"
@@ -1019,6 +1271,7 @@
       "vztahy",
       "samostatnost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 74,
     "added_at": "2026-09-11"
@@ -1031,6 +1284,9 @@
     "tags": [
       "láska",
       "štěstí"
+    ],
+    "schemas": [
+      "EMODEP"
     ],
     "tier": "free",
     "sort_order": 75,
@@ -1046,6 +1302,9 @@
       "hodnoty",
       "vděčnost"
     ],
+    "schemas": [
+      "APPREC"
+    ],
     "tier": "free",
     "sort_order": 76,
     "added_at": "2026-09-11"
@@ -1058,6 +1317,10 @@
     "tags": [
       "přátelství",
       "láska"
+    ],
+    "schemas": [
+      "ISOLAL",
+      "EMODEP"
     ],
     "tier": "free",
     "sort_order": 77,
@@ -1073,6 +1336,9 @@
       "přátelství",
       "vztahy"
     ],
+    "schemas": [
+      "ISOLAL"
+    ],
     "tier": "free",
     "sort_order": 78,
     "added_at": "2026-09-11"
@@ -1085,6 +1351,10 @@
     "tags": [
       "odvaha",
       "plné prožívání"
+    ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
     ],
     "tier": "free",
     "sort_order": 79,
@@ -1100,6 +1370,10 @@
       "myšlenky",
       "motivace"
     ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
+    ],
     "tier": "free",
     "sort_order": 80,
     "added_at": "2026-09-11"
@@ -1112,6 +1386,10 @@
     "tags": [
       "odvaha",
       "změna"
+    ],
+    "schemas": [
+      "FAIL",
+      "VULILL"
     ],
     "tier": "free",
     "sort_order": 81,
@@ -1127,6 +1405,11 @@
       "strach",
       "přerámování myšlenek"
     ],
+    "schemas": [
+      "FAIL",
+      "VULILL",
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 82,
     "added_at": "2026-09-11"
@@ -1140,6 +1423,9 @@
       "odvaha",
       "strach"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 83,
     "added_at": "2026-09-11"
@@ -1152,6 +1438,10 @@
     "tags": [
       "odvaha",
       "plné prožívání"
+    ],
+    "schemas": [
+      "VULILL",
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 84,
@@ -1167,6 +1457,10 @@
       "rozhodování",
       "motivace"
     ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
+    ],
     "tier": "free",
     "sort_order": 85,
     "added_at": "2026-09-11"
@@ -1181,6 +1475,9 @@
       "strach",
       "svoboda"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 86,
     "added_at": "2026-09-11"
@@ -1194,6 +1491,9 @@
       "odvaha",
       "strach",
       "růst"
+    ],
+    "schemas": [
+      "VULILL"
     ],
     "tier": "free",
     "sort_order": 87,
@@ -1210,6 +1510,10 @@
       "autenticita",
       "růst"
     ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG"
+    ],
     "tier": "free",
     "sort_order": 88,
     "added_at": "2026-09-11"
@@ -1224,6 +1528,10 @@
       "rozhodování",
       "změna"
     ],
+    "schemas": [
+      "VULILL",
+      "INDISC"
+    ],
     "tier": "free",
     "sort_order": 89,
     "added_at": "2026-09-11"
@@ -1236,6 +1544,9 @@
     "tags": [
       "odvaha",
       "hodnoty"
+    ],
+    "schemas": [
+      "VULILL"
     ],
     "tier": "free",
     "sort_order": 90,
@@ -1252,6 +1563,10 @@
       "motivace",
       "odolnost"
     ],
+    "schemas": [
+      "INDISC",
+      "FAIL"
+    ],
     "tier": "free",
     "sort_order": 91,
     "added_at": "2026-09-11"
@@ -1265,6 +1580,10 @@
       "odvaha",
       "strach",
       "přerámování myšlenek"
+    ],
+    "schemas": [
+      "VULILL",
+      "MISAB"
     ],
     "tier": "free",
     "sort_order": 92,
@@ -1280,6 +1599,7 @@
       "svoboda",
       "plné prožívání"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 93,
     "added_at": "2026-09-11"
@@ -1292,6 +1612,9 @@
     "tags": [
       "odolnost",
       "motivace"
+    ],
+    "schemas": [
+      "FAIL"
     ],
     "tier": "free",
     "sort_order": 94,
@@ -1307,6 +1630,9 @@
       "motivace",
       "úspěch"
     ],
+    "schemas": [
+      "FAIL"
+    ],
     "tier": "free",
     "sort_order": 95,
     "added_at": "2026-09-11"
@@ -1320,6 +1646,10 @@
       "odvaha",
       "strach",
       "sebepoznání"
+    ],
+    "schemas": [
+      "VULILL",
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 96,
@@ -1335,6 +1665,10 @@
       "sebevědomí",
       "pozitivní myšlení"
     ],
+    "schemas": [
+      "FAIL",
+      "DEPINC"
+    ],
     "tier": "free",
     "sort_order": 97,
     "added_at": "2026-09-11"
@@ -1348,6 +1682,10 @@
       "odvaha",
       "strach",
       "rozhodování"
+    ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
     ],
     "tier": "free",
     "sort_order": 98,
@@ -1363,6 +1701,9 @@
       "smrt",
       "hodnoty"
     ],
+    "schemas": [
+      "INDISC"
+    ],
     "tier": "free",
     "sort_order": 99,
     "added_at": "2026-09-11"
@@ -1376,6 +1717,9 @@
       "smrt",
       "přítomnost",
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 100,
@@ -1391,6 +1735,11 @@
       "smrt",
       "svoboda"
     ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC",
+      "LACKCOH"
+    ],
     "tier": "free",
     "sort_order": 101,
     "added_at": "2026-09-11"
@@ -1404,6 +1753,9 @@
       "smrt",
       "strach"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 102,
     "added_at": "2026-09-11"
@@ -1416,6 +1768,9 @@
     "tags": [
       "smrt",
       "vztahy"
+    ],
+    "schemas": [
+      "USHYPER"
     ],
     "tier": "free",
     "sort_order": 103,
@@ -1431,6 +1786,9 @@
       "hodnoty",
       "volný čas"
     ],
+    "schemas": [
+      "USHYPER"
+    ],
     "tier": "free",
     "sort_order": 104,
     "added_at": "2026-09-11"
@@ -1444,6 +1802,10 @@
       "přítomnost",
       "návyky",
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN",
+      "INDISC"
     ],
     "tier": "free",
     "sort_order": 105,
@@ -1459,6 +1821,9 @@
       "přítomnost",
       "hodnoty"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 106,
     "added_at": "2026-09-11"
@@ -1472,6 +1837,10 @@
       "moudrost",
       "minulost",
       "přijetí"
+    ],
+    "schemas": [
+      "NEGPES",
+      "PUNIT"
     ],
     "tier": "free",
     "sort_order": 107,
@@ -1487,6 +1856,10 @@
       "rozhodování",
       "smrt"
     ],
+    "schemas": [
+      "USHYPER",
+      "INDISC"
+    ],
     "tier": "free",
     "sort_order": 108,
     "added_at": "2026-09-11"
@@ -1500,6 +1873,9 @@
       "smrt",
       "přítomnost",
       "plné prožívání"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 109,
@@ -1515,6 +1891,9 @@
       "ztráta",
       "vztahy"
     ],
+    "schemas": [
+      "ABINST"
+    ],
     "tier": "free",
     "sort_order": 110,
     "added_at": "2026-09-11"
@@ -1528,6 +1907,9 @@
       "přítomnost",
       "plné prožívání"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 111,
     "added_at": "2026-09-11"
@@ -1540,6 +1922,9 @@
     "tags": [
       "přítomnost",
       "smysl života"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 112,
@@ -1555,6 +1940,9 @@
       "láska",
       "sounáležitost"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 113,
     "added_at": "2026-09-11"
@@ -1568,6 +1956,9 @@
       "smrt",
       "přítomnost",
       "moudrost"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 114,
@@ -1583,6 +1974,10 @@
       "plné prožívání",
       "vděčnost"
     ],
+    "schemas": [
+      "ABINST",
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 115,
     "added_at": "2026-09-11"
@@ -1596,6 +1991,9 @@
       "rozhodování",
       "smrt",
       "motivace"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 116,
@@ -1611,6 +2009,10 @@
       "přijetí",
       "strach"
     ],
+    "schemas": [
+      "VULILL",
+      "LACKMEAN"
+    ],
     "tier": "free",
     "sort_order": 117,
     "added_at": "2026-09-11"
@@ -1625,6 +2027,10 @@
       "víra",
       "motivace"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 118,
     "added_at": "2026-09-11"
@@ -1637,6 +2043,11 @@
     "tags": [
       "autenticita",
       "identita"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "APPREC",
+      "DEFSH"
     ],
     "tier": "free",
     "sort_order": 119,
@@ -1652,6 +2063,7 @@
       "moudrost",
       "sebepoznání"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 120,
     "added_at": "2026-09-11"
@@ -1665,6 +2077,9 @@
       "návyky",
       "růst"
     ],
+    "schemas": [
+      "INDISC"
+    ],
     "tier": "free",
     "sort_order": 121,
     "added_at": "2026-09-11"
@@ -1677,6 +2092,9 @@
     "tags": [
       "smysl života",
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 122,
@@ -1692,6 +2110,10 @@
       "plné prožívání",
       "přínos"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "SELFSAC"
+    ],
     "tier": "free",
     "sort_order": 123,
     "added_at": "2026-09-11"
@@ -1705,6 +2127,9 @@
       "identita",
       "autenticita",
       "sebepoznání"
+    ],
+    "schemas": [
+      "LACKCOH"
     ],
     "tier": "free",
     "sort_order": 124,
@@ -1720,6 +2145,10 @@
       "autenticita",
       "odpovědnost"
     ],
+    "schemas": [
+      "LACKCOH",
+      "APPREC"
+    ],
     "tier": "free",
     "sort_order": 125,
     "added_at": "2026-09-11"
@@ -1734,6 +2163,7 @@
       "láska",
       "moudrost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 126,
     "added_at": "2026-09-11"
@@ -1746,6 +2176,9 @@
     "tags": [
       "sebepoznání",
       "smysl života"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 127,
@@ -1761,6 +2194,9 @@
       "přerámování myšlenek",
       "moudrost"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 128,
     "added_at": "2026-09-11"
@@ -1775,6 +2211,7 @@
       "odpovědnost",
       "změna"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 129,
     "added_at": "2026-09-11"
@@ -1788,6 +2225,9 @@
       "přínos",
       "hodnoty",
       "stáří"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "tier": "free",
     "sort_order": 130,
@@ -1803,6 +2243,9 @@
       "odvaha",
       "přijetí"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 131,
     "added_at": "2026-09-11"
@@ -1817,6 +2260,7 @@
       "přijetí",
       "přítomnost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 132,
     "added_at": "2026-09-11"
@@ -1831,6 +2275,7 @@
       "růst",
       "utrpení"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 133,
     "added_at": "2026-09-11"
@@ -1844,6 +2289,9 @@
       "změna",
       "smutek",
       "ztráta"
+    ],
+    "schemas": [
+      "ABINST"
     ],
     "tier": "free",
     "sort_order": 134,
@@ -1859,6 +2307,10 @@
       "růst",
       "odvaha"
     ],
+    "schemas": [
+      "VULILL",
+      "EMOINH"
+    ],
     "tier": "free",
     "sort_order": 135,
     "added_at": "2026-09-11"
@@ -1873,6 +2325,9 @@
       "přijetí",
       "odolnost"
     ],
+    "schemas": [
+      "UNFAIR"
+    ],
     "tier": "free",
     "sort_order": 136,
     "added_at": "2026-09-11"
@@ -1886,6 +2341,11 @@
       "přijetí",
       "změna",
       "sebeláska"
+    ],
+    "schemas": [
+      "PUNIT",
+      "DEFSH",
+      "USHYPER"
     ],
     "tier": "free",
     "sort_order": 137,
@@ -1902,6 +2362,11 @@
       "přijetí",
       "motivace"
     ],
+    "schemas": [
+      "FAIL",
+      "USHYPER",
+      "PUNIT"
+    ],
     "tier": "free",
     "sort_order": 138,
     "added_at": "2026-09-11"
@@ -1915,6 +2380,10 @@
       "změna",
       "přerámování myšlenek",
       "přijetí"
+    ],
+    "schemas": [
+      "UNFAIR",
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 139,
@@ -1930,6 +2399,7 @@
       "sebepoznání",
       "odpovědnost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 140,
     "added_at": "2026-09-11"
@@ -1944,6 +2414,7 @@
       "tvoření",
       "motivace"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 141,
     "added_at": "2026-09-11"
@@ -1957,6 +2428,9 @@
       "změna",
       "přijetí"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 142,
     "added_at": "2026-09-11"
@@ -1969,6 +2443,9 @@
     "tags": [
       "změna",
       "motivace"
+    ],
+    "schemas": [
+      "NEGPES"
     ],
     "tier": "free",
     "sort_order": 143,
@@ -1984,6 +2461,10 @@
       "motivace",
       "přítomnost"
     ],
+    "schemas": [
+      "FAIL",
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 144,
     "added_at": "2026-09-11"
@@ -1998,6 +2479,10 @@
       "utrpení",
       "růst"
     ],
+    "schemas": [
+      "DEFSH",
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 145,
     "added_at": "2026-09-11"
@@ -2010,6 +2495,7 @@
     "tags": [
       "změna"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 146,
     "added_at": "2026-09-11"
@@ -2023,6 +2509,9 @@
       "změna",
       "růst"
     ],
+    "schemas": [
+      "USHYPER"
+    ],
     "tier": "free",
     "sort_order": 147,
     "added_at": "2026-09-11"
@@ -2035,6 +2524,9 @@
     "tags": [
       "tělo",
       "moudrost"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 148,
@@ -2050,6 +2542,7 @@
       "přítomnost",
       "tělo"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 149,
     "added_at": "2026-09-11"
@@ -2062,6 +2555,9 @@
     "tags": [
       "přítomnost",
       "mindfulness"
+    ],
+    "schemas": [
+      "VULILL"
     ],
     "tier": "free",
     "sort_order": 150,
@@ -2077,6 +2573,9 @@
       "přijetí",
       "sebeláska"
     ],
+    "schemas": [
+      "DEFSH"
+    ],
     "tier": "free",
     "sort_order": 151,
     "added_at": "2026-09-11"
@@ -2090,6 +2589,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 152,
     "added_at": "2026-09-11"
@@ -2103,6 +2603,10 @@
       "přítomnost",
       "mindfulness",
       "myšlenky"
+    ],
+    "schemas": [
+      "NEGPES",
+      "VULILL"
     ],
     "tier": "free",
     "sort_order": 153,
@@ -2118,6 +2622,9 @@
       "přijetí",
       "odolnost"
     ],
+    "schemas": [
+      "VULILL"
+    ],
     "tier": "free",
     "sort_order": 154,
     "added_at": "2026-09-11"
@@ -2131,6 +2638,10 @@
       "tělo",
       "hranice",
       "emoce"
+    ],
+    "schemas": [
+      "SUBJUG",
+      "SELFSAC"
     ],
     "tier": "free",
     "sort_order": 155,
@@ -2146,6 +2657,10 @@
       "minulost",
       "emoce"
     ],
+    "schemas": [
+      "MISAB",
+      "EMOINH"
+    ],
     "tier": "free",
     "sort_order": 156,
     "added_at": "2026-09-11"
@@ -2159,6 +2674,7 @@
       "přítomnost",
       "plné prožívání"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 157,
     "added_at": "2026-09-11"
@@ -2172,6 +2688,10 @@
       "samota",
       "přítomnost",
       "sebepoznání"
+    ],
+    "schemas": [
+      "INDISC",
+      "ABINST"
     ],
     "tier": "free",
     "sort_order": 158,
@@ -2187,6 +2707,10 @@
       "plné prožívání",
       "motivace"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "INDISC"
+    ],
     "tier": "free",
     "sort_order": 159,
     "added_at": "2026-09-11"
@@ -2201,6 +2725,10 @@
       "volný čas",
       "tělo"
     ],
+    "schemas": [
+      "USHYPER",
+      "SELFSAC"
+    ],
     "tier": "free",
     "sort_order": 160,
     "added_at": "2026-09-11"
@@ -2214,6 +2742,9 @@
       "tělo",
       "mindfulness",
       "emoce"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 161,
@@ -2230,6 +2761,11 @@
       "sebeláska",
       "přirozenost"
     ],
+    "schemas": [
+      "USHYPER",
+      "PUNIT",
+      "DEFSH"
+    ],
     "tier": "free",
     "sort_order": 162,
     "added_at": "2026-09-11"
@@ -2243,6 +2779,9 @@
       "přítomnost",
       "plné prožívání",
       "volný čas"
+    ],
+    "schemas": [
+      "USHYPER"
     ],
     "tier": "free",
     "sort_order": 163,
@@ -2258,6 +2797,7 @@
       "stáří",
       "tělo"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 164,
     "added_at": "2026-09-11"
@@ -2272,6 +2812,7 @@
       "tělo",
       "duševní pohoda"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 165,
     "added_at": "2026-09-11"
@@ -2286,6 +2827,7 @@
       "fyzické zdraví",
       "přirozenost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 166,
     "added_at": "2026-09-11"
@@ -2300,6 +2842,7 @@
       "mindfulness",
       "samota"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 167,
     "added_at": "2026-09-11"
@@ -2313,6 +2856,7 @@
       "dětství",
       "identita"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 168,
     "added_at": "2026-09-11"
@@ -2326,6 +2870,7 @@
       "dětství",
       "identita"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 169,
     "added_at": "2026-09-11"
@@ -2338,6 +2883,9 @@
     "tags": [
       "dětství",
       "minulost"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 170,
@@ -2353,6 +2901,7 @@
       "minulost",
       "identita"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 171,
     "added_at": "2026-09-11"
@@ -2366,6 +2915,7 @@
       "dětství",
       "změna"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 172,
     "added_at": "2026-09-11"
@@ -2380,6 +2930,7 @@
       "rodina",
       "vděčnost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 173,
     "added_at": "2026-09-11"
@@ -2394,6 +2945,10 @@
       "změna",
       "sebeláska"
     ],
+    "schemas": [
+      "EMODEP",
+      "NEGPES"
+    ],
     "tier": "free",
     "sort_order": 174,
     "added_at": "2026-09-11"
@@ -2406,6 +2961,9 @@
     "tags": [
       "dětství",
       "plné prožívání"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "tier": "free",
     "sort_order": 175,
@@ -2421,6 +2979,9 @@
       "moudrost",
       "sebepoznání"
     ],
+    "schemas": [
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 176,
     "added_at": "2026-09-11"
@@ -2434,6 +2995,10 @@
       "dětství",
       "volný čas",
       "plné prožívání"
+    ],
+    "schemas": [
+      "EMOINH",
+      "USHYPER"
     ],
     "tier": "free",
     "sort_order": 177,
@@ -2449,6 +3014,9 @@
       "dětství",
       "plné prožívání"
     ],
+    "schemas": [
+      "ENMUND"
+    ],
     "tier": "free",
     "sort_order": 178,
     "added_at": "2026-09-11"
@@ -2463,6 +3031,7 @@
       "dětství",
       "odpovědnost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 179,
     "added_at": "2026-09-11"
@@ -2475,6 +3044,9 @@
     "tags": [
       "minulost",
       "dětství"
+    ],
+    "schemas": [
+      "MISAB"
     ],
     "tier": "free",
     "sort_order": 180,
@@ -2489,6 +3061,7 @@
       "minulost",
       "přijetí"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 181,
     "added_at": "2026-09-11"
@@ -2502,6 +3075,9 @@
       "rodina",
       "svoboda",
       "hranice"
+    ],
+    "schemas": [
+      "ENMUND"
     ],
     "tier": "free",
     "sort_order": 182,
@@ -2517,6 +3093,9 @@
       "rodina",
       "odolnost"
     ],
+    "schemas": [
+      "EMODEP"
+    ],
     "tier": "free",
     "sort_order": 183,
     "added_at": "2026-09-11"
@@ -2531,6 +3110,10 @@
       "dětství",
       "svoboda"
     ],
+    "schemas": [
+      "ENMUND",
+      "ABINST"
+    ],
     "tier": "free",
     "sort_order": 184,
     "added_at": "2026-09-11"
@@ -2543,6 +3126,9 @@
     "tags": [
       "rodina",
       "dětství"
+    ],
+    "schemas": [
+      "ENMUND"
     ],
     "tier": "free",
     "sort_order": 185,
@@ -2557,6 +3143,7 @@
       "dětství",
       "minulost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 186,
     "added_at": "2026-09-11"
@@ -2571,6 +3158,7 @@
       "stáří",
       "minulost"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 187,
     "added_at": "2026-09-11"
@@ -2583,6 +3171,9 @@
     "tags": [
       "svoboda",
       "odpovědnost"
+    ],
+    "schemas": [
+      "DEPINC"
     ],
     "tier": "free",
     "sort_order": 188,
@@ -2598,6 +3189,11 @@
       "odpovědnost",
       "minulost"
     ],
+    "schemas": [
+      "UNFAIR",
+      "SUBJUG",
+      "MISAB"
+    ],
     "tier": "free",
     "sort_order": 189,
     "added_at": "2026-09-11"
@@ -2611,6 +3207,10 @@
       "svoboda",
       "odolnost",
       "přijetí"
+    ],
+    "schemas": [
+      "SUBJUG",
+      "UNFAIR"
     ],
     "tier": "free",
     "sort_order": 190,
@@ -2627,6 +3227,10 @@
       "mindfulness",
       "emoce"
     ],
+    "schemas": [
+      "INDISC",
+      "PUNIT"
+    ],
     "tier": "free",
     "sort_order": 191,
     "added_at": "2026-09-11"
@@ -2641,6 +3245,10 @@
       "strach",
       "rozhodování"
     ],
+    "schemas": [
+      "VULILL",
+      "DEPINC"
+    ],
     "tier": "free",
     "sort_order": 192,
     "added_at": "2026-09-11"
@@ -2654,6 +3262,7 @@
       "svoboda",
       "růst"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 193,
     "added_at": "2026-09-11"
@@ -2668,6 +3277,9 @@
       "odpovědnost",
       "strach"
     ],
+    "schemas": [
+      "DEPINC"
+    ],
     "tier": "free",
     "sort_order": 194,
     "added_at": "2026-09-11"
@@ -2680,6 +3292,9 @@
     "tags": [
       "svoboda",
       "odpovědnost"
+    ],
+    "schemas": [
+      "DEPINC"
     ],
     "tier": "free",
     "sort_order": 195,
@@ -2695,6 +3310,9 @@
       "samostatnost",
       "sebepoznání"
     ],
+    "schemas": [
+      "INDISC"
+    ],
     "tier": "free",
     "sort_order": 196,
     "added_at": "2026-09-11"
@@ -2706,6 +3324,9 @@
     "year": "1762",
     "tags": [
       "svoboda"
+    ],
+    "schemas": [
+      "SUBJUG"
     ],
     "tier": "free",
     "sort_order": 197,
@@ -2721,6 +3342,10 @@
       "identita",
       "svoboda"
     ],
+    "schemas": [
+      "FAIL",
+      "DEPINC"
+    ],
     "tier": "free",
     "sort_order": 198,
     "added_at": "2026-09-11"
@@ -2735,6 +3360,10 @@
       "svoboda",
       "odvaha"
     ],
+    "schemas": [
+      "ISOLAL",
+      "SUBJUG"
+    ],
     "tier": "free",
     "sort_order": 199,
     "added_at": "2026-09-11"
@@ -2746,6 +3375,9 @@
     "year": "1998",
     "tags": [
       "rozhodování"
+    ],
+    "schemas": [
+      "DEPINC"
     ],
     "tier": "free",
     "sort_order": 200,
@@ -2761,6 +3393,7 @@
       "změna",
       "hranice"
     ],
+    "schemas": [],
     "tier": "free",
     "sort_order": 201,
     "added_at": "2026-09-11"
@@ -2774,6 +3407,10 @@
       "svoboda",
       "úspěch",
       "autenticita"
+    ],
+    "schemas": [
+      "USHYPER",
+      "APPREC"
     ],
     "tier": "free",
     "sort_order": 202,

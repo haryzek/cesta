@@ -7,6 +7,10 @@
       "autenticita",
       "sebepoznání"
     ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 1,
@@ -20,6 +24,10 @@
       "přijetí",
       "sebeláska",
       "sebevědomí"
+    ],
+    "schemas": [
+      "DEFSH",
+      "USHYPER"
     ],
     "need": "identita",
     "tier": "free",
@@ -35,6 +43,10 @@
       "uznání",
       "nezávislost"
     ],
+    "schemas": [
+      "APPREC",
+      "DEFSH"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 3,
@@ -47,6 +59,11 @@
       "identita",
       "sebeláska",
       "přijetí"
+    ],
+    "schemas": [
+      "PUNIT",
+      "DEFSH",
+      "USHYPER"
     ],
     "need": "identita",
     "tier": "free",
@@ -61,6 +78,10 @@
       "sebeláska",
       "hranice",
       "přijetí"
+    ],
+    "schemas": [
+      "USHYPER",
+      "PUNIT"
     ],
     "need": "identita",
     "tier": "free",
@@ -77,6 +98,11 @@
       "sebevědomí",
       "uznání"
     ],
+    "schemas": [
+      "FAIL",
+      "DEFSH",
+      "USHYPER"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 6,
@@ -89,6 +115,10 @@
       "identita",
       "sebevědomí",
       "uznání"
+    ],
+    "schemas": [
+      "DEFSH",
+      "APPREC"
     ],
     "need": "vyznam",
     "tier": "free",
@@ -104,6 +134,10 @@
       "přijetí",
       "sebevědomí"
     ],
+    "schemas": [
+      "DEFSH",
+      "FAIL"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 8,
@@ -118,6 +152,11 @@
       "motivace",
       "sebepoznání"
     ],
+    "schemas": [
+      "APPREC",
+      "USHYPER",
+      "FAIL"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 9,
@@ -130,6 +169,10 @@
       "identita",
       "sebepoznání",
       "autenticita"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "EMOINH"
     ],
     "need": "identita",
     "tier": "free",
@@ -146,6 +189,11 @@
       "hodnoty",
       "sebevědomí"
     ],
+    "schemas": [
+      "DEFSH",
+      "USHYPER",
+      "APPREC"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 11,
@@ -159,6 +207,10 @@
       "sebeláska",
       "přijetí"
     ],
+    "schemas": [
+      "PUNIT",
+      "USHYPER"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 12,
@@ -171,6 +223,10 @@
       "identita",
       "sebevědomí",
       "odvaha"
+    ],
+    "schemas": [
+      "FAIL",
+      "DEPINC"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -186,6 +242,10 @@
       "sebeláska",
       "sebepoznání"
     ],
+    "schemas": [
+      "DEFSH",
+      "PUNIT"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 14,
@@ -197,6 +257,9 @@
     "tags": [
       "identita",
       "sebepoznání"
+    ],
+    "schemas": [
+      "LACKCOH"
     ],
     "need": "identita",
     "tier": "free",
@@ -210,6 +273,9 @@
       "identita",
       "sebepoznání",
       "růst"
+    ],
+    "schemas": [
+      "LACKCOH"
     ],
     "need": "identita",
     "tier": "free",
@@ -225,6 +291,10 @@
       "přijetí",
       "autenticita"
     ],
+    "schemas": [
+      "DEFSH",
+      "EMOINH"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 17,
@@ -237,6 +307,7 @@
       "identita",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "identita",
     "tier": "free",
     "sort_order": 18,
@@ -249,6 +320,10 @@
       "identita",
       "růst",
       "sebepoznání"
+    ],
+    "schemas": [
+      "DEFSH",
+      "FAIL"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -264,6 +339,11 @@
       "autenticita",
       "růst"
     ],
+    "schemas": [
+      "EMOINH",
+      "LACKCOH",
+      "SUBJUG"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 20,
@@ -277,6 +357,7 @@
       "štěstí",
       "hodnoty"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 21,
@@ -289,6 +370,7 @@
       "štěstí",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 22,
@@ -302,6 +384,7 @@
       "hodnoty",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 23,
@@ -315,6 +398,7 @@
       "hodnoty",
       "volný čas"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 24,
@@ -328,6 +412,9 @@
       "plné prožívání",
       "volný čas"
     ],
+    "schemas": [
+      "EMOINH"
+    ],
     "need": "zivost",
     "tier": "free",
     "sort_order": 25,
@@ -340,6 +427,7 @@
       "štěstí",
       "vztahy"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 26,
@@ -352,6 +440,9 @@
       "štěstí",
       "odolnost",
       "sebepoznání"
+    ],
+    "schemas": [
+      "NEGPES"
     ],
     "need": "telo",
     "tier": "free",
@@ -366,6 +457,9 @@
       "přítomnost",
       "plné prožívání"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "need": "zivost",
     "tier": "free",
     "sort_order": 28,
@@ -379,6 +473,9 @@
       "smysl života",
       "hodnoty"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 29,
@@ -391,6 +488,10 @@
       "štěstí",
       "motivace"
     ],
+    "schemas": [
+      "NEGPES",
+      "LACKMEAN"
+    ],
     "need": "nadeje",
     "tier": "free",
     "sort_order": 30,
@@ -402,6 +503,9 @@
     "tags": [
       "štěstí",
       "vztahy"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "need": "zivost",
     "tier": "free",
@@ -416,6 +520,7 @@
       "minulost",
       "plné prožívání"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 32,
@@ -428,6 +533,9 @@
       "vděčnost",
       "štěstí",
       "přítomnost"
+    ],
+    "schemas": [
+      "NEGPES"
     ],
     "need": "zivost",
     "tier": "free",
@@ -442,6 +550,7 @@
       "štěstí",
       "přítomnost"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 34,
@@ -455,6 +564,7 @@
       "minulost",
       "plné prožívání"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 35,
@@ -467,6 +577,10 @@
       "štěstí",
       "vděčnost",
       "fyzické zdraví"
+    ],
+    "schemas": [
+      "VULILL",
+      "NEGPES"
     ],
     "need": "telo",
     "tier": "free",
@@ -481,6 +595,10 @@
       "volný čas",
       "samostatnost"
     ],
+    "schemas": [
+      "ENMUND",
+      "DEPINC"
+    ],
     "need": "zivost",
     "tier": "free",
     "sort_order": 37,
@@ -494,6 +612,7 @@
       "štěstí",
       "růst"
     ],
+    "schemas": [],
     "need": "poznani",
     "tier": "free",
     "sort_order": 38,
@@ -507,6 +626,9 @@
       "štěstí",
       "vztahy",
       "přínos"
+    ],
+    "schemas": [
+      "EMODEP"
     ],
     "need": "laska",
     "tier": "free",
@@ -522,6 +644,10 @@
       "vztahy",
       "sounáležitost"
     ],
+    "schemas": [
+      "EMODEP",
+      "ISOLAL"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 40,
@@ -535,6 +661,10 @@
       "hodnoty",
       "sounáležitost"
     ],
+    "schemas": [
+      "ISOLAL",
+      "EMODEP"
+    ],
     "need": "sounalezitost",
     "tier": "free",
     "sort_order": 41,
@@ -546,6 +676,9 @@
     "tags": [
       "vztahy",
       "láska"
+    ],
+    "schemas": [
+      "EMODEP"
     ],
     "need": "laska",
     "tier": "free",
@@ -560,6 +693,10 @@
       "sounáležitost",
       "samota"
     ],
+    "schemas": [
+      "EMODEP",
+      "ISOLAL"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 43,
@@ -572,6 +709,10 @@
       "vztahy",
       "komunikace",
       "odvaha"
+    ],
+    "schemas": [
+      "EMOINH",
+      "ABINST"
     ],
     "need": "laska",
     "tier": "free",
@@ -587,6 +728,10 @@
       "autenticita",
       "smutek"
     ],
+    "schemas": [
+      "EMOINH",
+      "EMODEP"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 45,
@@ -598,6 +743,10 @@
     "tags": [
       "vztahy",
       "bezpečí"
+    ],
+    "schemas": [
+      "MISAB",
+      "ABINST"
     ],
     "need": "laska",
     "tier": "free",
@@ -613,6 +762,10 @@
       "komunikace",
       "vina"
     ],
+    "schemas": [
+      "PUNIT",
+      "ENTGRAND"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 47,
@@ -625,6 +778,11 @@
       "vztahy",
       "láska",
       "hodnoty"
+    ],
+    "schemas": [
+      "EMODEP",
+      "MISAB",
+      "ENMUND"
     ],
     "need": "laska",
     "tier": "free",
@@ -639,6 +797,11 @@
       "láska",
       "přijetí"
     ],
+    "schemas": [
+      "EMODEP",
+      "DEFSH",
+      "ABINST"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 49,
@@ -652,6 +815,7 @@
       "láska",
       "moudrost"
     ],
+    "schemas": [],
     "need": "laska",
     "tier": "free",
     "sort_order": 50,
@@ -665,6 +829,10 @@
       "láska",
       "hodnoty"
     ],
+    "schemas": [
+      "ABINST",
+      "MISAB"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 51,
@@ -676,6 +844,9 @@
     "tags": [
       "vztahy",
       "láska"
+    ],
+    "schemas": [
+      "EMODEP"
     ],
     "need": "laska",
     "tier": "free",
@@ -690,6 +861,11 @@
       "autenticita",
       "komunikace"
     ],
+    "schemas": [
+      "DEFSH",
+      "ISOLAL",
+      "EMOINH"
+    ],
     "need": "sounalezitost",
     "tier": "free",
     "sort_order": 53,
@@ -702,6 +878,11 @@
       "vztahy",
       "autenticita",
       "bezpečí"
+    ],
+    "schemas": [
+      "ISOLAL",
+      "DEFSH",
+      "SUBJUG"
     ],
     "need": "identita",
     "tier": "free",
@@ -716,6 +897,11 @@
       "autenticita",
       "hranice"
     ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC",
+      "ISOLAL"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 55,
@@ -728,6 +914,9 @@
       "vztahy",
       "ztráta",
       "láska"
+    ],
+    "schemas": [
+      "ABINST"
     ],
     "need": "smysl",
     "tier": "free",
@@ -742,6 +931,11 @@
       "vztahy",
       "přijetí"
     ],
+    "schemas": [
+      "EMODEP",
+      "UNFAIR",
+      "MISAB"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 57,
@@ -754,6 +948,10 @@
       "vztahy",
       "přijetí",
       "vina"
+    ],
+    "schemas": [
+      "PUNIT",
+      "DEFSH"
     ],
     "need": "laska",
     "tier": "free",
@@ -768,6 +966,7 @@
       "láska",
       "uznání"
     ],
+    "schemas": [],
     "need": "laska",
     "tier": "free",
     "sort_order": 59,
@@ -779,6 +978,11 @@
     "tags": [
       "vztahy",
       "bezpečí"
+    ],
+    "schemas": [
+      "ABINST",
+      "MISAB",
+      "EMODEP"
     ],
     "need": "bezpeci",
     "tier": "free",
@@ -793,6 +997,10 @@
       "strach",
       "změna"
     ],
+    "schemas": [
+      "FAIL",
+      "USHYPER"
+    ],
     "need": "kompetence",
     "tier": "free",
     "sort_order": 61,
@@ -805,6 +1013,10 @@
       "odvaha",
       "změna",
       "motivace"
+    ],
+    "schemas": [
+      "INDISC",
+      "FAIL"
     ],
     "need": "rust",
     "tier": "free",
@@ -820,6 +1032,7 @@
       "motivace",
       "svoboda"
     ],
+    "schemas": [],
     "need": "rust",
     "tier": "free",
     "sort_order": 63,
@@ -832,6 +1045,9 @@
       "odvaha",
       "růst",
       "motivace"
+    ],
+    "schemas": [
+      "FAIL"
     ],
     "need": "rust",
     "tier": "free",
@@ -846,6 +1062,10 @@
       "změna",
       "motivace"
     ],
+    "schemas": [
+      "FAIL",
+      "INDISC"
+    ],
     "need": "rust",
     "tier": "free",
     "sort_order": 65,
@@ -858,6 +1078,10 @@
       "odvaha",
       "strach",
       "svoboda"
+    ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
     ],
     "need": "bezpeci",
     "tier": "free",
@@ -872,6 +1096,10 @@
       "myšlenky",
       "odvaha"
     ],
+    "schemas": [
+      "VULILL",
+      "NEGPES"
+    ],
     "need": "bezpeci",
     "tier": "free",
     "sort_order": 67,
@@ -884,6 +1112,10 @@
       "strach",
       "myšlenky",
       "odolnost"
+    ],
+    "schemas": [
+      "VULILL",
+      "NEGPES"
     ],
     "need": "bezpeci",
     "tier": "free",
@@ -899,6 +1131,11 @@
       "autenticita",
       "uznání"
     ],
+    "schemas": [
+      "APPREC",
+      "SUBJUG",
+      "DEFSH"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 69,
@@ -911,6 +1148,9 @@
       "odvaha",
       "strach",
       "úspěch"
+    ],
+    "schemas": [
+      "FAIL"
     ],
     "need": "rust",
     "tier": "free",
@@ -926,6 +1166,11 @@
       "růst",
       "úspěch"
     ],
+    "schemas": [
+      "FAIL",
+      "USHYPER",
+      "PUNIT"
+    ],
     "need": "kompetence",
     "tier": "free",
     "sort_order": 71,
@@ -938,6 +1183,11 @@
       "odvaha",
       "hranice",
       "komunikace"
+    ],
+    "schemas": [
+      "DEFSH",
+      "ABINST",
+      "FAIL"
     ],
     "need": "bezpeci",
     "tier": "free",
@@ -952,6 +1202,10 @@
       "myšlenky",
       "motivace"
     ],
+    "schemas": [
+      "NEGPES",
+      "VULILL"
+    ],
     "need": "nadeje",
     "tier": "free",
     "sort_order": 73,
@@ -963,6 +1217,10 @@
     "tags": [
       "odvaha",
       "sebevědomí"
+    ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -977,6 +1235,10 @@
       "strach",
       "růst"
     ],
+    "schemas": [
+      "FAIL",
+      "DEPINC"
+    ],
     "need": "kompetence",
     "tier": "free",
     "sort_order": 75,
@@ -989,6 +1251,9 @@
       "smrt",
       "smysl života",
       "přítomnost"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1003,6 +1268,10 @@
       "smysl života",
       "hodnoty"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "EMOINH"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 77,
@@ -1016,6 +1285,9 @@
       "změna",
       "hodnoty"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 78,
@@ -1028,6 +1300,9 @@
       "smrt",
       "smysl života",
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1043,6 +1318,11 @@
       "svoboda",
       "hodnoty"
     ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC",
+      "ENMUND"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 80,
@@ -1057,6 +1337,9 @@
       "přítomnost",
       "láska"
     ],
+    "schemas": [
+      "ABINST"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 81,
@@ -1069,6 +1352,10 @@
       "přijetí",
       "myšlenky",
       "moudrost"
+    ],
+    "schemas": [
+      "NEGPES",
+      "VULILL"
     ],
     "need": "telo",
     "tier": "free",
@@ -1083,6 +1370,10 @@
       "hodnoty",
       "smysl života"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "APPREC"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 83,
@@ -1095,6 +1386,10 @@
       "smrt",
       "hodnoty",
       "rozhodování"
+    ],
+    "schemas": [
+      "LACKMEAN",
+      "SUBJUG"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1109,6 +1404,9 @@
       "motivace",
       "změna"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 85,
@@ -1122,6 +1420,9 @@
       "motivace",
       "změna"
     ],
+    "schemas": [
+      "INDISC"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 86,
@@ -1134,6 +1435,9 @@
       "smrt",
       "přijetí",
       "smysl života"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1149,6 +1453,9 @@
       "plné prožívání",
       "autenticita"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "need": "zivost",
     "tier": "free",
     "sort_order": 88,
@@ -1160,6 +1467,11 @@
     "tags": [
       "smrt",
       "autenticita"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG",
+      "DEFSH"
     ],
     "need": "identita",
     "tier": "free",
@@ -1173,6 +1485,9 @@
       "smrt",
       "moudrost",
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1188,6 +1503,11 @@
       "smysl života",
       "vztahy"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "DEFSH",
+      "ISOLAL"
+    ],
     "need": "prinos",
     "tier": "free",
     "sort_order": 91,
@@ -1201,6 +1521,10 @@
       "vztahy",
       "komunikace",
       "rodina"
+    ],
+    "schemas": [
+      "EMOINH",
+      "ABINST"
     ],
     "need": "laska",
     "tier": "free",
@@ -1216,6 +1540,9 @@
       "vztahy",
       "smrt"
     ],
+    "schemas": [
+      "ABINST"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 93,
@@ -1230,6 +1557,7 @@
       "plné prožívání",
       "štěstí"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 94,
@@ -1240,6 +1568,10 @@
     "text": "Jaké hodnoty a zásady mě v životě vedou?",
     "tags": [
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN",
+      "LACKCOH"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1252,6 +1584,9 @@
     "tags": [
       "smysl života",
       "hodnoty"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1266,6 +1601,10 @@
       "odvaha",
       "autenticita"
     ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 97,
@@ -1278,6 +1617,9 @@
       "hodnoty",
       "změna",
       "myšlenky"
+    ],
+    "schemas": [
+      "LACKCOH"
     ],
     "need": "rust",
     "tier": "free",
@@ -1292,6 +1634,11 @@
       "hodnoty",
       "autenticita"
     ],
+    "schemas": [
+      "LACKCOH",
+      "SELFSAC",
+      "ENMUND"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 99,
@@ -1303,6 +1650,11 @@
     "tags": [
       "úspěch",
       "hodnoty"
+    ],
+    "schemas": [
+      "USHYPER",
+      "APPREC",
+      "FAIL"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -1317,6 +1669,10 @@
       "hodnoty",
       "identita"
     ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 101,
@@ -1330,6 +1686,10 @@
       "hodnoty",
       "sebevědomí"
     ],
+    "schemas": [
+      "DEFSH",
+      "FAIL"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 102,
@@ -1341,6 +1701,9 @@
     "tags": [
       "hodnoty",
       "moudrost"
+    ],
+    "schemas": [
+      "UNFAIR"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1355,6 +1718,10 @@
       "odolnost",
       "sebepoznání"
     ],
+    "schemas": [
+      "EMODEP",
+      "ISOLAL"
+    ],
     "need": "bezpeci",
     "tier": "free",
     "sort_order": 104,
@@ -1367,6 +1734,7 @@
       "hodnoty",
       "přínos"
     ],
+    "schemas": [],
     "need": "prinos",
     "tier": "free",
     "sort_order": 105,
@@ -1378,6 +1746,9 @@
     "tags": [
       "hodnoty",
       "sebepoznání"
+    ],
+    "schemas": [
+      "APPREC"
     ],
     "need": "identita",
     "tier": "free",
@@ -1392,6 +1763,9 @@
       "odpovědnost",
       "láska"
     ],
+    "schemas": [
+      "SELFSAC"
+    ],
     "need": "prinos",
     "tier": "free",
     "sort_order": 107,
@@ -1404,6 +1778,10 @@
       "smysl života",
       "hodnoty",
       "přínos"
+    ],
+    "schemas": [
+      "LACKMEAN",
+      "APPREC"
     ],
     "need": "rust",
     "tier": "free",
@@ -1418,6 +1796,10 @@
       "autenticita",
       "volný čas"
     ],
+    "schemas": [
+      "INDISC",
+      "LACKMEAN"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 109,
@@ -1429,6 +1811,9 @@
     "tags": [
       "smysl života",
       "tvoření"
+    ],
+    "schemas": [
+      "LACKMEAN"
     ],
     "need": "smysl",
     "tier": "free",
@@ -1444,6 +1829,10 @@
       "štěstí",
       "přítomnost"
     ],
+    "schemas": [
+      "LACKMEAN",
+      "USHYPER"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 111,
@@ -1456,6 +1845,11 @@
       "identita",
       "autenticita",
       "rodina"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG",
+      "ENMUND"
     ],
     "need": "identita",
     "tier": "free",
@@ -1470,6 +1864,10 @@
       "sebepoznání",
       "odvaha"
     ],
+    "schemas": [
+      "DEFSH",
+      "LACKCOH"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 113,
@@ -1482,6 +1880,10 @@
       "změna",
       "přijetí",
       "duševní pohoda"
+    ],
+    "schemas": [
+      "USHYPER",
+      "SELFSAC"
     ],
     "need": "telo",
     "tier": "free",
@@ -1496,6 +1898,10 @@
       "odvaha",
       "růst"
     ],
+    "schemas": [
+      "VULILL",
+      "FAIL"
+    ],
     "need": "zmena",
     "tier": "free",
     "sort_order": 115,
@@ -1509,6 +1915,10 @@
       "motivace",
       "růst"
     ],
+    "schemas": [
+      "INDISC",
+      "NEGPES"
+    ],
     "need": "zmena",
     "tier": "free",
     "sort_order": 116,
@@ -1521,6 +1931,10 @@
       "růst",
       "změna",
       "sebepoznání"
+    ],
+    "schemas": [
+      "FAIL",
+      "LACKCOH"
     ],
     "need": "rust",
     "tier": "free",
@@ -1536,6 +1950,9 @@
       "smysl života",
       "růst"
     ],
+    "schemas": [
+      "LACKMEAN"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 118,
@@ -1550,6 +1967,7 @@
       "změna",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "rust",
     "tier": "free",
     "sort_order": 119,
@@ -1564,6 +1982,7 @@
       "hodnoty",
       "růst"
     ],
+    "schemas": [],
     "need": "zmena",
     "tier": "free",
     "sort_order": 120,
@@ -1576,6 +1995,10 @@
       "změna",
       "odvaha",
       "růst"
+    ],
+    "schemas": [
+      "VULILL",
+      "DEPINC"
     ],
     "need": "zmena",
     "tier": "free",
@@ -1591,6 +2014,7 @@
       "moudrost",
       "odolnost"
     ],
+    "schemas": [],
     "need": "poznani",
     "tier": "free",
     "sort_order": 122,
@@ -1605,6 +2029,10 @@
       "motivace",
       "odvaha"
     ],
+    "schemas": [
+      "FAIL",
+      "INDISC"
+    ],
     "need": "rust",
     "tier": "free",
     "sort_order": 123,
@@ -1617,6 +2045,9 @@
       "změna",
       "přijetí",
       "sebepoznání"
+    ],
+    "schemas": [
+      "VULILL"
     ],
     "need": "zmena",
     "tier": "free",
@@ -1632,6 +2063,10 @@
       "růst",
       "myšlenky"
     ],
+    "schemas": [
+      "FAIL",
+      "USHYPER"
+    ],
     "need": "kompetence",
     "tier": "free",
     "sort_order": 125,
@@ -1645,6 +2080,11 @@
       "přijetí",
       "myšlenky",
       "vina"
+    ],
+    "schemas": [
+      "PUNIT",
+      "DEFSH",
+      "USHYPER"
     ],
     "need": "identita",
     "tier": "free",
@@ -1660,6 +2100,10 @@
       "hodnoty",
       "úspěch"
     ],
+    "schemas": [
+      "USHYPER",
+      "FAIL"
+    ],
     "need": "smysl",
     "tier": "free",
     "sort_order": 127,
@@ -1673,6 +2117,9 @@
       "minulost",
       "moudrost",
       "sebepoznání"
+    ],
+    "schemas": [
+      "DEFSH"
     ],
     "need": "identita",
     "tier": "free",
@@ -1688,6 +2135,11 @@
       "přijetí",
       "moudrost"
     ],
+    "schemas": [
+      "FAIL",
+      "PUNIT",
+      "NEGPES"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 129,
@@ -1702,6 +2154,11 @@
       "myšlenky",
       "sebevědomí"
     ],
+    "schemas": [
+      "SUBJUG",
+      "USHYPER",
+      "EMOINH"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 130,
@@ -1714,6 +2171,9 @@
       "změna",
       "motivace",
       "návyky"
+    ],
+    "schemas": [
+      "INDISC"
     ],
     "need": "rust",
     "tier": "free",
@@ -1728,6 +2188,11 @@
       "odvaha",
       "svoboda"
     ],
+    "schemas": [
+      "SUBJUG",
+      "EMOINH",
+      "VULILL"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 132,
@@ -1741,6 +2206,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "schemas": [],
     "need": "telo",
     "tier": "free",
     "sort_order": 133,
@@ -1753,6 +2219,9 @@
       "tělo",
       "sebepoznání",
       "fyzické zdraví"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "need": "telo",
     "tier": "free",
@@ -1767,6 +2236,10 @@
       "bezpečí",
       "přítomnost"
     ],
+    "schemas": [
+      "VULILL",
+      "MISAB"
+    ],
     "need": "bezpeci",
     "tier": "free",
     "sort_order": 135,
@@ -1779,6 +2252,9 @@
       "tělo",
       "duševní pohoda",
       "volný čas"
+    ],
+    "schemas": [
+      "USHYPER"
     ],
     "need": "telo",
     "tier": "free",
@@ -1793,6 +2269,11 @@
       "fyzické zdraví",
       "sebepoznání"
     ],
+    "schemas": [
+      "EMOINH",
+      "EMODEP",
+      "SELFSAC"
+    ],
     "need": "telo",
     "tier": "free",
     "sort_order": 137,
@@ -1805,6 +2286,10 @@
       "tělo",
       "sebepoznání",
       "plné prožívání"
+    ],
+    "schemas": [
+      "EMOINH",
+      "USHYPER"
     ],
     "need": "telo",
     "tier": "free",
@@ -1820,6 +2305,10 @@
       "fyzické zdraví",
       "přijetí"
     ],
+    "schemas": [
+      "VULILL",
+      "DEFSH"
+    ],
     "need": "telo",
     "tier": "free",
     "sort_order": 139,
@@ -1832,6 +2321,10 @@
       "tělo",
       "přítomnost",
       "duševní pohoda"
+    ],
+    "schemas": [
+      "USHYPER",
+      "EMOINH"
     ],
     "need": "telo",
     "tier": "free",
@@ -1847,6 +2340,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "schemas": [],
     "need": "telo",
     "tier": "free",
     "sort_order": 141,
@@ -1860,6 +2354,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "schemas": [],
     "need": "telo",
     "tier": "free",
     "sort_order": 142,
@@ -1873,6 +2368,7 @@
       "mindfulness",
       "tělo"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 143,
@@ -1886,6 +2382,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "schemas": [],
     "need": "telo",
     "tier": "free",
     "sort_order": 144,
@@ -1898,6 +2395,11 @@
       "tělo",
       "sebepoznání",
       "fyzické zdraví"
+    ],
+    "schemas": [
+      "SELFSAC",
+      "USHYPER",
+      "EMOINH"
     ],
     "need": "telo",
     "tier": "free",
@@ -1912,6 +2414,9 @@
       "mindfulness",
       "emoce"
     ],
+    "schemas": [
+      "EMOINH"
+    ],
     "need": "telo",
     "tier": "free",
     "sort_order": 146,
@@ -1924,6 +2429,9 @@
       "tělo",
       "přijetí",
       "sebeláska"
+    ],
+    "schemas": [
+      "DEFSH"
     ],
     "need": "telo",
     "tier": "free",
@@ -1938,6 +2446,9 @@
       "sebeláska",
       "přijetí"
     ],
+    "schemas": [
+      "DEFSH"
+    ],
     "need": "telo",
     "tier": "free",
     "sort_order": 148,
@@ -1950,6 +2461,9 @@
       "tělo",
       "emoce",
       "plné prožívání"
+    ],
+    "schemas": [
+      "EMOINH"
     ],
     "need": "zivost",
     "tier": "free",
@@ -1965,6 +2479,11 @@
       "přijetí",
       "sebeláska"
     ],
+    "schemas": [
+      "EMODEP",
+      "EMOINH",
+      "DEFSH"
+    ],
     "need": "laska",
     "tier": "free",
     "sort_order": 150,
@@ -1977,6 +2496,10 @@
       "plné prožívání",
       "přítomnost",
       "štěstí"
+    ],
+    "schemas": [
+      "EMOINH",
+      "LACKMEAN"
     ],
     "need": "zivost",
     "tier": "free",
@@ -1992,6 +2515,9 @@
       "přítomnost",
       "volný čas"
     ],
+    "schemas": [
+      "USHYPER"
+    ],
     "need": "zivost",
     "tier": "free",
     "sort_order": 152,
@@ -2006,6 +2532,7 @@
       "přítomnost",
       "mindfulness"
     ],
+    "schemas": [],
     "need": "telo",
     "tier": "free",
     "sort_order": 153,
@@ -2020,6 +2547,9 @@
       "mindfulness",
       "sebepoznání"
     ],
+    "schemas": [
+      "NEGPES"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 154,
@@ -2032,6 +2562,7 @@
       "dětství",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "domov",
     "tier": "free",
     "sort_order": 155,
@@ -2046,6 +2577,10 @@
       "bezpečí",
       "sebepoznání"
     ],
+    "schemas": [
+      "ISOLAL",
+      "EMODEP"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 156,
@@ -2058,6 +2593,10 @@
       "dětství",
       "bezpečí",
       "sebepoznání"
+    ],
+    "schemas": [
+      "EMODEP",
+      "ISOLAL"
     ],
     "need": "domov",
     "tier": "free",
@@ -2072,6 +2611,7 @@
       "volný čas",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "zivost",
     "tier": "free",
     "sort_order": 158,
@@ -2085,6 +2625,11 @@
       "uznání",
       "sebepoznání",
       "tvoření"
+    ],
+    "schemas": [
+      "EMODEP",
+      "FAIL",
+      "UNFAIR"
     ],
     "need": "vyznam",
     "tier": "free",
@@ -2100,6 +2645,11 @@
       "hodnoty",
       "svoboda"
     ],
+    "schemas": [
+      "SUBJUG",
+      "PUNIT",
+      "UNFAIR"
+    ],
     "need": "bezpeci",
     "tier": "free",
     "sort_order": 160,
@@ -2113,6 +2663,10 @@
       "rodina",
       "komunikace",
       "sebepoznání"
+    ],
+    "schemas": [
+      "EMOINH",
+      "DEFSH"
     ],
     "need": "svoboda",
     "tier": "free",
@@ -2128,6 +2682,10 @@
       "vztahy",
       "sebevědomí"
     ],
+    "schemas": [
+      "EMODEP",
+      "DEFSH"
+    ],
     "need": "vyznam",
     "tier": "free",
     "sort_order": 162,
@@ -2142,6 +2700,10 @@
       "sounáležitost",
       "identita"
     ],
+    "schemas": [
+      "ISOLAL",
+      "DEFSH"
+    ],
     "need": "sounalezitost",
     "tier": "free",
     "sort_order": 163,
@@ -2154,6 +2716,9 @@
       "dětství",
       "identita",
       "sebepoznání"
+    ],
+    "schemas": [
+      "DEFSH"
     ],
     "need": "identita",
     "tier": "free",
@@ -2169,6 +2734,9 @@
       "identita",
       "sebepoznání"
     ],
+    "schemas": [
+      "DEFSH"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 165,
@@ -2182,6 +2750,7 @@
       "identita",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "identita",
     "tier": "free",
     "sort_order": 166,
@@ -2194,6 +2763,11 @@
       "dětství",
       "sebeláska",
       "moudrost"
+    ],
+    "schemas": [
+      "EMODEP",
+      "DEFSH",
+      "ABINST"
     ],
     "need": "identita",
     "tier": "free",
@@ -2209,6 +2783,10 @@
       "bezpečí",
       "sebepoznání"
     ],
+    "schemas": [
+      "VULILL",
+      "ABINST"
+    ],
     "need": "bezpeci",
     "tier": "free",
     "sort_order": 168,
@@ -2223,6 +2801,9 @@
       "tvoření",
       "volný čas"
     ],
+    "schemas": [
+      "LACKCOH"
+    ],
     "need": "zivost",
     "tier": "free",
     "sort_order": 169,
@@ -2236,6 +2817,7 @@
       "minulost",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "identita",
     "tier": "free",
     "sort_order": 170,
@@ -2249,6 +2831,7 @@
       "sebepoznání",
       "motivace"
     ],
+    "schemas": [],
     "need": "rust",
     "tier": "free",
     "sort_order": 171,
@@ -2264,6 +2847,10 @@
       "myšlenky",
       "změna"
     ],
+    "schemas": [
+      "DEFSH",
+      "FAIL"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 172,
@@ -2277,6 +2864,10 @@
       "motivace",
       "tvoření",
       "volný čas"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "SUBJUG"
     ],
     "need": "zivost",
     "tier": "free",
@@ -2292,6 +2883,11 @@
       "identita",
       "sebepoznání"
     ],
+    "schemas": [
+      "SELFSAC",
+      "SUBJUG",
+      "ENMUND"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 174,
@@ -2304,6 +2900,10 @@
       "rozhodování",
       "odvaha",
       "svoboda"
+    ],
+    "schemas": [
+      "DEPINC",
+      "FAIL"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -2318,6 +2918,10 @@
       "rozhodování",
       "odpovědnost"
     ],
+    "schemas": [
+      "DEPINC",
+      "SUBJUG"
+    ],
     "need": "kompetence",
     "tier": "free",
     "sort_order": 176,
@@ -2330,6 +2934,9 @@
       "svoboda",
       "motivace",
       "odvaha"
+    ],
+    "schemas": [
+      "SUBJUG"
     ],
     "need": "svoboda",
     "tier": "free",
@@ -2345,6 +2952,11 @@
       "svoboda",
       "rodina"
     ],
+    "schemas": [
+      "SELFSAC",
+      "SUBJUG",
+      "ENMUND"
+    ],
     "need": "bezpeci",
     "tier": "free",
     "sort_order": 178,
@@ -2358,6 +2970,11 @@
       "autenticita",
       "odvaha",
       "nezávislost"
+    ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC",
+      "ENMUND"
     ],
     "need": "svoboda",
     "tier": "free",
@@ -2373,6 +2990,10 @@
       "myšlenky",
       "nezávislost"
     ],
+    "schemas": [
+      "SUBJUG",
+      "USHYPER"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 180,
@@ -2386,6 +3007,10 @@
       "odvaha",
       "samostatnost",
       "nezávislost"
+    ],
+    "schemas": [
+      "SUBJUG",
+      "DEPINC"
     ],
     "need": "svoboda",
     "tier": "free",
@@ -2401,6 +3026,10 @@
       "svoboda",
       "moudrost"
     ],
+    "schemas": [
+      "UNFAIR",
+      "PUNIT"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 182,
@@ -2414,6 +3043,10 @@
       "odpovědnost",
       "rozhodování",
       "bezmoc"
+    ],
+    "schemas": [
+      "SUBJUG",
+      "DEPINC"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -2429,6 +3062,11 @@
       "svoboda",
       "sebevědomí"
     ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC",
+      "ISOLAL"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 184,
@@ -2441,6 +3079,10 @@
       "odpovědnost",
       "svoboda",
       "rozhodování"
+    ],
+    "schemas": [
+      "ENTGRAND",
+      "DEPINC"
     ],
     "need": "kompetence",
     "tier": "free",
@@ -2456,6 +3098,11 @@
       "konflikty",
       "autenticita"
     ],
+    "schemas": [
+      "SUBJUG",
+      "APPREC",
+      "SELFSAC"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 186,
@@ -2469,6 +3116,7 @@
       "hodnoty",
       "sebepoznání"
     ],
+    "schemas": [],
     "need": "smysl",
     "tier": "free",
     "sort_order": 187,
@@ -2482,6 +3130,10 @@
       "minulost",
       "rozhodování",
       "přijetí"
+    ],
+    "schemas": [
+      "FAIL",
+      "NEGPES"
     ],
     "need": "identita",
     "tier": "free",
@@ -2497,6 +3149,10 @@
       "identita",
       "sebepoznání"
     ],
+    "schemas": [
+      "DEPINC",
+      "UNFAIR"
+    ],
     "need": "kompetence",
     "tier": "free",
     "sort_order": 189,
@@ -2509,6 +3165,9 @@
       "svoboda",
       "strach",
       "sebepoznání"
+    ],
+    "schemas": [
+      "DEPINC"
     ],
     "need": "svoboda",
     "tier": "free",
@@ -2523,6 +3182,10 @@
       "svoboda",
       "vztahy",
       "nezávislost"
+    ],
+    "schemas": [
+      "LACKCOH",
+      "ENMUND"
     ],
     "need": "identita",
     "tier": "free",
@@ -2539,6 +3202,10 @@
       "rozhodování",
       "identita"
     ],
+    "schemas": [
+      "SUBJUG",
+      "ENMUND"
+    ],
     "need": "svoboda",
     "tier": "free",
     "sort_order": 192,
@@ -2552,6 +3219,7 @@
       "sebeláska",
       "hranice"
     ],
+    "schemas": [],
     "need": "identita",
     "tier": "free",
     "sort_order": 193,
@@ -2564,6 +3232,9 @@
       "návyky",
       "fyzické zdraví",
       "rozhodování"
+    ],
+    "schemas": [
+      "INDISC"
     ],
     "need": "bezpeci",
     "tier": "free",
@@ -2579,6 +3250,11 @@
       "přijetí",
       "autenticita"
     ],
+    "schemas": [
+      "DEFSH",
+      "EMOINH",
+      "LACKCOH"
+    ],
     "need": "identita",
     "tier": "free",
     "sort_order": 195,
@@ -2591,6 +3267,10 @@
       "hodnoty",
       "autenticita",
       "odolnost"
+    ],
+    "schemas": [
+      "SUBJUG",
+      "INDISC"
     ],
     "need": "identita",
     "tier": "free",

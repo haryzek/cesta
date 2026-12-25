@@ -1720,6 +1720,10 @@
   "id": "dc_0320",
   "sort_order": 1,
   "added_at": "2026-12-24",
+  "schemas": [
+   "VULILL",
+   "MISAB"
+  ],
   "deck_id": "deck_0013",
   "name": "Bezpečné místo",
   "text": "Klid a opora, místo, kam se dá vracet",
@@ -1811,6 +1815,10 @@
   "id": "dc_0321",
   "sort_order": 2,
   "added_at": "2026-12-24",
+  "schemas": [
+   "NEGPES",
+   "USHYPER"
+  ],
   "deck_id": "deck_0013",
   "name": "Listy na potoce",
   "text": "Odstup od myšlenek, když se hlava nezastaví",
@@ -1875,6 +1883,7 @@
   "id": "dc_0331",
   "sort_order": 3,
   "added_at": "2026-12-24",
+  "schemas": [],
   "deck_id": "deck_0013",
   "name": "Louka",
   "text": "Odpočinek a jednoduchý pohled na to, jak ti dnes je",
@@ -1939,6 +1948,11 @@
   "id": "dc_0326",
   "sort_order": 4,
   "added_at": "2026-12-24",
+  "schemas": [
+   "VULILL",
+   "ABINST",
+   "APPREC"
+  ],
   "deck_id": "deck_0013",
   "name": "Hora v každém počasí",
   "text": "Pevnost a klid, když to venku i uvnitř řádí",
@@ -2004,6 +2018,11 @@
   "id": "dc_0324",
   "sort_order": 5,
   "added_at": "2026-12-24",
+  "schemas": [
+   "VULILL",
+   "DEPINC",
+   "ABINST"
+  ],
   "deck_id": "deck_0013",
   "name": "Strom s kořeny",
   "text": "Pevnost pod nohama, uzemnění, doplnění sil",
