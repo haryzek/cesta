@@ -8,9 +8,11 @@ Autor obsahu: Robert Řeřicha, psychoterapeut (psychodynamika, IFS, KBT), Praha
 
 ## Architektura
 
-Čistě frontendové řešení: HTML + CSS + JavaScript + JSON. Žádný backend, žádná serverová databáze. Veškerý obsah leží v JSON souborech. Uživatelská data (oblíbené, přečtené, profil pro doporučování) se ukládají do `localStorage` prohlížeče.
+Frontend: HTML + CSS + JavaScript + JSON. Verze na GitHub Pages nemá žádný backend; ostrá appka `app.stestinaproti.cz` má navíc malý server (Cloudflare) pro přihlášení, přístupy a předplatné. Veškerý obsah leží v JSON souborech. Uživatelská data (oblíbené, přečtené, profil pro doporučování) se ukládají do `localStorage` prohlížeče.
 
 ### Integrace do Mioweb
+
+*Původní způsob nasazení; při spuštění ostré appky se vložení do Miowebu ruší.*
 
 Aplikace běží uvnitř členské sekce webu postaveného na Mioweb (WordPress). Na členskou stránku se vloží HTML element, do kterého přijde kód aplikace. JavaScript v HTML elementu funguje bez omezení, pokud nezasahuje do funkcí Miowebu. Ověřeno v praxi na testovací stránce (duben 2026): JS, interakce, dynamické vykreslování, načítání externích JS knihoven z CDN, `localStorage` i načítání JSON z GitHub Pages fungují. Upload `.js`/`.json` přímo do Médií Miowebu je blokovaný serverem — proto hosting na GitHub Pages.
 
@@ -28,10 +30,10 @@ Repozitář je veřejný (vyžaduje to Pages) — u prototypových dat je to př
 
 Appka přidaná na plochu jede i bez signálu (hotel, letadlo, metro). Stará se o to service worker `sw.js` v kořeni:
 
-- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 22 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + katalog kurzu `course.json` a program `paths.json` pro V1; `VERSION` mc-v7). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
+- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 22 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + pro V1 `course.json`, `paths.json`, `decks.json` a `deck_cards.json`; `VERSION` mc-v8). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
 - **HTML a JSON: network-first se 4s timeoutem** (`NET_TIMEOUT`), při výpadku nebo timeoutu sáhne do cache. Online se appka chová jako dřív — push je po zavření a otevření hned vidět. Navigace bez cache spadne aspoň na `cesta.html`.
 - **Fonty (Google Fonts) a obrázky: cache-first**, na pozadí se obnoví.
-- **Verze:** konstanta `VERSION` (teď `mc-v2`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
+- **Verze:** konstanta `VERSION` (teď `mc-v8`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
 - **Registrace:** `initSW()` na konci `cesta.html`, jen přes https nebo localhost, `updateViaCache:"none"`. Uvnitř Miowebu registrace tiše selže (jiný origin) a appka jede jako dosud.
 
 ### Free a Premium
@@ -390,7 +392,7 @@ Druhá brána sekce Přerámování (viz „Sekce aplikace“). Dvě vrstvy: už
 }
 ```
 
-Zdroje: `local/data_wip/strachy_wip/kanon_strachu_pocity.json` (kanon, zdroj pravdy pro skupiny) + `brany_reframings.md` (situace, JSON objekty; zadání v `zadani_brany.md`), build `build_fears.py`. **44 vět v přerámováních nese `[ověřit]`** (čísla a tvrzení k ověření) — seznam v `overit.md` vedle zdrojů, před ostrým nasazením musí projít.
+Zdroje: `local/data_wip/strachy_wip/kanon_strachu_pocity.json` (kanon, zdroj pravdy pro skupiny) + `brany_reframings.md` (situace, JSON objekty; zadání v `zadani_brany.md`), build `build_fears.py`. Věty označené `[ověřit]` jsou vyčištěné na nulu (revize 12. 11. 2026).
 
 ### 13. Bolístky — `pains.json`
 
@@ -691,7 +693,7 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ### Balíčky karet (jen ostrá appka, od 21. 12. 2026)
 
-První široká dlaždice na úvodní stránce. Rozcestník má od 24. 12. 2026 sekce s nadpisy **Čtení** (Citlivosti, Citáty), **Otázky** (Základ, Vztahy, Já, Živost, Přesah, Všechny otázky, 36 otázek pro dva) a **Hry** (Emoce, Potřeby, Strachy, Schopnosti, Části); pilulky nahoře ukážou jen jednu sekci. Citáty a Všechny otázky vedou do svých sekcí. **Balíček otázek** je okno do `questions.json` podle pole `need`: srdíčka a viděné jsou společné se sekcí Otázky k zamyšlení, otázky jsou proložené podle potřeb (`spreadBy`), první karta je návod. **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál a „Co s tím?“ (pět jádrových pocitů z `cluster_ids`, vedou do Přerámování).
+První široká dlaždice na úvodní stránce. Rozcestník má od 24. 12. 2026 sekce s nadpisy **Čtení** (Citlivosti, Citáty), **Otázky** (Základ, Vztahy, Já, Živost, Přesah, Všechny otázky, 36 otázek pro dva) a **Hry** (Imaginace, Emoce, Potřeby, Strachy, Schopnosti, Části); pilulky nahoře ukážou jen jednu sekci. Citáty a Všechny otázky vedou do svých sekcí. **Balíček otázek** je okno do `questions.json` podle pole `need`: srdíčka a viděné jsou společné se sekcí Otázky k zamyšlení, otázky jsou proložené podle potřeb (`spreadBy`), první karta je návod. **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál a „Co s tím?“ (pět jádrových pocitů z `cluster_ids`, vedou do Přerámování).
 
 - `decks.json`: `id` (`deck_NNNN`), `name`, `perex`, `sort_order`, `added_at`, `tone`, `section` (`cteni` / `otazky` / `hry`), `intro` {`title`, `text[]`}, `n` (počet karet celkem). Balíček otázek navíc `source: "questions"`, `group`, `needs[]`, `icon`. Hra ze slovních karet má `kind: "words"`, `levels[3]` (počty karet Základ / Víc / Všechno); `closed: true` = ucelený balíček bez „Jen nové“ a bez pauz. Slovní karta v `deck_cards.json` nese `name`, `stars`, `above[]`, `below[]` (slova nad a pod hlavním shora dolů) a dopočítaný `text`, nemá `depth` ani `cluster_ids`. Balíček `kind: "pair"` (36 otázek) má u karet `set` (I–III) a u první karty další sady `part` {`title`, `text`}; `who` je značka na dlaždici. Balíček `kind: "imag"` (Imaginace) má u karet `mins`, `card` (krátká verze), volitelně `warn` a `full` {`mins`, `level`, `not`, `tips`, `script`, `questions`, `what`, `good`, `when`, `src`}.
 - `deck_cards.json`: `id` (`dc_NNNN`), `deck_id`, `sort_order`, `name`, `schemas`, `cluster_ids` (5), `text`, `quotes[2]`, `tier`, `added_at`, `depth` {…}. **Ve veřejném repu jsou jen karty zdarma**, zbytek jde do prémiového balíku.
@@ -845,12 +847,12 @@ Veškeré výpočty (interleaving, skórování, agregace profilu) jsou nad daty
 | Design systém (light/dark, Fraunces, tóny sekcí) | ✅ nasazený 17. 7. 2026, základ odladěný; tóny přerozdělené 12. 9. 2026 |
 | Vizuál — barvy | 🔄 z handoffu, čeká „overhaul do veselejší atmosféry" |
 | Vizuál — karty proudu | 🔄 funkční, čekají na design pass (písmo, plocha, tón) |
-| Triplet přerámování | ✅ kompletní 116/116 klastrů (5415 R / 3875 Q / 3747 A), přeřazený a učesaný 15.–16. 10., škrtání v appce |
-| Strachy, situace, bolístky | ✅ nasazené v datech i appce; 44× `[ověřit]`, škrtání hlášek na 15 čeká |
+| Triplet přerámování | ✅ kompletní 116/116 klastrů (5239 R / 3911 Q / 3740 A), appka ukazuje top 15 / 8 / 7 |
+| Strachy, situace, bolístky | ✅ nasazené v datech i appce, zrevidované Bobem 12. 11. 2026 |
 | Ostatní obsah (články 112, cvičení 71, oddíly 11, inspirace 202, otázky 196, krizovka 12, tělo 31) | ✅ nasazený; cvičení, oddíly, otázky a inspirace zrevidované Bobem 11/2026, články = kopie z blogu |
-| Ostrá appka V1 na `app.stestinaproti.cz` (přihlášení e-mailem a kódem, Kurz, Program Zklidnění úzkosti, předplatné, verze zdarma) | ✅ nasazená 12/2026 z téhož `cesta.html`, vše za `window.MC_LOGIN`; GitHub Pages beze změny. Popis v CLAUDE.md („Jediná verze appky“) |
-| Embed kompletní verze do Miowebu | 🔲 neověřeno (nově i výška proudu karet) |
-| Provizorní admin (škrtání v appce) | 🔲 na závěr před road tripem |
+| Ostrá appka V1 na `app.stestinaproti.cz` (přihlášení e-mailem a kódem, Kurz, Program Zklidnění úzkosti, Balíčky karet, předplatné, verze zdarma) | ✅ nasazená 12/2026 z téhož `cesta.html`, vše za `window.MC_LOGIN`; GitHub Pages beze změny. Popis v CLAUDE.md („Jediná verze appky“) |
+| Embed kompletní verze do Miowebu | ❌ při spuštění se ruší, nahrazuje ho `app.stestinaproti.cz` |
+| Provizorní admin (škrtání v appce) | ✅ nasazený 12. 9. 2026 |
 | Admin nástroj | 🔲 k přestavbě od základu (stávající je zastaralý) |
 
 ---

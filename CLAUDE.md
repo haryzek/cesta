@@ -8,7 +8,7 @@ Pracovní brífink pro práci na projektu **Moje cesta** v Claude Code. Čti toh
 
 Webová psychoterapeutická aplikace. Uživatel vybere jádrový pocit → dostane přerámování (a k tomu otázky a úkoly), může si je uložit do oblíbených. Vedle toho mikročlánky, cvičení, inspirace, podnětné otázky, psychosomatická encyklopedie tělesných příznaků a první pomoc v krizi.
 
-Čistě frontend: HTML + CSS + JS + JSON. Žádný backend. Uživatelská data v `localStorage`. Běží uvnitř HTML elementu na Mioweb (WordPress) členské stránce. JSON data jsou na GitHub Pages.
+Frontend: HTML + CSS + JS + JSON, uživatelská data v `localStorage`. **Dvě podoby z jednoho `cesta.html`:** GitHub Pages (všechen obsah kromě V1 sekcí, bez serveru) a ostrá appka `app.stestinaproti.cz` na Cloudflare (přihlášení, Kurz, Program, Balíčky, předplatné; server = vrátný v `local/app/`). Původní vložení do Miowebu se při spuštění ruší.
 
 - Repo: `https://github.com/haryzek/cesta` (username `haryzek`, repo `cesta`)
 - Pages: `https://haryzek.github.io/cesta/`
@@ -25,13 +25,13 @@ Projekt se jmenuje **Moje cesta**. Nikam nedávej žádný jiný název značky 
 
 ## Fáze — kde jsme (důležité pro to, jak pracovat)
 
-**Teď: prototyp.** Bob připravuje obsah jako seznamy lokálně (Excel → JSON, s pomocí AI). ID i `sort_order` se zatím řeší ručně / při konverzi. Admin se nepoužívá. Prototyp tahá data z GitHub Pages.
+**Teď (25. 12. 2026): V1 nasazená, před spuštěním.** Obsah je prakticky hotový; zbývají notifikace a badges, design overhaul, sdílení, čištění a spuštění. **Kde přesně jsme a co je další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`, čti ho na začátku spolu s nápadníkem.**
 
-**Ostrá aplikace (později):** ID i řazení pojede přes admin. Bob bude přidávat a řadit obsah tam, ne ručně v souborech.
+**Admin zatím neexistuje.** Obsah se připravuje lokálně (zdroje v `local/`, buildy do `data/`), ID i `sort_order` řeší buildy. Až admin bude, převezme ID i řazení.
 
 **Ostrá appka V1 už běží (od 12/2026)** na `app.stestinaproti.cz` z téhož `cesta.html` (přihlášení, Kurz, Program, předplatné, verze zdarma; build `local/app/build.sh`, vše za `window.MC_LOGIN`). Obsah se pořád připravuje jako v prototypu, admin neexistuje. Stav a další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`.
 
-Praktický důsledek: dokud jsme v prototypu, ID v JSONech zůstávají. Až se postaví admin, přejde se na režim „zdrojáky bez ID, admin je doplní". Neřeš to teď.
+Praktický důsledek: ID v JSONech zůstávají. Režim „zdrojáky bez ID, admin je doplní“ teď neřeš.
 
 ---
 
@@ -100,7 +100,7 @@ Praktický důsledek: dokud jsme v prototypu, ID v JSONech zůstávají. Až se 
 | **bolístky** (pains) | `local/data_wip/bolistky_wip/pains_src.json` (od 6. 11. 2026, dávky a Karolínka jsou historie) | `build_pains.py` + kopie do `data/` |
 | **kontakty** (`contacts.json`, od 26. 11. 2026) | `local/kontakty/kontakty.md` (Bobův `Krizové kontakty ČR.md` dověřený Claudem) | `python local/kontakty/build_contacts.py` (rovnou do `data/`, hlídá ⚠️ a centra bez telefonu) |
 | **katalog kurzu** (`course.json`, od 10. 12. 2026, V1) | `local/kurz/kurz_src.json` (soukromý; Vimeo ID a cesty k médiím jdou jen do soukromého manifestu v R2) | `python local/kurz/build_course.py` (bílá listina polí, rovnou do `data/`) + hlídač `local/tests/test_leak.js` na nulu |
-| **balíčky karet** (`decks.json`, `deck_cards.json`, od 21. 12. 2026, V1) | `local/data_wip/balicky_wip/<balíček>.json`, u otázek jen hlavičky v `otazky.json` (zdarma podle `tiers.json` `free_ids.deck_cards`) | `python local/data_wip/balicky_wip/build_decks.py` (do `data/` **jen karty zdarma**, plná verze do `balicky_wip/old/`, odtud ji bere `split_tiers.py`) |
+| **balíčky karet** (`decks.json`, `deck_cards.json`, od 21. 12. 2026, V1) | `local/data_wip/balicky_wip/<balíček>.json`, u otázek jen hlavičky v `otazky.json`, texty imaginací v `local/karty/imaginace/*.md` (zdarma podle `tiers.json` `free_ids.deck_cards`) | `python local/data_wip/balicky_wip/build_decks.py` (do `data/` **jen karty zdarma**, plná verze do `balicky_wip/old/`, odtud ji bere `split_tiers.py`) |
 | **skupiny štítků** (`tag_groups.json`, od 25. 11. 2026) | `local/data_wip/tagy.json` (sekce `skupiny`) | `python local/data_wip/build_tag_groups.py` (generuje `{tag: skupina}`) |
 | ostatní | `data/*.json` přímo | — |
 
@@ -211,7 +211,7 @@ Kdo má co:
 
 12. **Hlídáš ty, ne Bob (řekl si o to 11. 10. 2026).** Na začátku sezení `git fetch` + `git status -sb`: když je lokál pozadu (cloudové sessions z webu/mobilu pushují rovnou, takhle přibyly 4 commity 16. 9. 2026), řekni to a `git pull --ff-only` dřív, než se sáhne do kódu. Zbylé `claude/*` větve na remotu po cloudových sessions jsou po merge mrtvé, nabídni smazání. Před pushem ověř, že appka v headless testech jede — rozbitý push si mobil s appkou na ploše stáhne a service worker ho pak drží i offline. Při změně `sw.js` bumpni `VERSION`, při novém JSONu v `data/` doplň `DATA_FILES` (viz „Jediná verze appky“).
 
-13. **`local/` je vlastní git repo → soukromé `haryzek/cesta-local` (od 22. 10. 2026).** Hlavní repo `cesta` je **veřejné** a `local/` ignoruje (globální `~/.gitignore_global`), takže zdroje pravdy (`klastry/`, dávky cvičení, strachy, bolístky), prompty a kontroly by jinak neměly zálohu. **Kdykoli se v `local/` něco změní, zálohuj na konci kroku:** `git -C local add -A && git -C local commit -m "…" && git -C local push`. Na začátku sezení zkontroluj i tohle repo (`git -C local status -sb`). Nic z `local/` nepřesouvej do hlavního repa — šlo by na veřejné Pages. **Do `cesta-local` jde jen to, co potřebuje appka** (Bob, 24. 12. 2026): zdroje dat a buildy, `app/`, `vratny/`, `kurz/`, `program/`, `kontakty/`, testy, dashboard, nápadník, `poznamky/premium/`, `kontrola/`. Průzkum trhu (`karty/`), archiv, zálohy, design, podklady, prompty a obsahové a konkurenční poznámky jsou v `local/.gitignore`, zůstávají jen na disku a zálohuje si je Bob sám. Novou složku bez vazby na funkci appky přidej do `.gitignore`.
+13. **`local/` je vlastní git repo → soukromé `haryzek/cesta-local` (od 22. 10. 2026).** Hlavní repo `cesta` je **veřejné** a `local/` ignoruje (globální `~/.gitignore_global`), takže zdroje pravdy (`klastry/`, dávky cvičení, strachy, bolístky), prompty a kontroly by jinak neměly zálohu. **Kdykoli se v `local/` něco změní, zálohuj na konci kroku:** `git -C local add -A && git -C local commit -m "…" && git -C local push`. Na začátku sezení zkontroluj i tohle repo (`git -C local status -sb`). Nic z `local/` nepřesouvej do hlavního repa — šlo by na veřejné Pages. **Do `cesta-local` jde jen to, co potřebuje appka** (Bob, 24. 12. 2026): zdroje dat a buildy, `app/`, `vratny/`, `kurz/`, `program/`, `kontakty/`, testy, dashboard, nápadník, `poznamky/premium/`, `kontrola/`. Průzkum trhu (`karty/`, kromě `karty/imaginace/`, což je zdroj balíčku), archiv, zálohy, design, podklady, prompty a obsahové a konkurenční poznámky jsou v `local/.gitignore`, zůstávají jen na disku a zálohuje si je Bob sám. Novou složku bez vazby na funkci appky přidej do `.gitignore`.
 
 14. **Admin export a apply.** Export z provizorního adminu obsahuje **jen změny** (`deleted`, `edits`, `top` podle ID), ne obsah ani pořadí. Triplet se páruje podle ID (od 22. 10. permanentní). Edity jsou dělané nad tou verzí dat, která byla v appce v době klikání — když se zdroj mezitím přepsal (Krizovka 21. 10.), porovnej s verzí z gitu a zapracuj s rozmyslem, nepřepisuj naslepo. Po propsání si Bob admin vynuluje (Záloha a koš → Vynulovat admin). **Propisuje `local/data_wip/apply_admin.py <export>`** (od 12. 11. 2026, idempotentní, export je kumulativní): edity do textu, smazané dostanou `status: "rejected"` a jdou na konec svého seznamu ve všech třech zdrojích (triplet, `pains_src.json`, `brany_reframings.md`), buildy je do `data/` nepustí. Hvězdičky propisuj jako `approved` (`mark_approved.py`), pak jde admin vynulovat bez ztráty ★ (řezy se počítají až po `alive()`). **Úpravy textu propisuje `apply_admin.py` vždycky do `text` (mužský základ)** — Bob proto upravuje v adminu jen v mužském oslovení (dohoda 27. 11. 2026); kdyby export obsahoval ženské znění, nepropisovat naslepo, patří do `text_f`. **Pozor: edity v adminu přebíjejí data** (`applyEdits`) — po revizi přes texťák musí Bob admin vynulovat, jinak vidí staré texty. Vedlejší efekt: přepis starých klíčů `pain_id:index` (`buildLegacyKeys`) počítá z ID v datech, takže po vyřazení hlášek už neplatí pro zařízení neotevřená od 6. 11. 2026 (`test_id.js` to hlásí 3 ERR).
 
