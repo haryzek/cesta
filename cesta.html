@@ -606,6 +606,10 @@
   .mc-fab.ghost{ background:transparent; color:var(--text); border:1px solid var(--border); }
   /* Připomínka zálohy — pop-up uprostřed při vstupu (jednou za měsíc) */
   .mc-modal-backdrop{ position:fixed; inset:0; z-index:60; background:#000a; animation:mcFade .18s ease forwards; }
+  .mc-inst-h{ all:unset; cursor:pointer; display:flex; align-items:center; gap:10px; width:100%; }
+  .mc-inst-you{ font:500 12px/1 var(--sans,inherit); color:var(--tone); }
+  .mc-inst-ch{ margin-left:auto; font-weight:400; opacity:.6; }
+  .mc-install .mc-md ol{ padding-left:22px; }
   .mc-modal{ position:fixed; z-index:61; left:50%; top:50%; transform:translate(-50%,-50%); width:calc(100% - 2*var(--gutter)); max-width:360px;
     background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px 22px 18px; text-align:center; box-shadow:0 20px 60px #0006; }
   .mc-modal-ic{ width:46px; height:46px; margin:0 auto 12px; border-radius:50%; background:var(--tone-soft); color:var(--tone); display:flex; align-items:center; justify-content:center; }
@@ -1920,7 +1924,7 @@
   }
   function favCount(){ return FAV_STORES.reduce(function(n,s){ return n+USER.favorites[s].length; },0); }
   function isFav(store,id){ return USER.favorites[store].indexOf(id)>-1; }
-  function toggleFav(store,id){ var a=USER.favorites[store],i=a.indexOf(id); if(i>-1){ a.splice(i,1); sigDrop("fav",id); } else { a.push(id); markSeen(store,id); sig("fav",id); } favKeep(); saveUser(); }
+  function toggleFav(store,id){ var a=USER.favorites[store],i=a.indexOf(id); if(i>-1){ a.splice(i,1); sigDrop("fav",id); } else { a.push(id); markSeen(store,id); sig("fav",id); if(favCount()>=3) pushNudge(); } favKeep(); saveUser(); }
   // Signály pro osobní výběr (25. 12. 2026): co si člověk sám vybral nebo otevřel. Jen v telefonu, nikam se neposílá.
   // USER.sig = [[den, druh, id, počet]]: fav = srdíčko, rf = přerámovaný jádrový pocit (klastr; počet = kolik pocitů z něj),
   // open = otevřený strach, bolístka, článek, cvičení nebo hloubka karty, tag = štítek použitý ve filtru.
@@ -2016,6 +2020,7 @@
       if(LOGIN){ PUB=JSON.parse(JSON.stringify(DB)); PREM=arrs[keys.length]||null; if(PREM) mergePremium(DB,PREM); }
       prepare(); restoreSel(); render();
       if(ME_DONE) syncPremium();
+      pushAfterLoad();
     }).catch(showError);
   }
 
@@ -3223,6 +3228,7 @@
     else if(state.page==="favorites"){ h+=viewFavorites(); }
     else if(state.page==="admin"){ h+=viewAdmin(); }
     else if(state.page==="settings"){ h+=viewSettings(); }
+    else if(state.page==="install"&&LOGIN){ h+=viewInstall(); }
     else {
       var sec=sectionByKey(state.section);
       if(sec&&sec.kind==="reframing") h+=viewReframing();
@@ -3247,6 +3253,7 @@
     if(state.deep) h+=viewDeep();
     if(state.menuOpen) h+=viewMenu();
     if(state.nag&&!state.detail&&state.page==="home") h+=viewNag();
+    else if(state.pushAsk) h+=viewPushAsk();
     if(state.kurz.lock) h+=viewKzLock();
     if(state.premCancel) h+=viewPremCancel();
     if(state.prog.entry) h+=viewRelaxEntry();
@@ -4591,7 +4598,7 @@
     "Appka je průvodce, ne léčba. Pokud jde o vážné potíže, obraťte se na odborníka. Kontakty najdete v **První pomoci**."
   ].join("\n");
   // Ve verzi zdarma fungují dvě věci jinak: strop balíčku a Jen nové.
-  var GUIDE_NEWS="* **Nové a zajímavé** ukáže, co v appce přibylo, a vybere pár karet, článek a cvičení, které by vás mohly zajímat. Vybírá jen appka ve vašem telefonu podle toho, co si ukládáte, přerámováváte a otevíráte. My to nevidíme a v **Nastavení** to jde vypnout. Číslo u sekce říká, kolik je v ní nového od vaší poslední návštěvy.";
+  var GUIDE_NEWS="* **Nové a zajímavé** ukáže, co v appce přibylo, a vybere pár karet, článek a cvičení, které by vás mohly zajímat. Vybírá jen appka ve vašem telefonu podle toho, co si ukládáte, přerámováváte a otevíráte. My to nevidíme a v **Nastavení** to jde vypnout. Číslo u sekce říká, kolik je v ní nového od vaší poslední návštěvy.\n* **Upozornění:** když v appce přibude něco nového, může vám dát vědět, nejvýš jednou týdně. Zapnete je v **Nastavení → Upozornění**.";
   function guideMd(){
     var G=LOGIN?GUIDE_MD.replace("* **Trápí vás tělo?**",GUIDE_NEWS+"\n* **Trápí vás tělo?**"):GUIDE_MD;
     if(!freeUser()) return G;
@@ -4604,7 +4611,8 @@
   function viewGuide(){
     return '<button class="mc-back" onclick="MC.home()">← Domů</button>'+
       '<div class="mc-detail-head"><div class="mc-detail-title">Jak na to</div></div>'+
-      '<div class="mc-detail-body mc-md">'+md(guideMd())+'</div>';
+      '<div class="mc-detail-body mc-md">'+md(guideMd())+'</div>'+
+      (LOGIN?'<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.install()">Jak si appku dát na plochu ›</button></div>':'');
   }
 
   // ===================== DŮLEŽITÉ KONTAKTY (26. 11. 2026) =====================
@@ -4878,6 +4886,7 @@
       var i=idx();
       state.swipe.index=i; see(i);
       var c=cards[i];
+      if(c&&c.classList.contains("end")&&state.section==="decks") pushNudge();   // dojel první balíček → nabídka upozornění
       if(i>0){ try{ var tc=el.querySelector(".mc-swipe-card.tutor"); if(tc) localStorage.setItem(tc.getAttribute("data-tkey")||TUTOR_KEY,"1"); }catch(e){} }
       // Druhá návodná karta: tlačítka Otázky / Úkoly nahoře pulzují, dokud je karta na obrazovce.
       var tb=document.querySelector(".mc-ftabs .mc-submenu-triplet"); if(tb) tb.classList.toggle("pulse",!!(c&&c.classList.contains("tutor2")));
@@ -4926,6 +4935,7 @@
     },
     logout:function(){
       if(!window.confirm("Odhlásit se z appky?\n\nOblíbené a vše uložené v tomto telefonu zůstane. Pro nové přihlášení vám pošleme kód.")) return;
+      pushDisable(true);   // odhlášení = konec na tomhle telefonu, upozornění by vedla na přihlášení (Bob 25. 12. 2026)
       api("logout",{}).catch(function(){});
       if(PL.id) plClose(); if(state.kurz.v) kzVideoClose(); state.kurz={ b:null, g:null, lock:null, v:null, pending:false };
       VIEW_AS=""; try{ localStorage.removeItem(VIEW_AS_KEY); }catch(e){}
@@ -5126,6 +5136,15 @@
     newsCards:function(v){ state.news.view=v; state.swipe.key=null; state.swipe.ids=[]; scrollTop(); render(); },
     newsBack:function(){ state.news.view=null; scrollTop(); render(); },
     newsNext:function(){ if(freeUser()) return; todayPick(true); scrollTop(); render(); },
+    pushYes:function(){ state.pushAsk=false; render(); pushEnable(); },
+    pushLater:function(){ (PUSH.no=PUSH.no||[]).push(new Date().toISOString()); pushSave(); state.pushAsk=false; render(); },
+    pushToggle:function(){ if(pushState()==="on") pushDisable(false); else pushEnable(); },
+    pushOpenNews:function(){ pushOpenNews(); },
+    install:function(){ MC.cross("installPage"); },
+    installPage:function(){ state.menuOpen=false; state.detail=null; state.page="install"; state.section=null; state.installOpen=null; scrollTop(); },
+    installOpen:function(k){ state.installOpen=state.installOpen===k?"":k; render(); },
+    installNow:function(){ if(!BIP) return; var e=BIP; BIP=null; e.prompt(); (e.userChoice||Promise.resolve({})).then(function(c){ if(c&&c.outcome==="accepted") toast("Appka je na ploše"); render(); }); },
+    installCopy:function(){ var u=location.origin+location.pathname; try{ navigator.clipboard.writeText(u).then(function(){ toast("Odkaz zkopírovaný"); },function(){ toast(u); }); }catch(e){ toast(u); } },
     persToggle:function(){ USER.persOff=!USER.persOff; USER.pick=null; saveUser(); render(); },
     persClear:function(){
       if(!window.confirm("Vymazat, podle čeho appka vybírá?\n\nZačneme znovu od nuly. Oblíbené a přečtené zůstanou.")) return;
@@ -5472,6 +5491,7 @@
           (premCanCancel()?'<button class="mc-login-link mc-acc-cancel" onclick="MC.premCancel(true)">Zrušit předplatné</button>':'')+'</span></p>'+
         withdrawLink('Do 14 dnů od nákupu.'+(premCanCancel()?' Předplatné můžete kdykoli zrušit tlačítkem výše.':''))+
         '<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.logout()">Odhlásit</button></div></div>';
+      h+=pushSettingsHtml();
     }
     h+='<div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
     if(LOGIN) h+='<div class="mc-fav-group mc-set mc-pers"><h2>Osobní výběr</h2><p class="mc-adm-note">V části „Mohlo by vás zajímat“ vybírá jen appka ve vašem telefonu podle toho, co si tu ukládáte, přerámováváte a otevíráte. My to nevidíme.</p>'+
@@ -5507,6 +5527,163 @@
     }catch(e){}
   }
 
+  // ===================== NOTIFIKACE (krok 4 novinek, 25. 12. 2026) =====================
+  // Jen s MC_LOGIN (ostrá appka; obsluhu push v service workeru přidává jen build local/app/build.sh).
+  // Pravidla: local/poznamky/premium/pravidla_novinky.md (body 25–30), plán notifikace_navrh.md.
+  // - O povolení se ptá napřed vlastní karta (viewPushAsk), systémový dotaz až po „Ano“. Karta se nabídne na konci
+  //   prvního balíčku, u třetího srdíčka nebo při návštěvě v jiný den; po „Teď ne“ nejdřív za PUSH_SNOOZE dní, nejvýš PUSH_ASK_MAX×,
+  //   pak už jen v Nastavení. Ve Facebooku a Instagramu se nenabízí (push tam nejde), na iPhonu mimo plochu vede na návod.
+  // - Stav je ve vlastním klíči mc_push, NE v USER: odběr patří tomuhle telefonu a adrese, do Zálohy nesmí.
+  // - Server zná jen anonymní odběr (adresa od push služby + klíče), nic o tom, co tu člověk dělá.
+  // - Ťuknutí na notifikaci: běžící appka dostane od SW zprávu {mc:"open",to:"news"}, zavřená se otevře s ?open=news.
+  var PUSH_KEY="mc_push", PUSH_ASK_MAX=3, PUSH_SNOOZE=14, PUSH_SUB=null, PUSH_NUDGED=false, PUSH_OPEN=null;
+  var PUSH=(function(){ try{ return JSON.parse(localStorage.getItem(PUSH_KEY))||{}; }catch(e){ return {}; } })();
+  function pushSave(){ try{ localStorage.setItem(PUSH_KEY,JSON.stringify(PUSH)); }catch(e){} }
+  function devKind(){
+    var ua=navigator.userAgent||"";
+    if(/FBAN|FBAV|FB_IAB|FBIOS|Instagram/.test(ua)) return "inapp";
+    if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)) return "ios";
+    return /Android/.test(ua)?"android":"desktop";
+  }
+  function standalone(){ try{ return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }
+  function pushCan(){ return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window; }
+  function pushPerm(){ return "Notification" in window?Notification.permission:"unsupported"; }
+  // on | off | blocked (zakázáno v telefonu) | ios (jen z appky na ploše) | inapp (Facebook, Instagram) | none
+  function pushState(){
+    var k=devKind(); if(k==="inapp") return "inapp";
+    if(!pushCan()) return k==="ios"&&!standalone()?"ios":"none";
+    if(pushPerm()==="denied") return "blocked";
+    return PUSH_SUB?"on":"off";
+  }
+  function pushGetSub(){
+    if(!pushCan()) return Promise.resolve(null);
+    try{ return navigator.serviceWorker.getRegistration().then(function(r){ return r&&r.pushManager?r.pushManager.getSubscription():null; }).catch(function(){ return null; }); }
+    catch(e){ return Promise.resolve(null); }
+  }
+  function b64uBytes(s){ var b=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+  function pushAskOk(){
+    if(!LOGIN||!authed()||!hasConsent()) return false;
+    var st=pushState(); if(st!=="off"&&st!=="ios") return false;
+    if(st==="off"&&pushPerm()!=="default") return false;
+    var no=PUSH.no||[]; if(no.length>=PUSH_ASK_MAX) return false;
+    return !(no.length&&daysSince(no[no.length-1])<PUSH_SNOOZE);
+  }
+  // Nabídnout kartu (jednou za návštěvu, s malým zpožděním, ať nepřebije, na co člověk právě ťukl).
+  function pushNudge(){
+    if(PUSH_NUDGED||state.pushAsk||state.nag||!pushAskOk()) return; PUSH_NUDGED=true;
+    setTimeout(function(){ if(pushAskOk()&&!state.nag&&!state.pushAsk){ state.pushAsk=true; render(); } },700);
+  }
+  function viewPushAsk(){
+    var ios=pushState()==="ios";
+    return '<div class="mc-modal-backdrop"></div><div class="mc-modal mc-push-ask" role="dialog" aria-modal="true">'+
+      '<div class="mc-modal-ic">'+IC.news+'</div><h2>Dát vědět, když přibude něco nového?</h2>'+
+      (ios?'<p>Na iPhonu chodí upozornění jen do appky přidané na plochu. Ukážeme vám, jak na to.</p><button class="mc-fab" onclick="MC.pushLater();MC.install()">Ukázat jak</button>'
+          :'<p>Nejvýš jednou týdně, pro všechny stejné upozornění. Nic o tom, co tu řešíte.</p><button class="mc-fab" onclick="MC.pushYes()">Ano</button>')+
+      '<button class="mc-fab ghost" onclick="MC.pushLater()">Teď ne</button></div>';
+  }
+  // Systémový dotaz musí přijít hned z ťuknutí (bez čekání na síť), klíč serveru se stahuje až potom.
+  function pushEnable(){
+    if(!pushCan()){ render(); return; }
+    var p; try{ p=Notification.requestPermission(); }catch(e){ p=null; }
+    Promise.resolve(p).then(function(perm){
+      perm=perm||Notification.permission;
+      if(perm!=="granted"){ toast(perm==="denied"?"Telefon upozornění zablokoval. Jak je povolit, najdete v Nastavení.":"Upozornění zůstávají vypnutá."); render(); return; }
+      return api("push/key").then(function(k){
+        if(!k.ok||!k.key) throw new Error("key");
+        return navigator.serviceWorker.ready.then(function(reg){
+          return reg.pushManager.getSubscription().then(function(s){ return s||reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64uBytes(k.key) }); });
+        });
+      }).then(function(sub){
+        return api("push/subscribe",sub.toJSON()).then(function(j){
+          if(!j.ok) throw new Error("subscribe");
+          PUSH_SUB=sub; PUSH.synced=today(); pushSave(); toast("Upozornění jsou zapnutá"); render();
+        });
+      });
+    }).catch(function(){ toast("Upozornění se nepodařilo zapnout. Zkuste to prosím později."); render(); });
+  }
+  function pushDisable(quiet){
+    PUSH.synced=null; pushSave();
+    (PUSH_SUB?Promise.resolve(PUSH_SUB):pushGetSub()).then(function(sub){
+      PUSH_SUB=null;
+      if(sub&&sub.endpoint) api("push/unsubscribe",{endpoint:sub.endpoint}).catch(function(){});
+      var fin=function(){ if(!quiet){ toast("Upozornění jsou vypnutá"); render(); } };
+      if(sub&&sub.unsubscribe) sub.unsubscribe().then(fin,fin); else fin();
+    });
+  }
+  var PUSH_HELP={
+    android:"Ťukněte na ikonku vlevo od adresy → Oprávnění (nebo Nastavení webu) → Oznámení → Povolit. U appky na ploše: podržte její ikonu → Informace o aplikaci → Oznámení → Povolit.",
+    ios:"Otevřete Nastavení telefonu → Oznámení → Moje cesta → Povolit oznámení.",
+    desktop:"Klikněte na ikonku vlevo od adresy → Oznámení → Povolit.",
+  };
+  function pushSettingsHtml(){
+    var st=pushState(), k=devKind();
+    var h='<div class="mc-fav-group mc-set mc-push"><h2>Upozornění</h2><p class="mc-adm-note">Když v appce přibude něco nového. Nejvýš jednou týdně, pro všechny stejné upozornění. Nic o tom, co tu řešíte.</p>';
+    if(st==="on"||st==="off") h+='<div class="pers-row"><button class="mc-switch '+(st==="on"?"on":"")+'" role="switch" aria-checked="'+(st==="on")+'" aria-label="Upozornění na novinky" onclick="MC.pushToggle()"></button><span>'+(st==="on"?"Zapnuto":"Vypnuto")+'</span></div>';
+    else if(st==="blocked") h+='<div class="mc-box mc-push-blocked"><span class="b-text"><strong>Upozornění má telefon zakázaná.</strong> '+esc(PUSH_HELP[k]||PUSH_HELP.android)+'</span></div>';
+    else if(st==="ios") h+='<p class="mc-adm-note">Na iPhonu chodí upozornění jen do appky přidané na plochu.</p>';
+    else if(st==="inapp") h+='<p class="mc-adm-note">Jste v prohlížeči uvnitř Facebooku nebo Instagramu. Tady upozornění nejdou. Otevřete appku v Chrome nebo Safari.</p>';
+    else h+='<p class="mc-adm-note">Tento prohlížeč upozornění neumí.</p>';
+    return h+'<div class="mc-adm-actions"><button class="mc-login-link" onclick="MC.install()">Jak si appku dát na plochu ›</button></div></div>';
+  }
+  // ---- Návod na instalaci podle zařízení (krok 4 novinek, 25. 12. 2026; jen s MC_LOGIN). Vlastní zařízení je nahoře a rozbalené,
+  // ostatní v roletách. Android Chrome nabídne rovnou tlačítko (beforeinstallprompt). Texty jsou návrh k Bobově korektuře.
+  var BIP=null;
+  try{ window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); BIP=e; if(state.page==="install") render(); }); }catch(e){}
+  var INSTALL={
+    android:{ t:"Android", h:'<ol><li>Otevřete appku v <strong>Chrome</strong>.</li><li>Vpravo nahoře ťukněte na tři tečky <strong>⋮</strong>.</li><li>Zvolte <strong>Přidat na plochu</strong> (nebo <strong>Instalovat aplikaci</strong>) a potvrďte.</li></ol>'+
+      '<p>Pak appku spouštějte z ikony na ploše. Přihlášení i všechno uložené zůstane.</p>' },
+    ios:{ t:"iPhone a iPad", h:'<ol><li>Otevřete appku v <strong>Safari</strong>.</li><li>Dole ťukněte na <strong>Sdílet</strong> (čtvereček se šipkou nahoru).</li><li>Zvolte <strong>Přidat na plochu</strong> a potvrďte <strong>Přidat</strong>.</li></ol>'+
+      '<p>Pak appku otevírejte jen z ikony na ploše. Appka na ploše má na iPhonu vlastní paměť: přihlaste se v ní znovu a uložené věci z prohlížeče si přeneste přes Nastavení → Uložit zálohu a Obnovit ze zálohy.</p>'+
+      '<p>Upozornění chodí jen do appky na ploše (iOS 16.4 a novější).</p>' },
+    inapp:{ t:"Facebook a Instagram", h:'<p>V prohlížeči uvnitř Facebooku nebo Instagramu se appka nedá přidat na plochu a upozornění tu nejdou.</p>'+
+      '<ol><li>Ťukněte na tři tečky <strong>⋯</strong> vpravo nahoře.</li><li>Zvolte <strong>Otevřít v prohlížeči</strong> (Chrome nebo Safari).</li></ol>'+
+      '<p>Nebo si zkopírujte odkaz a vložte ho do prohlížeče.</p><div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.installCopy()">Kopírovat odkaz</button></div>' },
+    desktop:{ t:"Počítač", h:'<p>V <strong>Chrome</strong> nebo <strong>Edge</strong> klikněte vpravo v adresním řádku na ikonku instalace (monitor se šipkou) a potvrďte <strong>Instalovat</strong>.</p>'+
+      '<p>Upozornění chodí, i když appku nenainstalujete, jen musí běžet prohlížeč.</p>' },
+  };
+  function viewInstall(){
+    var k=devKind(), open=state.installOpen==null?k:state.installOpen;
+    var h='<button class="mc-back" onclick="MC.home()">← Domů</button><div class="mc-detail-head"><div class="mc-detail-title">Appka na plochu</div></div><div class="mc-detail-body mc-install">';
+    h+='<p class="mc-adm-note">'+(standalone()?'Appku už máte na ploše.':'Z ikony na ploše se appka otevírá jako běžná aplikace, rychle a přes celou obrazovku. Na iPhonu jen tak chodí upozornění.')+'</p>';
+    if(BIP&&!standalone()) h+='<div class="mc-adm-actions"><button class="mc-fab" onclick="MC.installNow()">Přidat na plochu</button></div>';
+    [k].concat(["android","ios","inapp","desktop"].filter(function(x){ return x!==k; })).forEach(function(x){
+      var on=open===x;
+      h+='<div class="mc-fav-group mc-set mc-inst'+(on?" on":"")+'" data-kind="'+x+'"><h2><button class="mc-inst-h" aria-expanded="'+on+'" onclick="MC.installOpen(\''+x+'\')">'+INSTALL[x].t+(x===k?' <span class="mc-inst-you">vaše zařízení</span>':'')+'<span class="mc-inst-ch">'+(on?'−':'+')+'</span></button></h2>'+
+        (on?'<div class="mc-md">'+INSTALL[x].h+'</div>':'')+'</div>';
+    });
+    return h+'</div>';
+  }
+  // ?open=news z notifikace: zapamatovat a z adresy uklidit (dřív, než ji initBack uloží do historie).
+  function pushStartParam(){
+    try{
+      var q=new URLSearchParams(location.search); if(q.get("open")!=="news") return;
+      PUSH_OPEN="news"; q.delete("open"); var rest=q.toString();
+      history.replaceState(history.state,"",location.pathname+(rest?"?"+rest:"")+location.hash);
+    }catch(e){}
+  }
+  function pushOpenNews(){
+    if(!LOGIN||!authed()||!hasConsent()||!DB) return;
+    state.menuOpen=false; state.deep=null; state.nag=false; state.pushAsk=false; state.detail=null; RET=[];
+    MC.open("news");
+  }
+  function pushInit(){
+    if(!LOGIN||!pushCan()) return;
+    try{ navigator.serviceWorker.addEventListener("message",function(e){ var d=e.data||{}; if(d.mc==="open"&&d.to==="news") pushOpenNews(); }); }catch(e){}
+    pushGetSub().then(function(sub){
+      PUSH_SUB=sub;
+      // Jednou za den připomenout serveru odběr (služba ho mohla obnovit, databáze ho mohla smazat jako neplatný).
+      if(sub&&authed()&&PUSH.synced!==today()) api("push/subscribe",sub.toJSON()).then(function(j){ if(j.ok){ PUSH.synced=today(); pushSave(); } },function(){});
+      if(state.page==="settings") render();
+    });
+  }
+  function pushAfterLoad(){
+    if(!LOGIN) return;
+    if(PUSH_OPEN){ PUSH_OPEN=null; pushOpenNews(); return; }
+    var d=PUSH.days=PUSH.days||[], t=today();
+    if(d.indexOf(t)<0&&d.length<2){ d.push(t); pushSave(); }
+    if(d.length>=2&&d[0]!==t&&state.page==="home") pushNudge();   // druhá návštěva (jiný den)
+  }
+
   // ===================== GESTO ZPĚT (Android, šipka prohlížeče) =====================
   // Od 25. 11. 2026: gesto zpět dělá totéž co nejbližší „Zpět“ v appce — nejdřív zavře vrstvu
   // (menu, filtr, okno se zálohou, úpravu v adminu), pak vede po stejných cílech jako tlačítka
@@ -5532,6 +5709,7 @@
     if(!state.detail&&state.page==="section"&&CONTENT[state.section]&&state.sec[state.section]&&state.sec[state.section].filterOpen) return function(){ MC.filterShow(state.section); };
     if(state.adminEdit) return function(){ MC.admEditClose(); };
     if(state.nag) return function(){ state.nag=false; render(); };
+    if(state.pushAsk) return function(){ MC.pushLater(); };
     if(state.kurz.v) return function(){ kzVideoClose(); };
     if(state.prog.entry) return function(){ MC.relaxClose(); };
     if(state.prog.fin) return function(){ MC.progFin(false); };
@@ -5541,7 +5719,7 @@
     if(atCrossEntry()) return function(){ restoreSnap(RET.pop()); };
     if(state.detail) return function(){ MC.detailBack(); };
     if(state.page==="favorites") return state.fav.tile?function(){ MC.favTile(null); }:function(){ MC.home(); };
-    if(state.page==="admin"||state.page==="settings") return function(){ MC.home(); };
+    if(state.page==="admin"||state.page==="settings"||state.page==="install") return function(){ MC.home(); };
     if(state.page==="section"){
       if(state.section==="reframing"){
         var v=state.rf.view;
@@ -5591,7 +5769,9 @@
   }
 
   applyTheme();
+  pushStartParam();
   initSW();
+  pushInit();
   initBackup();
   initBack();
   load();
