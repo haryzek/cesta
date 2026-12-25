@@ -444,7 +444,9 @@ Zdroj pravdy od 6. 11. 2026: `local/data_wip/bolistky_wip/pains_src.json`, build
 
 Rozšířený model: 18 standardních Youngových schémat + 3 vlastní. Kódy nesené v poli `schemas` slouží k doporučování obsahu (viz níže) a k budoucímu propojování sekcí.
 
-Tři vlastní schémata:
+České názvy schémat a jejich potřeby a strachy drží mapa `local/data_wip/schemata_wip/mapa.json` (čtivě `mapa.md`).
+
+Tři vlastní schémata (české názvy v mapě: Křivda a nespravedlnost, Svět bez smyslu, Rozpadlé, nesouvislé já):
 
 - **UNFAIR** — Unfairness / Křivda: pocit nespravedlnosti a křivdy.
 - **LACKMEAN** — Lack of Meaningful World: pocit, že svět postrádá smysl.

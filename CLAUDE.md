@@ -180,7 +180,8 @@ Všech 22 JSONů leží v **`data/`** (16 obsahových + `tag_groups`, `contacts`
 - **Články** stojí mimo — autorská řeč, kombinace vykání a „my" je tam **záměrná**.
 
 Kdo má co:
-- **`schemas`** mají: clusters (5); articles, exercises, questions, inspirations a karty Imaginace (0–3, od 25. 12. 2026; Bob tím zrušil rozhodnutí z 11. 9., že otázky a citáty stojí mimo doporučování); Citlivosti (1). **Nemají**: feelings, crisis, body, triplet, sections, chains. Karty Potřeby páruje Bob (`local/data_wip/schemata_wip/potreby_bob.md`), Strachy je zdědí přes `pair`, Části přes `needs` v `casti.json`.
+- **`schemas`** mají: clusters (5); articles, exercises, questions, inspirations a karty Imaginace (0–3, od 25. 12. 2026; Bob tím zrušil rozhodnutí z 11. 9., že otázky a citáty stojí mimo doporučování); Citlivosti (1). **Nemají**: feelings, crisis, body, triplet, sections, chains. Karty Potřeby, Strachy a Části je mají z mapy.
+- **NAŠE MAPA (Bob, 25. 12. 2026) = `local/data_wip/schemata_wip/mapa.json`**, čtivě `mapa.md`: názvy 21 schémat, u každého 15 potřeb a 15 strachů v pořadí podle síly, schémata všech 60 karet Potřeby a 60 Strachů, váhy signálů a seznam sjednocených názvů (`misto`: co se nepoužívá → co ano). **Názvy schémat, potřeb a strachů ber vždycky odtud a nevymýšlej jiné**, v textech, kartách i kódu. Změna = upravit `mapa.json`, pak `python mapa.py zapis` (propíše Citlivosti, Potřeby, Strachy, Části) a `build_decks.py`; ručně v `balicky_wip/` dvojice ani `schemas` neměnit. `build_decks.py` spadne, když karty s mapou nesedí. Styl názvů: Bobův, jedno holé slovo, ne věta.
 - **datum** má většina (`added_at`); articles má navíc `published_at`. **Nemají**: crisis, body (jsou to malé stabilní sady, které se nebudou rozšiřovat — je to záměr, ne opomenutí).
 - **`cluster_id`** mají: feelings, triplet (ref/refq/refa). **`cluster_ids`** (5) má fears; situations se na klastry vážou přes `fear_ids`; pains mají volitelné `cluster_ids` (1–2, od 18. 11. 2026).
 

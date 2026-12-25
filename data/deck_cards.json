@@ -4,6 +4,11 @@
   "deck_id": "deck_0011",
   "sort_order": 1,
   "name": "Zdravý dospělý",
+  "schemas": [
+   "NEGPES",
+   "VULILL",
+   "USHYPER"
+  ],
   "stars": 3,
   "above": [
    "Vyrovnaný"
@@ -21,6 +26,11 @@
   "deck_id": "deck_0011",
   "sort_order": 2,
   "name": "Žena / Muž",
+  "schemas": [
+   "LACKCOH",
+   "ENMUND",
+   "EMOINH"
+  ],
   "stars": 3,
   "above": [],
   "below": [],
@@ -33,6 +43,11 @@
   "deck_id": "deck_0011",
   "sort_order": 3,
   "name": "Rodič",
+  "schemas": [
+   "SELFSAC",
+   "ABINST",
+   "EMODEP"
+  ],
   "stars": 3,
   "above": [
    "Babička",
@@ -51,6 +66,11 @@
   "deck_id": "deck_0011",
   "sort_order": 4,
   "name": "Dítě",
+  "schemas": [
+   "EMODEP",
+   "DEFSH",
+   "VULILL"
+  ],
   "stars": 3,
   "above": [
    "Dcera"
@@ -67,6 +87,11 @@
   "deck_id": "deck_0011",
   "sort_order": 5,
   "name": "Sourozenec",
+  "schemas": [
+   "ISOLAL",
+   "DEFSH",
+   "UNFAIR"
+  ],
   "stars": 3,
   "above": [
    "Sestra"
@@ -202,47 +227,47 @@
     },
     {
      "need": "Sebevědomí",
+     "fear": "Nekompetence",
+     "l": 2
+    },
+    {
+     "need": "Kompetence",
      "fear": "Kritika",
      "l": 2
     },
     {
      "need": "Sebedůvěra",
-     "fear": "Výsměch, ponížení",
+     "fear": "Srovnávání",
      "l": 2
     },
     {
      "need": "Samostatnost",
-     "fear": "Vypadat hloupě",
+     "fear": "Výsměch, ponížení",
      "l": 2
     },
     {
      "need": "Nezklamat",
+     "fear": "Vypadat hloupě",
+     "l": 2
+    },
+    {
+     "need": "Plnit očekávání",
      "fear": "Ostuda",
      "l": 2
     },
     {
-     "need": "Splnit očekávání",
+     "need": "Ocenění, Pochvala",
      "fear": "Veřejný projev",
      "l": 2
     },
     {
-     "need": "Ocenění, Pochvala",
+     "need": "Shovívavost",
      "fear": "Chybování",
      "l": 2
     },
     {
-     "need": "Vlídnost",
-     "fear": "Odpovědnost",
-     "l": 2
-    },
-    {
      "need": "Uznání",
-     "fear": "Nekompetence",
-     "l": 2
-    },
-    {
-     "need": "Nezávislost",
-     "fear": "Úkol",
+     "fear": "Odpovědnost",
      "l": 1
     },
     {
@@ -500,6 +525,11 @@
     },
     {
      "need": "Svoboda emocí",
+     "fear": "Autorita",
+     "l": 2
+    },
+    {
+     "need": "Zdravé hranice",
      "fear": "Trest",
      "l": 2
     },
@@ -525,32 +555,27 @@
     },
     {
      "need": "Láska a empatie",
-     "fear": "Autorita",
-     "l": 2
-    },
-    {
-     "need": "Sebevědomí",
      "fear": "Nátlak",
      "l": 2
     },
     {
-     "need": "Spontánnost",
+     "need": "Sebevědomí",
      "fear": "Citové vydírání",
      "l": 1
     },
     {
-     "need": "Přirozenost",
+     "need": "Spontánnost",
      "fear": "Rozhodnutí",
      "l": 1
     },
     {
-     "need": "Kompetence",
+     "need": "Přirozenost",
      "fear": "Porušení pravidel",
      "l": 1
     },
     {
-     "need": "Prosazení se",
-     "fear": "Samostatnost",
+     "need": "Prosadit se",
+     "fear": "Vztek",
      "l": 1
     },
     {
@@ -780,52 +805,57 @@
    ],
    "pairs": [
     {
-     "need": "Obětovat se, pomáhat",
-     "fear": "Být za sobce",
-     "l": 2
-    },
-    {
-     "need": "Nezklamat",
-     "fear": "Nevděk",
-     "l": 2
-    },
-    {
-     "need": "Být dobrý člověk",
-     "fear": "Křivda",
-     "l": 2
-    },
-    {
-     "need": "Být užitečný",
-     "fear": "Sobeckost",
-     "l": 2
-    },
-    {
-     "need": "Náklonnost",
-     "fear": "Neoblíbenost",
-     "l": 2
-    },
-    {
-     "need": "Láska",
-     "fear": "Lhostejnost",
-     "l": 2
-    },
-    {
-     "need": "Vděčnost",
-     "fear": "Nesoucit",
-     "l": 2
-    },
-    {
      "need": "Svoboda potřeb",
-     "fear": "Odmítnutí",
-     "l": 2
-    },
-    {
-     "need": "Sebevyjádření",
-     "fear": "Vymlouvání",
+     "fear": "Vina",
      "l": 2
     },
     {
      "need": "Sebeláska",
+     "fear": "Být za sobce",
+     "l": 2
+    },
+    {
+     "need": "Zdravé hranice",
+     "fear": "Říct ne",
+     "l": 2
+    },
+    {
+     "need": "Obětovat se, pomáhat",
+     "fear": "Nevděk",
+     "l": 2
+    },
+    {
+     "need": "Nezklamat",
+     "fear": "Křivda",
+     "l": 2
+    },
+    {
+     "need": "Být dobrý člověk",
+     "fear": "Sobeckost",
+     "l": 2
+    },
+    {
+     "need": "Být užitečný",
+     "fear": "Neoblíbenost",
+     "l": 2
+    },
+    {
+     "need": "Náklonnost",
+     "fear": "Lhostejnost",
+     "l": 2
+    },
+    {
+     "need": "Láska",
+     "fear": "Nesoucit",
+     "l": 2
+    },
+    {
+     "need": "Vděčnost",
+     "fear": "Odmítnutí",
+     "l": 1
+    },
+    {
+     "need": "Sebevyjádření",
      "fear": "Lenost",
      "l": 1
     },
@@ -836,7 +866,7 @@
     },
     {
      "need": "Nezávislost",
-     "fear": "Nesamostatnost",
+     "fear": "Říct si o pomoc",
      "l": 1
     },
     {
@@ -845,12 +875,7 @@
      "l": 1
     },
     {
-     "need": "Spontánnost",
-     "fear": "Říct ne",
-     "l": 1
-    },
-    {
-     "need": "Přirozenost",
+     "need": "Péče",
      "fear": "Ranit city",
      "l": 1
     }
@@ -1078,6 +1103,11 @@
     },
     {
      "need": "Uznání",
+     "fear": "Nesouhlas",
+     "l": 2
+    },
+    {
+     "need": "Sebepřijetí",
      "fear": "Opovržení",
      "l": 2
     },
@@ -1107,27 +1137,22 @@
      "l": 2
     },
     {
-     "need": "Majetek",
+     "need": "Autenticita",
      "fear": "Neúspěch",
      "l": 2
     },
     {
-     "need": "Nezávislost",
-     "fear": "Nevšímavost",
-     "l": 2
-    },
-    {
-     "need": "Autenticita",
+     "need": "Spontánnost",
      "fear": "Kritika",
      "l": 1
     },
     {
-     "need": "Spontánnost",
+     "need": "Majetek",
      "fear": "Vypadat hloupě",
      "l": 1
     },
     {
-     "need": "Sebepřijetí",
+     "need": "Nezávislost",
      "fear": "Co si o mně myslí",
      "l": 1
     },
@@ -1366,72 +1391,72 @@
     },
     {
      "need": "Výkon a výsledky",
-     "fear": "Průměrnost",
+     "fear": "Selhání",
      "l": 2
     },
     {
      "need": "Nezklamat",
+     "fear": "Průměrnost",
+     "l": 2
+    },
+    {
+     "need": "Odpočinek",
      "fear": "Zklamat",
      "l": 2
     },
     {
      "need": "Spontánnost a hravost",
-     "fear": "Ostuda",
+     "fear": "Nicnedělání",
      "l": 2
     },
     {
      "need": "Radost a potěšení",
-     "fear": "Kritika",
+     "fear": "Ostuda",
      "l": 2
     },
     {
      "need": "Svoboda",
-     "fear": "Chyby",
+     "fear": "Kritika",
      "l": 2
     },
     {
      "need": "Sebevyjádření",
-     "fear": "Nepořádek",
+     "fear": "Chyby",
      "l": 2
     },
     {
      "need": "Přirozenost",
-     "fear": "Nejistota, nekontrola",
+     "fear": "Nepořádek",
      "l": 2
     },
     {
      "need": "Zdravé hranice",
-     "fear": "Málo času",
-     "l": 2
-    },
-    {
-     "need": "Reálná očekávání",
-     "fear": "Nicnedělání",
+     "fear": "Nejistota, nekontrola",
      "l": 1
     },
     {
-     "need": "Vědomí svých možností",
-     "fear": "Termín",
+     "need": "Reálná očekávání",
+     "fear": "Málo času",
      "l": 1
     },
     {
      "need": "Přijetí",
-     "fear": "Velký úkol",
+     "fear": "Termín",
      "l": 1
     },
     {
      "need": "Shovívavost",
-     "fear": "Zodpovědnost",
+     "fear": "Velký úkol",
      "l": 1
     },
     {
      "need": "Tolerance, odpuštění",
-     "fear": "Lajdáctví",
+     "fear": "Odpovědnost",
      "l": 1
     },
     {
      "need": "Láska, empatie",
-     "fear": "Stárnutí, stáří",
+     "fear": "Lajdáctví",
      "l": 1
     }
    ],
@@ -2142,6 +2167,10 @@
   "deck_id": "deck_0008",
   "sort_order": 1,
   "name": "Zdravý život",
+  "schemas": [
+   "VULILL",
+   "USHYPER"
+  ],
   "stars": 3,
   "above": [
    "Sex",
@@ -2164,6 +2193,11 @@
   "deck_id": "deck_0008",
   "sort_order": 2,
   "name": "Bezpečí",
+  "schemas": [
+   "VULILL",
+   "MISAB",
+   "ABINST"
+  ],
   "stars": 3,
   "above": [
    "Bezpečná vazba",
@@ -2182,6 +2216,11 @@
   "deck_id": "deck_0008",
   "sort_order": 3,
   "name": "Jistota a stabilita",
+  "schemas": [
+   "VULILL",
+   "ABINST",
+   "NEGPES"
+  ],
   "stars": 3,
   "above": [
    "Sebeovládání",
@@ -2204,6 +2243,10 @@
   "deck_id": "deck_0008",
   "sort_order": 4,
   "name": "Sounáležitost",
+  "schemas": [
+   "ISOLAL",
+   "DEFSH"
+  ],
   "stars": 3,
   "above": [
    "Tým",
@@ -2226,6 +2269,11 @@
   "deck_id": "deck_0008",
   "sort_order": 5,
   "name": "Milovat",
+  "schemas": [
+   "EMOINH",
+   "MISAB",
+   "SELFSAC"
+  ],
   "stars": 3,
   "above": [
    "Zajímat se o někoho",
@@ -2245,6 +2293,11 @@
   "deck_id": "deck_0008",
   "sort_order": 6,
   "name": "Vlastní identita",
+  "schemas": [
+   "LACKCOH",
+   "ENMUND",
+   "SUBJUG"
+  ],
   "stars": 3,
   "above": [
    "Mít své místo",
@@ -2263,6 +2316,10 @@
   "deck_id": "deck_0008",
   "sort_order": 7,
   "name": "Sex",
+  "schemas": [
+   "EMOINH",
+   "DEFSH"
+  ],
   "stars": 3,
   "above": [
    "Přitažlivost",
@@ -2281,6 +2338,10 @@
   "deck_id": "deck_0008",
   "sort_order": 8,
   "name": "Růst",
+  "schemas": [
+   "FAIL",
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Pokrok",
@@ -2299,6 +2360,11 @@
   "deck_id": "deck_0008",
   "sort_order": 9,
   "name": "Samostatnost",
+  "schemas": [
+   "DEPINC",
+   "FAIL",
+   "ENMUND"
+  ],
   "stars": 3,
   "above": [
    "Schopnost",
@@ -2318,6 +2384,11 @@
   "deck_id": "deck_0008",
   "sort_order": 10,
   "name": "Nezávislost",
+  "schemas": [
+   "ENMUND",
+   "DEPINC",
+   "SUBJUG"
+  ],
   "stars": 3,
   "above": [
    "Odpoutanost"
@@ -2335,6 +2406,11 @@
   "deck_id": "deck_0008",
   "sort_order": 11,
   "name": "Seberealizace",
+  "schemas": [
+   "LACKMEAN",
+   "SUBJUG",
+   "SELFSAC"
+  ],
   "stars": 3,
   "above": [
    "Koníčky",
@@ -2354,6 +2430,11 @@
   "deck_id": "deck_0008",
   "sort_order": 12,
   "name": "Autenticita",
+  "schemas": [
+   "LACKCOH",
+   "DEFSH",
+   "APPREC"
+  ],
   "stars": 3,
   "above": [
    "Spojení se sebou",
@@ -2372,6 +2453,9 @@
   "deck_id": "deck_0008",
   "sort_order": 13,
   "name": "Smysl",
+  "schemas": [
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Mise",
@@ -2392,6 +2476,11 @@
   "deck_id": "deck_0008",
   "sort_order": 14,
   "name": "Sebeláska",
+  "schemas": [
+   "DEFSH",
+   "PUNIT",
+   "SELFSAC"
+  ],
   "stars": 3,
   "above": [
    "Spokojenost se sebou",
@@ -2411,6 +2500,9 @@
   "deck_id": "deck_0008",
   "sort_order": 15,
   "name": "Zdraví",
+  "schemas": [
+   "VULILL"
+  ],
   "stars": 3,
   "above": [
    "Energie",
@@ -2429,6 +2521,11 @@
   "deck_id": "deck_0008",
   "sort_order": 16,
   "name": "Duševní pohoda",
+  "schemas": [
+   "NEGPES",
+   "VULILL",
+   "USHYPER"
+  ],
   "stars": 3,
   "above": [
    "Bez vnitřních konfliktů",
@@ -2451,6 +2548,10 @@
   "deck_id": "deck_0008",
   "sort_order": 17,
   "name": "Rozmanitost",
+  "schemas": [
+   "INDISC",
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Podněty a zážitky",
@@ -2473,6 +2574,11 @@
   "deck_id": "deck_0008",
   "sort_order": 18,
   "name": "Svoboda",
+  "schemas": [
+   "SUBJUG",
+   "ENMUND",
+   "USHYPER"
+  ],
   "stars": 3,
   "above": [
    "Volnost",
@@ -2616,6 +2722,10 @@
   "deck_id": "deck_0009",
   "sort_order": 1,
   "name": "Nezdravý život",
+  "schemas": [
+   "VULILL",
+   "USHYPER"
+  ],
   "stars": 3,
   "above": [
    "Málo sexu",
@@ -2638,6 +2748,11 @@
   "deck_id": "deck_0009",
   "sort_order": 2,
   "name": "Nebezpečí",
+  "schemas": [
+   "VULILL",
+   "MISAB",
+   "ABINST"
+  ],
   "stars": 3,
   "above": [
    "Nejistá vazba",
@@ -2656,6 +2771,11 @@
   "deck_id": "deck_0009",
   "sort_order": 3,
   "name": "Nejistota a labilita",
+  "schemas": [
+   "VULILL",
+   "ABINST",
+   "NEGPES"
+  ],
   "stars": 3,
   "above": [
    "Neovládání se",
@@ -2678,6 +2798,10 @@
   "deck_id": "deck_0009",
   "sort_order": 4,
   "name": "Odcizení",
+  "schemas": [
+   "ISOLAL",
+   "DEFSH"
+  ],
   "stars": 3,
   "above": [
    "Sólo",
@@ -2700,6 +2824,10 @@
   "deck_id": "deck_0009",
   "sort_order": 5,
   "name": "Být lhostejný",
+  "schemas": [
+   "SELFSAC",
+   "EMOINH"
+  ],
   "stars": 3,
   "above": [
    "Nezajímat se",
@@ -2719,6 +2847,11 @@
   "deck_id": "deck_0009",
   "sort_order": 6,
   "name": "Nejasná identita",
+  "schemas": [
+   "LACKCOH",
+   "ENMUND",
+   "SUBJUG"
+  ],
   "stars": 3,
   "above": [
    "Nemít své místo",
@@ -2737,6 +2870,10 @@
   "deck_id": "deck_0009",
   "sort_order": 7,
   "name": "Bez sexu",
+  "schemas": [
+   "DEFSH",
+   "EMOINH"
+  ],
   "stars": 3,
   "above": [
    "Odpudivost",
@@ -2755,6 +2892,10 @@
   "deck_id": "deck_0009",
   "sort_order": 8,
   "name": "Úpadek",
+  "schemas": [
+   "FAIL",
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Zakrnění",
@@ -2773,6 +2914,11 @@
   "deck_id": "deck_0009",
   "sort_order": 9,
   "name": "Nesamostatnost",
+  "schemas": [
+   "DEPINC",
+   "FAIL",
+   "ENMUND"
+  ],
   "stars": 3,
   "above": [
    "Neschopnost",
@@ -2792,6 +2938,10 @@
   "deck_id": "deck_0009",
   "sort_order": 10,
   "name": "Závislost",
+  "schemas": [
+   "ENMUND",
+   "SUBJUG"
+  ],
   "stars": 3,
   "above": [
    "Připoutanost"
@@ -2809,6 +2959,11 @@
   "deck_id": "deck_0009",
   "sort_order": 11,
   "name": "Bez seberealizace",
+  "schemas": [
+   "LACKMEAN",
+   "SUBJUG",
+   "SELFSAC"
+  ],
   "stars": 3,
   "above": [
    "Málo koníčků",
@@ -2828,6 +2983,11 @@
   "deck_id": "deck_0009",
   "sort_order": 12,
   "name": "Přetvářka",
+  "schemas": [
+   "LACKCOH",
+   "DEFSH",
+   "APPREC"
+  ],
   "stars": 3,
   "above": [
    "Odpojení od sebe",
@@ -2846,6 +3006,9 @@
   "deck_id": "deck_0009",
   "sort_order": 13,
   "name": "Nesmyslnost",
+  "schemas": [
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Bez mise",
@@ -2866,6 +3029,11 @@
   "deck_id": "deck_0009",
   "sort_order": 14,
   "name": "Málo sebelásky",
+  "schemas": [
+   "DEFSH",
+   "PUNIT",
+   "SELFSAC"
+  ],
   "stars": 3,
   "above": [
    "Nespokojenost se sebou",
@@ -2885,6 +3053,10 @@
   "deck_id": "deck_0009",
   "sort_order": 15,
   "name": "Smrt",
+  "schemas": [
+   "VULILL",
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Letargie",
@@ -2903,6 +3075,11 @@
   "deck_id": "deck_0009",
   "sort_order": 16,
   "name": "Duševní nepohoda",
+  "schemas": [
+   "NEGPES",
+   "VULILL",
+   "USHYPER"
+  ],
   "stars": 3,
   "above": [
    "Vnitřní konflikty",
@@ -2925,6 +3102,10 @@
   "deck_id": "deck_0009",
   "sort_order": 17,
   "name": "Jednotvárnost",
+  "schemas": [
+   "INDISC",
+   "LACKMEAN"
+  ],
   "stars": 3,
   "above": [
    "Nuda a stereotyp",
@@ -2947,6 +3128,11 @@
   "deck_id": "deck_0009",
   "sort_order": 18,
   "name": "Nesvoboda",
+  "schemas": [
+   "SUBJUG",
+   "ENMUND",
+   "INDISC"
+  ],
   "stars": 3,
   "above": [
    "Uvěznění",
