@@ -1685,7 +1685,7 @@
 
   // ===================== UŽIVATELSKÁ DATA =====================
   var USER=loadUser();
-  function emptyUser(){ var u={favorites:{},read:[],last_seen:{},profile:{},daily:null,seen:{},onlyNew:true,rfSel:[],since:null,path:null,relax:[],favText:{},deckLevel:{}}; FAV_STORES.forEach(function(s){u.favorites[s]=[];}); return u; }
+  function emptyUser(){ var u={favorites:{},read:[],last_seen:{},profile:{},daily:null,seen:{},onlyNew:true,rfSel:[],since:null,path:null,relax:[],favText:{},deckLevel:{},sig:[]}; FAV_STORES.forEach(function(s){u.favorites[s]=[];}); return u; }
   function loadUser(){
     var u=emptyUser();
     try{ var d=JSON.parse(localStorage.getItem(STORE_KEY));
@@ -1700,6 +1700,7 @@
         if(Array.isArray(d.rfSel)) u.rfSel=d.rfSel;
         if(typeof d.since==="string") u.since=d.since;
         if(d.path&&typeof d.path==="object") u.path=d.path;       // program (V1 F5)
+        if(Array.isArray(d.sig)) u.sig=d.sig;                     // signály pro osobní výběr
         if(Array.isArray(d.relax)) u.relax=d.relax;               // deník relaxací (V1 F5)
         if(d.deckLevel&&typeof d.deckLevel==="object") u.deckLevel=d.deckLevel;   // hloubka her v Balíčcích karet
         if(d.favText&&typeof d.favText==="object") u.favText=d.favText;   // texty uložených karet (tiery 18. 12. 2026)
@@ -1893,7 +1894,20 @@
   }
   function favCount(){ return FAV_STORES.reduce(function(n,s){ return n+USER.favorites[s].length; },0); }
   function isFav(store,id){ return USER.favorites[store].indexOf(id)>-1; }
-  function toggleFav(store,id){ var a=USER.favorites[store],i=a.indexOf(id); if(i>-1)a.splice(i,1); else { a.push(id); markSeen(store,id); } favKeep(); saveUser(); }
+  function toggleFav(store,id){ var a=USER.favorites[store],i=a.indexOf(id); if(i>-1){ a.splice(i,1); sigDrop("fav",id); } else { a.push(id); markSeen(store,id); sig("fav",id); } favKeep(); saveUser(); }
+  // Signály pro osobní výběr (25. 12. 2026): co si člověk sám vybral nebo otevřel. Jen v telefonu, nikam se neposílá.
+  // USER.sig = [[den, druh, id, počet]]: fav = srdíčko, rf = přerámovaný jádrový pocit (klastr; počet = kolik pocitů z něj),
+  // open = otevřený strach, bolístka, článek, cvičení nebo hloubka karty, tag = štítek použitý ve filtru.
+  // Ukládá se surově, skóre schémat se počítá až při čtení (váhy i značky v datech jdou měnit zpětně).
+  // Totéž v jednom dni jednou. Swipování sem nepatří: pořadí karet určuje appka, ne člověk.
+  var SIG_MAX=2000, SIG_DETAIL={ articles:1, exercises:1 };
+  function sig(kind,id,n){
+    if(!id) return; var d=today(), a=USER.sig, i, e;
+    for(i=a.length-1;i>=0&&a[i][0]===d;i--){ e=a[i]; if(e[1]===kind&&e[2]===id){ if((n||1)>e[3]){ e[3]=n; saveUser(); } return; } }
+    a.push([d,kind,id,n||1]); if(a.length>SIG_MAX) a.splice(0,a.length-SIG_MAX); saveUser();
+  }
+  function sigDrop(kind,id){ USER.sig=USER.sig.filter(function(e){ return !(e[1]===kind&&e[2]===id); }); }
+  function sigTags(key){ (secState(key).tags||[]).forEach(function(t){ sig("tag",t); }); }
   // ===================== VERZE ZDARMA: STROPY (18. 12. 2026) =====================
   // Pravidla v local/poznamky/premium/tiery_rozhodnuti.md. Platí jen s window.MC_LOGIN a bez předplatného;
   // GitHub Pages (bez přihlášení) a předplatitele se netýkají. Počty karet zdarma řeže split_tiers.py, tady je chování:
@@ -4324,7 +4338,7 @@
     "* **Tmavý režim** zapnete v menu.",
     "* **Napište nám** (v menu) — co se líbí, co chybí, co nesedí. Ke konkrétní větě napíšete bublinkou vpravo pod kartami.",
     "## Vaše data",
-    "* Oblíbené a to, co jste viděli, se ukládá **jen ve vašem telefonu**, ne na internet. Nikdo jiný to nevidí.",
+    "* Oblíbené a to, co jste viděli, vybrali a otevřeli, se ukládá **jen ve vašem telefonu**, ne na internet. Nikdo jiný to nevidí.",
     "* Když vymažete data prohlížeče nebo změníte telefon, uložené položky zmizí. Proto si je občas **zazálohujte**: v menu **Nastavení → Uložit zálohu** (pošlete si soubor do mailu nebo na Disk). Na novém telefonu je vrátíte přes **Obnovit ze zálohy**. Jednou za měsíc vám appka sama připomene.",
     "## A hlavně",
     "Appka je průvodce, ne léčba. Pokud jde o vážné potíže, obraťte se na odborníka. Kontakty najdete v **První pomoci**."
@@ -4773,7 +4787,7 @@
     rfGate:function(g){ var rf=state.rf; rf.view=g||"gates"; if(g==="fears"){ rf.fearGroup=null; } if(g==="pains"){ rf.pain=null; rf.painCat=null; } scrollTop(); render(); },
     rfFearSearch:function(v){ state.rf.fearSearch=v; render(); refocus(v); },
     rfFearGroup:function(g){ state.rf.fearGroup=g; state.rf.view="fearGroup"; scrollTop(); render(); },
-    rfSituation:function(id){ state.rf.situation=id; state.rf.sitSel={}; state.rf.view="situation"; scrollTop(); render(); },
+    rfSituation:function(id){ sig("open",id); state.rf.situation=id; state.rf.sitSel={}; state.rf.view="situation"; scrollTop(); render(); },
     rfSitBack:function(){ var rf=state.rf; rf.view=rf.fearSearch.trim()||!rf.fearGroup?"fears":"fearGroup"; scrollTop(); render(); },
     rfSitToggle:function(cid){ var sel=state.rf.sitSel; if(!sel[cid]&&tooManyFeelings(sel)){ render(); return; } if(sel[cid]) delete sel[cid]; else sel[cid]=1; render(); },
     // Jádrové pocity pod strachem → triplet. S cid = jeden pocit (klik na jméno),
@@ -4793,7 +4807,7 @@
     rfPainCat:function(c){ state.rf.painCat=c; scrollTop(); render(); },
     // Z bolístky zpět: do její kategorie (když jsme přišli z kategorie), jinak na rozcestník bolístek.
     rfPainBack:function(){ state.rf.view="pains"; state.rf.pain=null; scrollTop(); render(); },
-    rfPain:function(id){ state.rf.pain=id; state.rf.painSel={}; state.rf.view="pain"; scrollTop(); render(); },
+    rfPain:function(id){ sig("open",id); state.rf.pain=id; state.rf.painSel={}; state.rf.view="pain"; scrollTop(); render(); },
     rfPainToggle:function(cid){ var rf=state.rf, sel=rf.painSel||(rf.painSel={}); if(sel[cid]) delete sel[cid]; else sel[cid]=1; render(); },
     rfPainOpen:function(cid){
       var rf=state.rf, p=itemIndex.pains[rf.pain]; if(!p||!p.cluster_ids) return;
@@ -4809,9 +4823,9 @@
     rfMore:function(){ state.rf.pageLimit+=50; render(); },
     // obsahové sekce
     secMode:function(key,m){ secState(key).mode=m; scrollTop(); render(); },
-    secFilter:function(key){ var s=secState(key); s.filterOpen=!s.filterOpen; render(); },
+    secFilter:function(key){ var s=secState(key); s.filterOpen=!s.filterOpen; if(!s.filterOpen) sigTags(key); render(); },
     secKw:function(key,v){ secState(key).kw=v; render(); var i=document.querySelector(".mc-fsheet .fkw"); if(i){ i.focus(); i.value=v; i.setSelectionRange(v.length,v.length); } },
-    filterShow:function(key){ secState(key).filterOpen=false; scrollTop(); render(); },
+    filterShow:function(key){ secState(key).filterOpen=false; sigTags(key); scrollTop(); render(); },
     filterKey:function(e,key){ if(e&&e.key==="Enter"){ e.preventDefault(); if(e.target&&e.target.blur) e.target.blur(); MC.filterShow(key); } },
     secTag:function(key,t){ var s=secState(key),i=s.tags.indexOf(t); if(i>-1)s.tags.splice(i,1); else s.tags.push(t); render(); },
     secDur:function(key,i){ var s=secState(key), p=s.durs.indexOf(i); if(p>-1) s.durs.splice(p,1); else s.durs.push(i); render(); },
@@ -4842,7 +4856,7 @@
     },
     // Detail si pamatuje, kde měl člověk seznam nascrollovaný (y); Zpět ho vrátí tam, ne na začátek.
     // Z detailu do detailu (řetěz cvičení) se nese původní místo v seznamu.
-    detail:function(type,id){ var y=state.detail?state.detail.y:(window.scrollY||0); state.detail={ type:type, id:id, tab:"body", chainOpen:false, y:y }; state.adminEdit=null; scrollTop(); render(); },
+    detail:function(type,id){ if(SIG_DETAIL[type]) sig("open",id); var y=state.detail?state.detail.y:(window.scrollY||0); state.detail={ type:type, id:id, tab:"body", chainOpen:false, y:y }; state.adminEdit=null; scrollTop(); render(); },
     detailBack:function(){ var y=state.detail&&state.detail.y; state.detail=null; state.adminEdit=null; render(); if(y>0){ try{ window.scrollTo(0,y); }catch(e){} } else scrollTop(); },
     detailTab:function(t){ if(state.detail) state.detail.tab=t; scrollTop(); render(); },
     detailChain:function(){ if(state.detail) state.detail.chainOpen=!state.detail.chainOpen; render(); },
@@ -4861,7 +4875,7 @@
       render();
     },
     deckBack:function(){ state.decks.id=null; scrollTop(); render(); },
-    deep:function(id){ state.deep=id; state.deepSel={}; render(); },
+    deep:function(id){ sig("open",id); state.deep=id; state.deepSel={}; render(); },
     deepToggle:function(cid){ var s=state.deepSel; if(s[cid]) delete s[cid]; else s[cid]=1; render(); },
     deepReset:function(){ state.deepSel={}; render(); },
     deepOpen:function(cid){
@@ -5014,7 +5028,7 @@
     }
   };
 
-  function enterRfDetail(){ state.rf.view="detail"; state.rf.activeType="reframings"; state.rf.pageLimit=50; scrollTop(); render(); }
+  function enterRfDetail(){ state.rf.detailClusters.forEach(function(c){ sig("rf",c.cluster_id,c.count); }); state.rf.view="detail"; state.rf.activeType="reframings"; state.rf.pageLimit=50; scrollTop(); render(); }
   // Po překreslení vrátí kurzor do hledacího pole (render ho nahradil).
   function refocus(v){ var s=document.getElementById("mc-search"); if(s){ s.focus(); s.value=v; s.setSelectionRange(v.length,v.length); } }
   function scrollTop(){ var r=document.getElementById("mc-root"); if(r&&r.scrollIntoView) r.scrollIntoView({block:"start"}); }
