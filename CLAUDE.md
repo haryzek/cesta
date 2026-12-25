@@ -25,7 +25,7 @@ Projekt se jmenuje **Moje cesta**. Nikam nedávej žádný jiný název značky 
 
 ## Fáze — kde jsme (důležité pro to, jak pracovat)
 
-**Teď (25. 12. 2026): V1 nasazená, před spuštěním.** Obsah je prakticky hotový; zbývají notifikace a badges, design overhaul, sdílení, čištění a spuštění. **Kde přesně jsme a co je další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`, čti ho na začátku spolu s nápadníkem.**
+**Teď (25. 12. 2026): V1 nasazená, před spuštěním.** Obsah je prakticky hotový; zbývá dodělat notifikace (kroky 1–3 ze 7 hotové, nenasazené), design overhaul, sdílení, čištění a spuštění. **Kde přesně jsme a co je další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`, čti ho na začátku spolu s nápadníkem.**
 
 **Admin zatím neexistuje.** Obsah se připravuje lokálně (zdroje v `local/`, buildy do `data/`), ID i `sort_order` řeší buildy. Až admin bude, převezme ID i řazení.
 
@@ -158,7 +158,7 @@ Na mobilu: `https://haryzek.github.io/cesta/` → rozcestník → „Moje cesta"
 - **`sort_order`** = pořadí. U tripletu **lokální per cluster** (restart na 1, hustě 1..N bez děr). U plochého obsahu globální v souboru.
 - **`tier`** = `free` nebo `premium`, nikdy nic jiného.
 - **Tagy** vždy lowercase a **výhradně z `local/data_wip/tagy.json`**. Nikdy nezakládej druhou kopii seznamu.
-- **`schemas`** = EMS kódy, první = nejsilnější. **Cluster má 5, obsah 0–3** (od 25. 12. 2026; prázdné pole je v pořádku, radši míň než výplň). **Zdroj značek = `local/data_wip/schemata_wip/*.txt`** (měřítko `pravidla.md`, přehled `prehled.md`), do dat je píše `zapis.py`, pak rebuild cvičení a `build_decks.py`. Nová otázka, citát, článek, cvičení nebo imaginace = řádek v příslušném `.txt`, jinak `zapis.py` spadne. Appka je zatím nečte (osobní výběr přijde s notifikacemi).
+- **`schemas`** = EMS kódy, první = nejsilnější. **Cluster má 5, obsah 0–3** (od 25. 12. 2026; prázdné pole je v pořádku, radši míň než výplň). **Zdroj značek = `local/data_wip/schemata_wip/*.txt`** (měřítko `pravidla.md`, přehled `prehled.md`), do dat je píše `zapis.py`, pak rebuild cvičení a `build_decks.py`. Nová otázka, citát, článek, cvičení nebo imaginace = řádek v příslušném `.txt`, jinak `zapis.py` spadne. Čte je osobní výběr (`persScore`, `todayPick`).
 
 Prefixy ID podle souborů: `cl_`, `feel_`, `crisis_`, `body_`, `art_`, `ex_`, `sec_`, `chain_`, `ref_`, `refq_`, `refa_`, `inspir_`, `quest_`, `fear_`, `sit_`, `pain_`, `hl_` (hláška pod bolístkou), `sitr_` (věta pod konkrétním strachem), `deck_` (balíček), `dc_` (karta balíčku). Poslední dvě od 6. 11. 2026 místo klíčů podle pořadí; nová věta bez ID: `build_pains` dá max+1 sám, `build_fears` se zastaví a chce ji doplnit ručně. Před ostrým vydáním se dá celá databáze jednou přečíslovat načisto (Bob, 6. 11.), po vydání už ID nikdy.
 
@@ -260,7 +260,7 @@ Admin je taky autorita nad ID: v ostré verzi je přiděluje při vytvoření, `
 ## Klíčové algoritmy (plné znění v README)
 
 - **Merged interleaving** (výběr 2+ pocitů) — kolové, ne rozprostřené; v kole vydá cluster tolik položek, kolik z něj bylo vybráno pocitů; pořadí clusterů podle počtu vybraných pocitů, remíza podle `sort_order`. Bresenham/largest-remainder byl zvážený a **zamítnutý** — neobnovovat.
-- **Doporučování obsahu** — skóruje jen přes pozice 1–2 schémat kandidáta (pozice 3–5 jsou šum), práh na nule (raději nic než nerelevantní), šířka je jen tie-break. `VAHY_POZIC = [5, 4]` je jediný laditelný prvek.
+- **Doporučování obsahu** (původní návrh z README, nenapsaný; v appce od 25. 12. 2026 běží `persScore` a `todayPick` podle `pravidla_novinky.md`) — skóruje jen přes pozice 1–2 schémat kandidáta (pozice 3–5 jsou šum), práh na nule (raději nic než nerelevantní), šířka je jen tie-break. `VAHY_POZIC = [5, 4]` je jediný laditelný prvek.
 
 Když sáhneš do těchhle algoritmů, přečti si v README i „proč" — jsou tam vědomá rozhodnutí, která nevypadají samozřejmě.
 

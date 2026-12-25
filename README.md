@@ -33,7 +33,7 @@ Appka přidaná na plochu jede i bez signálu (hotel, letadlo, metro). Stará se
 - **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 24 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + pro V1 `course.json`, `paths.json`, `decks.json`, `deck_cards.json`, `releases.json` a `personal.json`; `VERSION` mc-v9). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
 - **HTML a JSON: network-first se 4s timeoutem** (`NET_TIMEOUT`), při výpadku nebo timeoutu sáhne do cache. Online se appka chová jako dřív — push je po zavření a otevření hned vidět. Navigace bez cache spadne aspoň na `cesta.html`.
 - **Fonty (Google Fonts) a obrázky: cache-first**, na pozadí se obnoví.
-- **Verze:** konstanta `VERSION` (teď `mc-v8`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
+- **Verze:** konstanta `VERSION` (teď `mc-v9`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
 - **Registrace:** `initSW()` na konci `cesta.html`, jen přes https nebo localhost, `updateViaCache:"none"`. Uvnitř Miowebu registrace tiše selže (jiný origin) a appka jede jako dosud.
 
 ### Free a Premium
@@ -486,7 +486,7 @@ Vlastní proměnné nad rámec handoffu: `--tone`/`--tone-soft` (barva sekce), `
 ### Obal aplikace
 
 - **Hlavička** je vždy nahoře: vlevo hamburger (otevře menu se seznamem sekcí), uprostřed název „Moje cesta", vpravo srdíčko (vstup do Oblíbených) — **obrysové, plné jen když jsem v Oblíbených** (dřív se plnilo, když bylo cokoli uloženo; ten signál nikomu nic neříkal). U hamburgeru se při novém obsahu zobrazí badge s počtem novinek; v menu je počet novinek i na řádku dotčené sekce. Klik na název i na název v menu vede na úvod.
-- **Úvodní stránka** — štítek „Dnešní citát" + náhodný citát s autorem. Na ostré `app.` od 21. 12. 2026 (`HOME_TILES`, `homeTiles()`): přes celou šířku Balíčky karet (hlavní tahák, první), Kurz, Program; pod nimi 8 dlaždic Moje cesta / Moje oblíbené, Cvičení / Přerámování myšlenek, Články / Tělesné příznaky, První pomoc / Důležité kontakty. Otázky k zamyšlení a Citáty jsou uvnitř balíčků a v menu. Bez přihlášení (GitHub Pages) **8 dlaždic** po párech v pořadí registru: Moje cesta / Cvičení, Přerámování / Otázky k zamyšlení, Citáty / Články, Tělesné příznaky / První pomoc. **První pomoc je dole u palce** (pořadí 12. 9. 2026 — lidé appku nepoužívají primárně pro krizi, ale když ji potřebují, má být na dosah). **O appce dlaždici nemá** (`tile:false`), jen řádek v menu — devátá dlaždice by trčela sama. Dlaždice vyplní zbytek výšky okna; pod 700px se samy zúží, aby se vešly bez scrollování.
+- **Úvodní stránka** — štítek „Dnešní citát" + náhodný citát s autorem. Na ostré `app.` od 21. 12. 2026 (`HOME_TILES`, `homeTiles()`): přes celou šířku Balíčky karet (hlavní tahák, první), Nové a zajímavé (od 25. 12. 2026), Kurz, Program; pod nimi 8 dlaždic Moje cesta / Moje oblíbené, Cvičení / Přerámování myšlenek, Články / Tělesné příznaky, První pomoc / Důležité kontakty. Otázky k zamyšlení a Citáty jsou uvnitř balíčků a v menu. Bez přihlášení (GitHub Pages) **8 dlaždic** po párech v pořadí registru: Moje cesta / Cvičení, Přerámování / Otázky k zamyšlení, Citáty / Články, Tělesné příznaky / První pomoc. **První pomoc je dole u palce** (pořadí 12. 9. 2026 — lidé appku nepoužívají primárně pro krizi, ale když ji potřebují, má být na dosah). **O appce dlaždici nemá** (`tile:false`), jen řádek v menu — devátá dlaždice by trčela sama. Dlaždice vyplní zbytek výšky okna; pod 700px se samy zúží, aby se vešly bez scrollování.
 - **Menu** (z hamburgeru) — sekce v pořadí registru s oddělovacími linkami (`sep` na položce): Moje cesta, Cvičení | Přerámování, Otázky, Citáty, Články | Tělesné příznaky, První pomoc, Důležité kontakty | Moje oblíbené (s počtem), Tmavý/Světlý režim, O appce.
 
 ### Dnešní citát
@@ -693,6 +693,10 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ---
 
+### Nové a zajímavé (jen ostrá appka, od 25. 12. 2026)
+
+Dva bloky: **Nové** (co přibylo ve vydání, `data/releases.json`) a **Mohlo by vás zajímat** (osobní výběr 10 karet, článku a cvičení, počítaný jen v telefonu). Výběr se mění s novým vydáním, s prvním signálem a tlačítkem „Vybrat další“. Čísla novinek na dlaždicích a v menu zhasíná návštěva sekce. Úplná pravidla: `local/poznamky/premium/pravidla_novinky.md`.
+
 ### Balíčky karet (jen ostrá appka, od 21. 12. 2026)
 
 První široká dlaždice na úvodní stránce. Rozcestník má od 24. 12. 2026 sekce s nadpisy **Čtení** (Citlivosti, Citáty), **Otázky** (Základ, Vztahy, Já, Živost, Přesah, Všechny otázky, 36 otázek pro dva) a **Hry** (Imaginace, Emoce, Potřeby, Strachy, Schopnosti, Části); pilulky nahoře ukážou jen jednu sekci. Citáty a Všechny otázky vedou do svých sekcí. **Balíček otázek** je okno do `questions.json` podle pole `need`: srdíčka a viděné jsou společné se sekcí Otázky k zamyšlení, otázky jsou proložené podle potřeb (`spreadBy`), první karta je návod. **Citlivosti** = 18 maladaptivních schémat, jedna karta na schéma, pevné pořadí podle tištěných karet, před nimi úvodní karta. Proud se chová jako ostatní (srdíčko, „Jen nové“, seznam). Tlačítko **Do hloubky** otevře vrstvu přes celou obrazovku (`viewDeep`): o čem to je, jádrové pocity, původ a nenaplněné potřeby, potřeby a strachy, přesvědčení, strategie přežití, kudy dál a „Co s tím?“ (pět jádrových pocitů z `cluster_ids`, vedou do Přerámování).
@@ -734,6 +738,8 @@ Režim škrtání pro Boba na road trip — tři akce nad koncovým obsahem, nic
 - **Propsání do zdrojů** (triplet `klastry/` — párování podle ID / `vyber_nase.json` / `brany_reframings.md`) udělá skript `apply_admin.py` z exportu — po road tripu, zatím nenapsaný.
 
 ## Doporučování obsahu
+
+> **V appce je od 25. 12. 2026 jiný, novější systém** (jen ostrá appka, zatím nenasazený): signály `USER.sig` → skóre 21 schémat `persScore()` → blok „Mohlo by vás zajímat“ na stránce Nové a zajímavé. Platí pravidla `local/poznamky/premium/pravidla_novinky.md`, váhy `local/data_wip/schemata_wip/mapa.json`. Text níž je původní návrh (nenapsaný), nech ho jako zdůvodnění.
 
 Odpovídá na otázku „který obsah nabídnout na základě toho, co uživatel dlouhodobě prožívá". Platí pro typy s polem `schemas`: články, cvičení, otázky, citáty a Imaginace (poslední tři od 25. 12. 2026). Každý typ se skóruje zvlášť, obsah se mezi typy nemíchá. Položka s prázdným polem se nedoporučuje, jen se normálně zobrazuje.
 
