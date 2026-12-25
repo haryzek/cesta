@@ -30,7 +30,7 @@ Repozitář je veřejný (vyžaduje to Pages) — u prototypových dat je to př
 
 Appka přidaná na plochu jede i bez signálu (hotel, letadlo, metro). Stará se o to service worker `sw.js` v kořeni:
 
-- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 22 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + pro V1 `course.json`, `paths.json`, `decks.json` a `deck_cards.json`; `VERSION` mc-v8). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
+- **Precache při instalaci:** obal (`./`, `index.html`, `cesta.html`, `manifest.json`, ikony) + všech 24 JSONů z `data/` (16 obsahových + generovaný `tag_groups.json` + `contacts.json` + pro V1 `course.json`, `paths.json`, `decks.json`, `deck_cards.json`, `releases.json` a `personal.json`; `VERSION` mc-v9). První návštěva online stáhne ~1,3 MB gzip, pak je všechno v cache. Jeden 404 instalaci neshodí (soubory se přidávají po jednom).
 - **HTML a JSON: network-first se 4s timeoutem** (`NET_TIMEOUT`), při výpadku nebo timeoutu sáhne do cache. Online se appka chová jako dřív — push je po zavření a otevření hned vidět. Navigace bez cache spadne aspoň na `cesta.html`.
 - **Fonty (Google Fonts) a obrázky: cache-first**, na pozadí se obnoví.
 - **Verze:** konstanta `VERSION` (teď `mc-v8`) je v názvu cache, při aktivaci se smažou všechny `mc-*` cache jiné verze. **Když měníš `sw.js` nebo seznam precache, bumpni `VERSION`.** Nový JSON v `data/` = přidat do `DATA_FILES`, jinak offline chybí.
@@ -887,7 +887,7 @@ cesta/
 ├── cesta.html     ★ aplikace — jediný živý HTML soubor
 ├── manifest.json            PWA (spuštění z plochy mobilu)
 ├── sw.js                    service worker — offline režim (precache obalu i dat)
-├── data/                    22 JSONů (16 obsahových + tag_groups, contacts, course, paths, decks, deck_cards)
+├── data/                    24 JSONů (16 obsahových + tag_groups, contacts, course, paths, decks, deck_cards, releases, personal)
 ├── assets/                  ikony
 ├── README.md                tento dokument — jak věci JSOU
 ├── CLAUDE.md                pracovní brífink pro Claude Code
