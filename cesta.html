@@ -3434,6 +3434,7 @@
   // ---- Dnešní výběr: 10 karet, článek a cvičení, všechno ještě neviděné. Drží celý den (USER.pick), ať se nemění pod rukama.
   // Bez signálu (nebo s vypnutým výběrem) od všeho trochu a bez přerámování: cizí pocit nemá appka co podsouvat.
   var PICK_N=10;
+  var PICK_NO={ words:1, pair:1 };   // slovní karty a 36 otázek dávají smysl jen ve své hře, ne samy (Bob, 25. 12. 2026)
   function todayPick(){
     var P=persScore(), k=[today(),P?1:0,freeUser()?1:0].join("|");
     if(USER.pick&&USER.pick.k===k) return USER.pick;
@@ -3442,7 +3443,7 @@
     var aff=function(codes){ if(!P) return 1; var v=schVec(codes), a=0; Object.keys(v).forEach(function(c){ a+=v[c]*(P.s[c]||0)/P.sum*(R[c]||1); }); return a+.01; };
     var used={};   // první schéma už vybraných: další na totéž téma jde níž
     var take=function(dk,n){
-      var l=(flat[dk]||[]).filter(function(x){ var y=nwItem(x.id); return y&&y.it&&!skip[x.id]&&!nwSeen(y)&&!had[x.id]&&!nwRisky(y)&&!DEEP_EX[x.id]&&!x.warning&&!x.set&&(!P||(x.schemas||[]).length||dk==="inspirations"); })
+      var l=(flat[dk]||[]).filter(function(x){ var y=nwItem(x.id); return y&&y.it&&!skip[x.id]&&!nwSeen(y)&&!had[x.id]&&!nwRisky(y)&&!DEEP_EX[x.id]&&!x.warning&&!(dk==="deck_cards"&&PICK_NO[(deckById(x.deck_id)||{}).kind])&&(!P||(x.schemas||[]).length||dk==="inspirations"); })
         .map(function(x){ return { x:x, c:(x.schemas||[])[0]||"", w:aff(x.schemas)*(.6+.8*dayRnd(x.id)) }; }), out=[];
       while(out.length<n&&l.length){
         var b=0, i, val=function(o){ return o.w*Math.pow(.55,used[o.c]||0); };
@@ -3458,10 +3459,15 @@
         .sort(function(a,b){ return b.w-a.w; }).some(function(o){
           var types=rf.length===2?["questions_rf","reframings"]:["reframings","questions_rf","actions"];   // třetí karta radši otázka
           types.some(function(t){ var it=rfList(t,o.c).filter(function(x){ return !skip[x.id]&&!isSeen(storeOf(t),x.id); })[0]; if(it) rf.push(it.id); return !!it; });
-          return rf.length>=4;
+          return rf.length>=PICK_N;
         });
     }
-    var q=take("questions",P?3:4), i=take("inspirations",P?2:4), d=take("deck_cards",PICK_N-rf.length-q.length-i.length), cards=[], g=[q,rf,i,d], more;
+    var q=take("questions",P?3:4), i=take("inspirations",P?2:4), d=take("deck_cards",PICK_N-rf.length-q.length-i.length), cards=[], g, more, xr=rf.splice(4);
+    // Když některý druh dojde, místo dorovnají otázky, citáty a další pocity.
+    q.concat(i).forEach(function(id){ skip[id]=1; });
+    ["questions","inspirations"].forEach(function(t,k){ var m=PICK_N-rf.length-q.length-i.length-d.length; if(m>0){ var a=take(t,m); (k?i:q).push.apply(k?i:q,a); } });
+    while(xr.length&&rf.length+q.length+i.length+d.length<PICK_N) rf.push(xr.shift());
+    g=[q,rf,i,d];
     do{ more=false; g.forEach(function(a){ if(a.length){ cards.push(a.shift()); more=true; } }); }while(more);
     used={};
     USER.pick={ k:k, p:!!P, c:cards, a:take("articles",1)[0]||null, e:take("exercises",1)[0]||null }; saveUser();
@@ -5534,19 +5540,28 @@
     }
     return null;   // domovská obrazovka (a souhlas) → gesto opouští appku
   }
-  var BACK_SKIP=false;
+  // Chrome při gestu zpět přeskakuje kroky historie, které stránka přidala bez ťuknutí uživatele. Krok přidaný až po gestu
+  // by tedy druhé gesto za sebou přeskočilo a vyhodilo z appky. Proto se při ťuknutí připraví zásoba a gesta ji jen ubírají.
+  // Ověření: local/tests/chrome_back.mjs (jsdom tohle chování nemá).
+  var BACK_SKIP=false, BACK_STOCK=10, BACK_TAP=false, BACK_AT=0;
+  function backAt(){ var hs=history.state; return hs&&hs.mcGuard?+hs.mcGuard||1:0; }
   function syncBack(){
     try{
-      var hs=history.state, guard=!!(hs&&hs.mcGuard);
-      if(backTarget()&&hasConsent()){ if(!guard) history.pushState({mcGuard:1},""); }
-      // Doma zbytečný strážný krok uklidit, ať gesto odchází hned napoprvé.
-      else if(guard){ BACK_SKIP=true; history.back(); }
+      var at=backAt();
+      if(backTarget()&&hasConsent()){ var n=BACK_TAP?BACK_STOCK:1; while(at<n) history.pushState({mcGuard:++at},""); }
+      // Doma zbytečné strážné kroky uklidit, ať gesto odchází hned napoprvé.
+      else if(at&&!BACK_SKIP){ BACK_SKIP=true; history.go(-at); }
+      BACK_AT=at;
     }catch(e){}
   }
   function initBack(){
-    try{ if(!(history.state&&history.state.mcGuard)) history.replaceState({mcBase:1},""); }catch(e){}
+    try{ if(!backAt()) history.replaceState({mcBase:1},""); }catch(e){}
+    ["click","keydown"].forEach(function(t){ window.addEventListener(t,function(){ BACK_TAP=true; },true); });
     window.addEventListener("popstate",function(){
-      if(BACK_SKIP){ BACK_SKIP=false; return; }
+      var from=BACK_AT; BACK_AT=backAt();
+      if(BACK_SKIP){ BACK_SKIP=false; syncBack(); return; }
+      if(BACK_AT>from){ syncBack(); return; }   // tlačítko Vpřed: v appce nic nedělá
+      BACK_TAP=false;
       var t=backTarget();
       if(t) t(); else syncBack();
     });
