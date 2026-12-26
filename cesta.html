@@ -1021,6 +1021,8 @@
   .mc-login-in:focus{ border-color:var(--tone); }
   .mc-login-in::placeholder{ color:var(--muted); }
   .mc-login-code{ font-family:var(--mono); font-size:24px; letter-spacing:.35em; text-align:center; }
+  .mc-login-form .mc-consent-row{ font-size:15px; }
+  .mc-login-form .mc-news-hint{ margin:-4px 2px 4px; font-family:var(--sans); font-size:13.5px; line-height:1.5; color:var(--muted); }
   .mc-login-form .mc-fab{ width:100%; margin:0; }
   .mc-login-form .mc-fab:disabled{ opacity:.5; cursor:default; }
   .mc-login-err{ margin:0; font-family:var(--sans); font-size:14px; line-height:1.45; color:var(--accent); }
@@ -2444,6 +2446,9 @@
     bs=bs||[]; if(bs.indexOf("relax")>=0) bs=bs.filter(function(b){ return b!=="zaklad"; });   // 3 základní jsou součástí všech relaxací
     return bs.map(function(b){ return BUNDLE_NAMES[b]||b; });
   }
+  // Novinky e-mailem (26. 12. 2026): nepovinný souhlas na přihlášení. Klíč i znění musí sedět s NEWS_TEXTS v local/app/lib/newsletter.js
+  // (hlídá test_news_mail.js); změna textu = nový klíč. Odesílá se až s kódem, nezaškrtnuto = o novinkách se nic nemění.
+  var NEWS_LOGIN={ id:"p1", t:"Chci dostávat e-mailem novinky, články a občas nabídku, zhruba jednou týdně." };
   function viewLogin(){
     var L=state.login, err=L.err?'<p class="mc-login-err" role="alert">'+esc(L.err)+'</p>':'';
     if(L.step==="code"){
@@ -2458,9 +2463,11 @@
         '<button class="mc-login-link" onclick="MC.loginFix()">Opravit e-mail</button></div></div>';
     }
     return '<div class="mc-consent mc-login"><div class="mc-detail-title">Váš e-mail</div>'+
-      '<div class="mc-about mc-consent-text"><p>Zadáním e-mailu získáte zdarma přístup do appky a přihlásíte se k odběru novinek, ze kterého se můžete kdykoli odhlásit.</p></div>'+
+      '<div class="mc-about mc-consent-text"><p>Appka je zdarma. Na e-mail vám pošleme kód pro přihlášení.</p></div>'+
       '<form class="mc-login-form" onsubmit="MC.loginEmail();return false">'+
       '<input id="mc-login-email" class="mc-login-in" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Váš e-mail" aria-label="E-mail" value="'+esc(L.email||"")+'">'+err+
+      '<button id="mc-login-news" type="button" role="checkbox" class="mc-consent-row" onclick="MC.loginNews()" aria-pressed="'+(L.news?"true":"false")+'" aria-checked="'+(L.news?"true":"false")+'"><span class="mc-check '+(L.news?"on":"")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span>'+esc(NEWS_LOGIN.t)+'</span></button>'+
+      '<p class="mc-news-hint">Nepovinné. Odhlásit se můžete kdykoli.</p>'+
       '<button class="mc-fab" type="submit" '+(L.busy?"disabled":"")+'>'+(L.busy?"Posílám…":"Poslat kód")+'</button></form>'+
       '<p class="mc-login-note"><a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">Zásady zpracování osobních údajů</a></p></div>';
   }
@@ -4926,13 +4933,18 @@
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(L.email)){ L.err="Zkontrolujte prosím e-mail."; render(); return; }
       loginSend(false);
     },
+    // Zaškrtnutí jen přepíše políčko v DOM: překreslení by smazalo rozepsaný e-mail.
+    loginNews:function(){
+      var L=state.login, b=document.getElementById("mc-login-news"); L.news=!L.news; if(!b) return;
+      b.setAttribute("aria-pressed",String(L.news)); b.setAttribute("aria-checked",String(L.news)); b.querySelector(".mc-check").classList.toggle("on",L.news);
+    },
     loginResend:function(){ loginSend(true); },
     loginFix:function(){ var L=state.login; L.step="email"; L.err=""; L.code=""; render(); },
     loginCode:function(){
       var el=document.getElementById("mc-login-code"), L=state.login; L.code=(el&&el.value||"").replace(/\D/g,""); L.err="";
       if(L.code.length!==6){ L.err="Kód má šest číslic."; render(); return; }
       L.busy=true; render();
-      api("login/verify",{email:L.email,code:L.code}).then(function(j){
+      api("login/verify",L.news?{email:L.email,code:L.code,news:NEWS_LOGIN.id}:{email:L.email,code:L.code}).then(function(j){
         L.busy=false;
         if(j.ok&&j.token){ saveAuth({token:j.token,email:j.email,bundles:j.bundles||[],premium:!!j.premium,paid_until:j.paid_until||null,until_day:j.until_day||null,at:Date.now()}); state.login={step:"email"}; state.page="home"; scrollTop(); render(); }
         else { L.err=j.error||"Kód nesedí. Zkuste to prosím znovu."; render(); }
