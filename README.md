@@ -739,7 +739,7 @@ Režim škrtání pro Boba na road trip — tři akce nad koncovým obsahem, nic
 
 ## Doporučování obsahu
 
-> **V appce je od 25. 12. 2026 jiný, novější systém** (jen ostrá appka, zatím nenasazený): signály `USER.sig` → skóre 21 schémat `persScore()` → blok „Mohlo by vás zajímat“ na stránce Nové a zajímavé. Platí pravidla `local/poznamky/premium/pravidla_novinky.md`, váhy `local/data_wip/schemata_wip/mapa.json`. Text níž je původní návrh (nenapsaný), nech ho jako zdůvodnění.
+> **V appce je od 25. 12. 2026 jiný, novější systém** (jen ostrá appka, nasazený 26. 12. 2026): signály `USER.sig` → skóre 21 schémat `persScore()` → blok „Mohlo by vás zajímat“ na stránce Nové a doporučené. Platí pravidla `local/poznamky/premium/pravidla_novinky.md`, váhy `local/data_wip/schemata_wip/mapa.json`. Text níž je původní návrh (nenapsaný), nech ho jako zdůvodnění.
 
 Odpovídá na otázku „který obsah nabídnout na základě toho, co uživatel dlouhodobě prožívá". Platí pro typy s polem `schemas`: články, cvičení, otázky, citáty a Imaginace (poslední tři od 25. 12. 2026). Každý typ se skóruje zvlášť, obsah se mezi typy nemíchá. Položka s prázdným polem se nedoporučuje, jen se normálně zobrazuje.
 
