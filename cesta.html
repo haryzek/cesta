@@ -3518,6 +3518,11 @@
     o.cards.sort(function(a,b){ return (b.own?1:0)-(a.own?1:0); });   // napřed k pocitům, které používá
     return o;
   }
+  // Víc vydání od poslední návštěvy (kdo dlouho nepřišel): jeden nadpis „N vydání od …“, pod ním jejich názvy, karty jsou slité dohromady.
+  function nwRelMany(l){
+    var d=l[0].date.split("-");
+    return '<div class="nw-rel"><b>'+l.length+' vydání od '+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</b><p>'+l.map(function(r){ return esc(r.title); }).join(' · ')+'</p></div>';
+  }
   function nwList(arr,ex){
     return (arr.length||ex.length)?'<ul class="mc-cards">'+arr.map(function(it){ return contentCard("articles",CONTENT.articles,it); }).join("")+ex.map(function(it){ return contentCard("exercises",CONTENT.exercises,it); }).join("")+'</ul>':"";
   }
@@ -3528,7 +3533,7 @@
     var h=secHead("news","Nové a zajímavé",""), left=mine.filter(function(x){ return !nwSeen(x); }).length;
     if(sh.l.length){
       var r=sh.l[sh.l.length-1], d=r.date.split("-"), n=N.cards.length;
-      h+='<section class="dk-sec nw"><h2>'+(sh.fresh?"Nové":"Naposledy přibylo")+'</h2>'+(sh.fresh?'<p class="nw-why">Co jsme právě přidali.</p>':'')+'<div class="nw-rel"><b>'+esc(r.title)+'</b>'+(r.text?'<p>'+esc(r.text)+'</p>':'')+'<p class="d">'+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</p></div>';
+      h+='<section class="dk-sec nw"><h2>'+(sh.fresh?"Nové":"Naposledy přibylo")+'</h2>'+(sh.fresh?'<p class="nw-why">Co jsme právě přidali.</p>':'')+(sh.l.length>1?nwRelMany(sh.l):'<div class="nw-rel"><b>'+esc(r.title)+'</b>'+(r.text?'<p>'+esc(r.text)+'</p>':'')+'<p class="d">'+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</p></div>');
       if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,sh.fresh?"Nové karty":"Karty z vydání","Projděte si je jednu po druhé.",plKind(n),"MC.newsCards('new')")+'</div>';
       h+=nwList(N.art.map(it),N.ex.map(it));
       if(N.moved&&!n&&!N.art.length&&!N.ex.length) h+='<p class="nw-why">Najdete to hned níž, mezi tím, co by vás mohlo zajímat.</p>';
