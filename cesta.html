@@ -1048,6 +1048,7 @@
   .mc-tile-badge{ min-width:22px; height:22px; border-radius:11px; font-family:var(--sans); font-size:12.5px; font-variant-numeric:tabular-nums; }
   .mc-tile-wide .mc-tile-badge{ top:50%; right:16px; transform:translateY(-50%); }
   .mc-new{ display:inline-flex; align-items:center; padding:2px 8px; border-radius:20px; background:var(--accent-dim); color:var(--accent); font-family:var(--sans); font-size:11.5px; font-weight:700; line-height:1.4; letter-spacing:0; white-space:nowrap; }
+  .mc-card-kind{ margin-bottom:4px; font-family:var(--sans); font-size:12.5px; font-weight:700; line-height:1.3; color:var(--tone); }
   .sc-foot-l .mc-new{ margin-left:6px; }
   .dk-row .n .mc-new{ margin-left:8px; }
   .nw-rel{ margin:8px var(--gutter) 14px; }
@@ -1648,8 +1649,8 @@
   // dlaždice. Pořadí = pořadí v menu i dlaždicích; sep = oddělovací linka
   // před položkou v menu. První pomoc dole, u palce.
   var SECTIONS = [
-    // Nové a zajímavé (25. 12. 2026): jen s MC_LOGIN, na úvodní stránce druhá široká dlaždice (viewHome).
-    { key:"news",         label:"Nové a zajímavé",  icon:"news",         kind:"news",      tile:false, login:true, tone:"teal" },
+    // Nové a doporučené (25. 12. 2026): jen s MC_LOGIN, na úvodní stránce druhá široká dlaždice (viewHome).
+    { key:"news",         label:"Nové a doporučené",  icon:"news",         kind:"news",      tile:false, login:true, tone:"teal" },
     { key:"journey",      label:"Moje cesta",       icon:"journey",      kind:"journey",   tile:true, tone:"teal" },
     // Kurz (V1 F4, 11. 12. 2026): jen s window.MC_LOGIN (login:true). Do F8 široká dlaždice přes celou šířku nad ostatními (viewHome).
     { key:"kurz",         label:"Kurz",             icon:"kurz",         kind:"kurz",      tile:false, login:true, tone:"teal" },
@@ -1688,7 +1689,7 @@
     kurz:{ b:null, g:null, lock:null, v:null, pending:false },
     prog:{ week:null, intro:false, entry:null, fin:false },   // Program: otevřený týden, úvod, zápis relaxace (modal)   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
     decks:{ id:null, sec:null },   // Balíčky karet: otevřený balíček, zapnutá pilulka sekce (cteni | otazky | hry)
-    news:{ view:null },         // Nové a zajímavé: otevřený proud karet (new | mine)
+    news:{ view:null },         // Nové a doporučené: otevřený proud karet (new | mine)
     deepSel:{},                 // pocity zaškrtnuté na konci Do hloubky („Co s tím?“)
     deep:null,                  // Do hloubky: ID karty, vrstva přes celou obrazovku (i z Oblíbených)
     contacts:{ centers:false, kraj:null, chats:false, last:ctKrajSaved() },
@@ -3371,7 +3372,7 @@
     }
     h+='</div>'+progBanner()+'<div class="mc-tiles'+(LOGIN?' wide':'')+'">';
     if(LOGIN) h+='<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'decks\')"><span class="mc-tile-ic">'+IC.deck+'</span><span class="mc-tile-name">Balíčky karet<span class="mc-tile-sub">Citlivosti, otázky k zamyšlení, citáty</span></span>'+newBadge("decks","mc-tile-badge")+'</button>'+
-      '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'news\')"><span class="mc-tile-ic">'+IC.news+'</span><span class="mc-tile-name">Nové a zajímavé<span class="mc-tile-sub">Co přibylo a co by vás mohlo zajímat</span></span>'+newBadge("news","mc-tile-badge")+'</button>'+
+      '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'news\')"><span class="mc-tile-ic">'+IC.news+'</span><span class="mc-tile-name">Nové a doporučené<span class="mc-tile-sub">Co přibylo a co by vás mohlo zajímat</span></span>'+newBadge("news","mc-tile-badge")+'</button>'+
       '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'kurz\')"><span class="mc-tile-ic">'+IC.kurz+'</span><span class="mc-tile-name">Kurz<span class="mc-tile-sub">Videolekce, knihy, relaxace a cvičebnice</span></span></button>'+
       '<button class="mc-tile mc-tile-wide mc-in" data-tone="teal" onclick="MC.open(\'program\')"><span class="mc-tile-ic">'+IC.program+'</span><span class="mc-tile-name">Program<span class="mc-tile-sub">'+esc((pgIndex()&&pgIndex().path&&pgIndex().path.title)||"Zklidnění úzkosti")+'</span></span></button>';
     homeTiles().forEach(function(s){
@@ -3564,7 +3565,7 @@
     return '<div class="nw-rel"><b>'+l.length+' vydání od '+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</b><p>'+l.map(function(r){ return esc(r.title); }).join(' · ')+'</p></div>';
   }
   function nwList(arr,ex){
-    return (arr.length||ex.length)?'<ul class="mc-cards">'+arr.map(function(it){ return contentCard("articles",CONTENT.articles,it); }).join("")+ex.map(function(it){ return contentCard("exercises",CONTENT.exercises,it); }).join("")+'</ul>':"";
+    return (arr.length||ex.length)?'<ul class="mc-cards">'+arr.map(function(it){ return contentCard("articles",CONTENT.articles,it,"Článek"); }).join("")+ex.map(function(it){ return contentCard("exercises",CONTENT.exercises,it,"Cvičení"); }).join("")+'</ul>':"";
   }
   function pickItems(p){ return p.c.map(nwItem).filter(function(x){ return x&&x.it; }); }
   function viewNews(){
@@ -3576,7 +3577,7 @@
     if(sh.l.length){
       var r=sh.l[sh.l.length-1], d=r.date.split("-"), n=N.cards.length;
       h+='<section class="dk-sec nw"><h2>'+(sh.fresh?"Nové":"Naposledy přibylo")+'</h2>'+(sh.fresh?'<p class="nw-why">Co jsme právě přidali.</p>':'')+(sh.l.length>1?nwRelMany(sh.l):'<div class="nw-rel"><b>'+esc(r.title)+'</b>'+(r.text?'<p>'+esc(r.text)+'</p>':'')+'<p class="d">'+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</p></div>');
-      if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,sh.fresh?"Nové karty":"Karty z vydání","Projděte si je jednu po druhé.",plKind(n),"MC.newsCards('new')")+'</div>';
+      if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,"Nové karty","Projděte si je jednu po druhé.",plKind(n),"MC.newsCards('new')")+'</div>';
       h+=nwList(N.art.map(it),N.ex.map(it));
       if(N.moved&&!n&&!N.art.length&&!N.ex.length) h+='<p class="nw-why">Najdete to hned '+(first?"výš":"níž")+', mezi tím, co by vás mohlo zajímat.</p>';
       if(N.lock&&freeUser()) h+='<div class="nw-more"><button class="mc-link" onclick="MC.cross(\'open\',\'premium\')">V předplatném na vás '+(N.lock>1&&N.lock<5?'čekají':'čeká')+' ještě '+N.lock+' '+(N.lock===1?'položka':N.lock<5?'položky':'položek')+' ›</button></div>';
@@ -3589,17 +3590,17 @@
     h+=nwList([nwItem(p.a||"")].filter(function(x){ return x&&x.it; }).map(it),[nwItem(p.e||"")].filter(function(x){ return x&&x.it; }).map(it));
     if(!mine.length&&!p.a&&!p.e) h+='<div class="mc-empty">Všechno, co tu máme, už jste viděli.</div>';
     h+='</section>';
-    return secHead("news","Nové a zajímavé","")+(first?h+rel:rel+h)+'<p class="nw-foot"><button class="mc-link" onclick="MC.cross(\'settings\')">Nastavit výběr ›</button></p>';
+    return secHead("news","Nové a doporučené","")+(first?h+rel:rel+h)+'<p class="nw-foot"><button class="mc-link" onclick="MC.cross(\'settings\')">Nastavit výběr ›</button></p>';
   }
   function newsStream(v,list){
     var ents=list.map(function(x){ return cardEntry(x.st,x.it); });
     if(viewMode()==="swipe"){
-      var h='<div class="mc-folder'+(ents.some(function(e){ return e._st==="deck_cards"; })?' dkf':'')+'">'+folderTabs([],"","",["newsBack()","Nové a zajímavé"]);
+      var h='<div class="mc-folder'+(ents.some(function(e){ return e._st==="deck_cards"; })?' dkf':'')+'">'+folderTabs([],"","",["newsBack()","Nové a doporučené"]);
       SWIPE_FAV=true; h+=swipeView("news","news:"+v,ents,function(it){ return esc(favLabel(it,true)); },function(it){ return favLabel(it,true); }); SWIPE_FAV=false;
       return h+swipeFoot(null)+'</div>';
     }
     var fv={}; FAV_VIEW.forEach(function(f){ fv[f.store]=f; });
-    return '<button class="mc-back" onclick="MC.newsBack()">← Nové a zajímavé</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+(v==="new"?"Nové karty":"Vybrané karty")+'</h1>'+viewToggle()+'</div></div><ul class="mc-cards">'+
+    return '<button class="mc-back" onclick="MC.newsBack()">← Nové a doporučené</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+(v==="new"?"Nové karty":"Vybrané karty")+'</h1>'+viewToggle()+'</div></div><ul class="mc-cards">'+
       list.map(function(x){ return favLi(fv[x.st],x.it); }).join("")+'</ul>';
   }
 
@@ -4111,10 +4112,12 @@
   }
 
 
-  function contentCard(key,cfg,it){
+  // kind = popisek nad názvem, když jsou články a cvičení ve společném seznamu (Nové a doporučené), jinak nejsou k rozeznání.
+  function contentCard(key,cfg,it,kind){
     var title=it[cfg.titleField]||"";
     var store=cfg.store, on=isFav(store,it.id), read=cfg.readable&&isRead(it.id);
     var h='<li class="mc-card clickable mc-in '+(read?"read":"")+(key==="exercises"&&exLocked(it)?" locked":"")+'" onclick="MC.detail(\''+cfg.dataKey+'\',\''+it.id+'\')">';
+    if(kind) h+='<div class="mc-card-kind">'+kind+'</div>';
     h+='<div class="mc-card-title">'+esc(title)+'</div>';
     if(it.perex) h+='<div class="mc-card-text">'+esc(it.perex)+'</div>';
     if(it.tags&&it.tags.length) h+=tagRow(it.tags,2);
@@ -4646,7 +4649,7 @@
     "Appka je průvodce, ne léčba. Pokud jde o vážné potíže, obraťte se na odborníka. Kontakty najdete v **První pomoci**."
   ].join("\n");
   // Ve verzi zdarma fungují dvě věci jinak: strop balíčku a Jen nové.
-  var GUIDE_NEWS="* **Nové a zajímavé** ukáže, co v appce přibylo, a vybere pár karet, článek a cvičení, které by vás mohly zajímat. Vybírá jen appka ve vašem telefonu podle toho, co si ukládáte, přerámováváte a otevíráte. My to nevidíme a v **Nastavení** to jde vypnout. Číslo u sekce říká, kolik je v ní nového od vaší poslední návštěvy.\n* **Upozornění:** když v appce přibude něco nového, může vám dát vědět, nejvýš jednou týdně. Zapnete je v **Nastavení → Upozornění**.";
+  var GUIDE_NEWS="* **Nové a doporučené** ukáže, co v appce přibylo, a vybere pár karet, článek a cvičení, které by vás mohly zajímat. Vybírá jen appka ve vašem telefonu podle toho, co si ukládáte, přerámováváte a otevíráte. My to nevidíme a v **Nastavení** to jde vypnout. Číslo u sekce říká, kolik je v ní nového od vaší poslední návštěvy.\n* **Upozornění:** když v appce přibude něco nového, může vám dát vědět, nejvýš jednou týdně. Zapnete je v **Nastavení → Upozornění**.";
   function guideMd(){
     var G=LOGIN?GUIDE_MD.replace("* **Trápí vás tělo?**",GUIDE_NEWS+"\n* **Trápí vás tělo?**"):GUIDE_MD;
     if(!freeUser()) return G;
