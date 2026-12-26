@@ -27,11 +27,11 @@ Projekt se jmenuje **Moje cesta**. Nikam nedávej žádný jiný název značky 
 
 **Teď (26. 12. 2026): V1 nasazená, před spuštěním.** Obsah je prakticky hotový; notifikace, osobní výběr a novinky e-mailem nasazené 26. 12. 2026 (první ostré vydání čeká na zásobu ~100 schválených karet); zbývá design overhaul, sdílení, čištění a spuštění. **Kde přesně jsme a co je další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`, čti ho na začátku spolu s nápadníkem.**
 
-**Admin zatím neexistuje.** Obsah se připravuje lokálně (zdroje v `local/`, buildy do `data/`), ID i `sort_order` řeší buildy. Až admin bude, převezme ID i řazení.
+**Admin běží u Boba na počítači (od 26. 12. 2026):** `local/admin/Admin.bat`, `127.0.0.1:8791`, popis a pravidla `local/admin/README.md`. Čtení a schvalování, pořadí, úpravy textů, skládání vydání. Upravuje zdroje (ne `data/`), buildy pouští sám, nic nenasazuje ani neposílá. **Bob v něm může mít otevřeno: zdroje před úpravou vždycky přečti znovu** a po zápisu pusť build.
 
-**Ostrá appka V1 už běží (od 12/2026)** na `app.stestinaproti.cz` z téhož `cesta.html` (přihlášení, Kurz, Program, předplatné, verze zdarma; build `local/app/build.sh`, vše za `window.MC_LOGIN`). Obsah se pořád připravuje jako v prototypu, admin neexistuje. Stav a další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`.
+**Stav karty je ve zdroji (od 26. 12. 2026):** triplet, hlášky a věty pod strachy mají `status` `sklad` / `zasoba` / `app` / `rejected` (Koš) a `free: true` = zdarma. **Pořadí v poli mění jen pořadí**, ne to, co je v appce a co zdarma. Do `data/` jde jen `app` (pole `state:"app"`), sklad ve veřejném repu není. Appka řeže 15 / 8 / 7 / 5 už jen u dat bez stavů (starší data v telefonu, `inApp`). Starší zmínky o topu a řezu níž jsou historie.
 
-Praktický důsledek: ID v JSONech zůstávají. Režim „zdrojáky bez ID, admin je doplní“ teď neřeš.
+**Ostrá appka V1 už běží (od 12/2026)** na `app.stestinaproti.cz` z téhož `cesta.html` (přihlášení, Kurz, Program, předplatné, verze zdarma; build `local/app/build.sh`, vše za `window.MC_LOGIN`). Stav a další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`.
 
 ---
 
@@ -104,7 +104,7 @@ Praktický důsledek: ID v JSONech zůstávají. Režim „zdrojáky bez ID, adm
 | **katalog kurzu** (`course.json`, od 10. 12. 2026, V1) | `local/kurz/kurz_src.json` (soukromý; Vimeo ID a cesty k médiím jdou jen do soukromého manifestu v R2) | `python local/kurz/build_course.py` (bílá listina polí, rovnou do `data/`) + hlídač `local/tests/test_leak.js` na nulu |
 | **balíčky karet** (`decks.json`, `deck_cards.json`, od 21. 12. 2026, V1) | `local/data_wip/balicky_wip/<balíček>.json`, u otázek jen hlavičky v `otazky.json`, texty imaginací v `local/karty/imaginace/*.md` (zdarma podle `tiers.json` `free_ids.deck_cards`) | `python local/data_wip/balicky_wip/build_decks.py` (do `data/` **jen karty zdarma**, plná verze do `balicky_wip/old/`, odtud ji bere `split_tiers.py`) |
 | **skupiny štítků** (`tag_groups.json`, od 25. 11. 2026) | `local/data_wip/tagy.json` (sekce `skupiny`) | `python local/data_wip/build_tag_groups.py` (generuje `{tag: skupina}`) |
-| **vydání a osobní výběr** (`releases.json`, `personal.json`, od 25. 12. 2026, V1) | `local/data_wip/vydani_wip/vydani.json` (id, datum, název, text, článek), štítky `schemata_wip/stitky.txt`, váhy `schemata_wip/mapa.json` | `python -X utf8 local/data_wip/vydani_wip/build_vydani.py` **po buildech obsahu**; co do vydání patří, bere sám z `added_at` (po předchozím vydání až do dne vydání), jen hlášky a věty pod strachy se vypisují v `navic` |
+| **vydání a osobní výběr** (`releases.json`, `personal.json`, od 25. 12. 2026, V1) | `local/data_wip/vydani_wip/vydani.json` (id, datum, název, text, článek), štítky `schemata_wip/stitky.txt`, váhy `schemata_wip/mapa.json` | `python -X utf8 local/data_wip/vydani_wip/build_vydani.py` **po buildech obsahu**; co do vydání patří, bere sám z `added_at` (po předchozím vydání až do dne vydání), jen hlášky a věty pod strachy se vypisují v `navic`. **Vydání skládá a připravuje admin**, nevydané otázky, citáty a články čekají v `vydani_wip/suplik.json` |
 | ostatní | `data/*.json` přímo | — |
 
 `sections_wip/old/_podklad/sec_*.md` jsou **surovina, ze které oddíly kdysi vznikly, ne zdroj pravdy.** Build skript pro ně neexistuje a s JSONem se už rozešly.
@@ -193,7 +193,7 @@ Kdo má co:
 
 ## Pasti (na tyhle si dej pozor)
 
-1. **`cesta_admin.html` je zastaralý a rozešel se s realitou.** Leží v `local/archiv/prototypy/`, ne v kořeni. Nepoužívej ho jako zdroj pravdy o datovém modelu. Konkrétně: má špatné prefixy (`mic`/`quote`/`q`/`symptoms` místo `art`/`inspir`/`quest`/`body`), třímístný padding místo čtyřmístného, zná jen 9 sekcí a **vůbec nezná `reframing_questions` ani `reframing_actions`**. Vznikl jako rychlý test „projde to do Miowebu", design i data jsou mimo. Bude se přepisovat od nuly. Zdroj pravdy je README + reálné JSONy, ne admin.
+1. **`cesta_admin.html` je zastaralý a rozešel se s realitou** (živý admin je `local/admin/`)**.** Leží v `local/archiv/prototypy/`, ne v kořeni. Nepoužívej ho jako zdroj pravdy o datovém modelu. Konkrétně: má špatné prefixy (`mic`/`quote`/`q`/`symptoms` místo `art`/`inspir`/`quest`/`body`), třímístný padding místo čtyřmístného, zná jen 9 sekcí a **vůbec nezná `reframing_questions` ani `reframing_actions`**. Vznikl jako rychlý test „projde to do Miowebu", design i data jsou mimo. Zdroj pravdy je README + reálné JSONy.
 
 2. **Dva různé GitHub účty v historii.** Aktivní a správné je `haryzek/cesta`. Kdekoli narazíš na `bobrerichacz/stesti_naproti_app` nebo podobné, je to starý/vedlejší pozůstatek — ignoruj, drž `haryzek/cesta`. (Prototyp má v `MC_BASE` správně `haryzek.github.io/cesta/`.)
 
@@ -242,20 +242,9 @@ Nasazený 17. 7. 2026, vznikl v konverzaci s Claude Chat. **Zdroj pravdy je `<st
 
 ---
 
-## Jak bude fungovat admin (rámcově, k přestavbě)
+## Admin
 
-Admin zrcadlí strukturu aplikace. Má **dva světy**:
-
-**A) Sekce „Přerámování" — cluster-scoped.** Vstup přes jednu sekci → vybereš cluster → uvnitř přepínáš mezi tripletem (Přerámování / Otázky / Úkoly) přes submenu, přesně jako to dělá frontend. Vidíš a řadíš vždy jen položky jednoho clusteru. `sort_order` žije per cluster.
-
-- Řazení: napíšeš cílovou pozici (např. 7), admin položku vloží a hustě přečísluje zbytek (co bylo ≥7 popojede o jedna dolů). Stejně funguje drag&drop. Pořadí zůstává čisté 1..N bez děr.
-- Import nových položek: spadnou na **konec svého clusteru** (`sort_order` pokračuje za aktuální max daného clusteru). Příchozí `sort_order` se **zahodí**, dobré položky se pak ručně vytáhnou nahoru.
-
-**B) Ostatní obsahové sekce — ploché.** Články, cvičení, inspirace, podnětné otázky, krizovka, tělo nejsou vázané na cluster. Jeden plochý seznam per typ, globální `sort_order`. Ten se z cluster-logiky vyjímá.
-
-Stávající admin bere přerámování jako jeden plochý globální seznam — to je hlavní věc, co je špatně a musí se předělat na cluster-scoped. Zbytek (plochý obsah) může koncepčně zůstat plochý.
-
-Admin je taky autorita nad ID: v ostré verzi je přiděluje při vytvoření, `reading_time` počítá z délky textu, `slug` generuje z titulku, `added_at` doplní při vzniku.
+`local/admin/` (popis `local/admin/README.md`). Dva světy: karty po pocitech, strachech a bolístkách (pořadí v rámci místa) a plochý obsah (články, cvičení, otázky, citáty, tělo, První pomoc). ID přiděluje admin nebo build, nikdy se nemění; smazané jde do Koše. Provizorní admin v appce (`mc_admin_v1`) zůstává jen na škrtání v telefonu, propisuje ho `apply_admin.py` (past č. 14).
 
 ---
 

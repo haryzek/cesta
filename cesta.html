@@ -1845,6 +1845,7 @@
     legacyKeys={};
     [[DB.pains,"hlasky"],[DB.situations,"reframings"]].forEach(function(d){
       (d[0]||[]).forEach(function(o){
+        if((o[d[1]]||[]).some(function(x){ return x.state; })) return;   // data jen s kartami v appce: pořadí ID už starému klíči neodpovídá, radši nepřevádět než trefit cizí větu
         (o[d[1]]||[]).map(function(x){ return x.id; }).sort().forEach(function(id,i){ legacyKeys[o.id+":"+i]=id; });
       });
     });
@@ -2110,7 +2111,7 @@
       itemIndex[dk]={}; flat[dk].forEach(function(it){ itemIndex[dk][it.id]=it; });
     });
     itemIndex.hlasky={};
-    (DB.pains||[]).forEach(function(p){ (p.hlasky||[]).forEach(function(x){ itemIndex.hlasky[x.id]={ id:x.id, text:x.text, text_f:x.text_f, pain_id:p.id, meta:p.text, source:x.source, approved:x.approved }; }); });
+    (DB.pains||[]).forEach(function(p){ (p.hlasky||[]).forEach(function(x){ itemIndex.hlasky[x.id]={ id:x.id, text:x.text, text_f:x.text_f, pain_id:p.id, meta:p.text, source:x.source, approved:x.approved, state:x.state }; }); });
     // Přerámování situací jako položky (ID sitr_NNNN) — kvůli adminu.
     itemIndex.sitref={};
     (DB.situations||[]).forEach(function(s){ (s.reframings||[]).forEach(function(r){ itemIndex.sitref[r.id]={ id:r.id, text:r.text, text_f:r.text_f, meta:s.name, sit_id:s.id, approved:r.approved }; }); });
@@ -2262,7 +2263,16 @@
   // Řez pro první verzi: z každého klastru jen top N živých položek (pořadí =
   // pořadí ve zdroji). Uživatel ho má vždycky, Bob ho v adminu může vypnout.
   // Bolístky: všech 175 (fronta 139 + 36 zrušena 12. 11. 2026, Bob prošel všechny), pod každou top 5 hlášek.
+  // Od 26. 12. 2026 nese každá karta v datech vlastní stav (state:"app") a pořadí o viditelnosti nerozhoduje.
+  // Řez platí už jen pro karty BEZ stavu (starší data nebo prémiový balík uložené v telefonu), aby neukázaly sklad.
   var RF_CUT={ reframings:15, questions_rf:8, actions:7 }, PAIN_CUT=5;
+  function inApp(l,cut){ return l.filter(function(x,i){ return x.state?x.state==="app":(!cut||i<cut); }); }
+  function cutMatters(){ return ["reframings","questions_rf","actions"].some(function(k){ return (DB&&DB[k]||[]).some(function(x){ return !x.state; }); }); }
+  // Nejvíc karet u jednoho pocitu (vidět + v předplatném), pro stránku Předplatné. Bez stavů v datech = řez.
+  function rfMax(typeKey,letter){
+    if((DB[typeKey]||[]).some(function(x){ return !x.state; })) return RF_CUT[typeKey];
+    var m=0; Object.keys(byCluster[typeKey]).forEach(function(c){ m=Math.max(m,byCluster[typeKey][c].length+(hasPremium()?0:((clusterPremN[c]||{})[letter]||0))); }); return m;
+  }
   // Měkký řez promíchaného seznamu (víc pocitů najednou, od 19. 11. 2026): po N větách výrazná
   // karta „nechte si zbytek na jindy“, jde ale pokračovat. Míchání po kolech = do prvních N
   // se dostane to nejlepší z každého pocitu. Viděné (oko) se vyřazují dřív, než se N počítá.
@@ -2304,7 +2314,7 @@
   function cutOn(){ return !ADMIN.on||ADMIN.cut!==false; }
   function rfList(typeKey,cid){
     var l=alive(storeOf(typeKey),(byCluster[typeKey][cid]||[]).slice());
-    return cutOn()&&RF_CUT[typeKey]?l.slice(0,RF_CUT[typeKey]):l;
+    return inApp(l,cutOn()?RF_CUT[typeKey]:0);
   }
   function storeOf(typeKey){ for(var i=0;i<TYPES.length;i++){ if(TYPES[i].key===typeKey) return TYPES[i].store; } }
 
@@ -2569,6 +2579,8 @@
         var add=src[it.id]; if(!add) return;
         var have={}; it[a[2]]=it[a[2]]||[]; it[a[2]].forEach(function(x){ have[x.id]=1; });
         add.forEach(function(x){ if(!have[x.id]) it[a[2]].push(x); });
+        // Zdarma může být kterákoli karta, pořadí proto drží sort_order (starší data bez něj zůstanou, jak přišla).
+        if(it[a[2]].every(function(x){ return x.sort_order; })) it[a[2]].sort(function(x,y){ return x.sort_order-y.sort_order; });
       });
     });
     // Cvičení: výloha dostane zpátky postup, deník a přílohy.
@@ -2660,7 +2672,7 @@
     var cl=Object.keys(clusterPremN).map(function(k){ return clusterPremN[k]; }).filter(Boolean)[0];
     h+='<div class="mc-md pp-md"><h2>Co dostanete</h2><ul>';
     if(lockedEx) h+='<li>Všech '+ex.length+' cvičení, ne jen '+(ex.length-lockedEx)+' zdarma.</li>';
-    if(cl) h+='<li>Celé přerámování: ke každému pocitu až '+RF_CUT.reframings+' vět, '+RF_CUT.questions_rf+' otázek a '+RF_CUT.actions+' úkolů.</li>';
+    if(cl) h+='<li>Celé přerámování: ke každému pocitu až '+rfMax("reframings","R")+' vět, '+rfMax("questions_rf","Q")+' otázek a '+rfMax("actions","A")+' úkolů.</li>';
     h+='<li>Kolik chcete pocitů naráz a všechny jejich karty, bez stropu '+FREE.deck+'.</li>';
     if(pn.questions||pn.inspirations) h+='<li>'+(flat.questions.length+(pn.questions||0))+' otázek k zamyšlení a '+(flat.inspirations.length+(pn.inspirations||0))+' citátů.</li>';
     h+='<li>Přepínač Jen nové: appka si pamatuje, co už jste viděli.</li><li>Oblíbené bez omezení, ne jen '+FREE.fav+' karet.</li>';
@@ -3837,7 +3849,7 @@
     var h='<button class="mc-back" onclick="MC.rfPainBack()">← Bolístky</button>';
     if(viewMode()==="swipe"){
       h="";
-      var allS=alive("pains",(p.hlasky||[]).map(function(x){ return itemIndex.hlasky[x.id]; })); if(cutOn()) allS=allS.slice(0,PAIN_CUT);
+      var allS=alive("pains",(p.hlasky||[]).map(function(x){ return itemIndex.hlasky[x.id]; })); allS=inApp(allS,cutOn()?PAIN_CUT:0);
       var itemsS=swipeItems("pains","pain:"+p.id,allS), underS=(p.cluster_ids&&p.cluster_ids.length)?feelingPicker("Co může být pod tím?","Za bolístkou může být hlubší pocit. Pokud některý sedí, vyberte ho a podívejte se na něj jinak.",p.cluster_ids,rf.painSel||{},"rfPainToggle","rfPainOpen"):"";
       h+='<div class="mc-folder">'+folderTabs([{key:"pains",label:"Hlášky"}],"pains",null,["rfPainBack()","Bolístky"]);
       if(!itemsS.length) h+=alertBoxes([p.id])+(onlyNewOn()?allSeen():'<div class="mc-empty">Nic tu není.</div>');
@@ -3847,7 +3859,7 @@
     h+=alertBoxes([p.id]);
     h+='<div class="mc-detail-head"><div class="mc-detail-title">'+esc(p.text)+'</div></div>';
     var all=alive("pains",(p.hlasky||[]).map(function(x){ return itemIndex.hlasky[x.id]; }));
-    if(cutOn()) all=all.slice(0,PAIN_CUT);
+    all=inApp(all,cutOn()?PAIN_CUT:0);
     var list=unseenOnly("pains",all);
     // Jádrové pocity pod bolístkou (od 18. 11. 2026) — jen kde je vazba jasná (cluster_ids v datech), měkčí titulek než u strachů.
     var under=(p.cluster_ids&&p.cluster_ids.length)?feelingPicker("Co může být pod tím?","Za bolístkou může být hlubší pocit. Pokud některý sedí, vyberte ho a podívejte se na něj jinak.",p.cluster_ids,rf.painSel||{},"rfPainToggle","rfPainOpen"):"";
@@ -4579,9 +4591,11 @@
     h+='<p class="mc-adm-note">Snapshoty se drží automaticky za posledních 7 dní v tomhle prohlížeči. Export je jediná záloha mimo telefon — dělejte ho průběžně.</p>';
     // Řez tripletu
     var cut=ADMIN.cut!==false;
+    if(cutMatters()){   // data se stavy karet řez nepotřebují, sklad v nich není
     h+='<div class="mc-fav-group"><h2>Řez přerámování</h2>';
     h+='<div class="mc-adm-actions"><button class="mc-fab'+(cut?'':' ghost')+'" onclick="MC.admCut()">'+(cut?'Zapnuto: jen top 15 / 8 / 7 a 5 hlášek':'Vypnuto: celá zásoba')+'</button></div>';
     h+='<p class="mc-adm-note">Z každého pocitu jen prvních 15 přerámování, 8 otázek a 7 úkolů. Uživatelé řez mají vždycky, vypnout jde jen tady v adminu.</p></div>';
+    }
     // Koš
     h+='<div class="mc-fav-group"><h2>Koš <span class="c">'+nDel+'</span></h2>';
     if(!nDel) h+='<div class="mc-empty">Nic smazaného.</div>';
