@@ -486,7 +486,7 @@ Vlastní proměnné nad rámec handoffu: `--tone`/`--tone-soft` (barva sekce), `
 ### Obal aplikace
 
 - **Hlavička** je vždy nahoře: vlevo hamburger (otevře menu se seznamem sekcí), uprostřed název „Moje cesta", vpravo srdíčko (vstup do Oblíbených) — **obrysové, plné jen když jsem v Oblíbených** (dřív se plnilo, když bylo cokoli uloženo; ten signál nikomu nic neříkal). U hamburgeru se při novém obsahu zobrazí badge s počtem novinek; v menu je počet novinek i na řádku dotčené sekce. Klik na název i na název v menu vede na úvod.
-- **Úvodní stránka** — štítek „Dnešní citát" + náhodný citát s autorem. Na ostré `app.` od 21. 12. 2026 (`HOME_TILES`, `homeTiles()`): přes celou šířku Balíčky karet (hlavní tahák, první), Nové a zajímavé (od 25. 12. 2026), Kurz, Program; pod nimi 8 dlaždic Moje cesta / Moje oblíbené, Cvičení / Přerámování myšlenek, Články / Tělesné příznaky, První pomoc / Důležité kontakty. Otázky k zamyšlení a Citáty jsou uvnitř balíčků a v menu. Bez přihlášení (GitHub Pages) **8 dlaždic** po párech v pořadí registru: Moje cesta / Cvičení, Přerámování / Otázky k zamyšlení, Citáty / Články, Tělesné příznaky / První pomoc. **První pomoc je dole u palce** (pořadí 12. 9. 2026 — lidé appku nepoužívají primárně pro krizi, ale když ji potřebují, má být na dosah). **O appce dlaždici nemá** (`tile:false`), jen řádek v menu — devátá dlaždice by trčela sama. Dlaždice vyplní zbytek výšky okna; pod 700px se samy zúží, aby se vešly bez scrollování.
+- **Úvodní stránka** — štítek „Dnešní citát" + náhodný citát s autorem. Na ostré `app.` od 21. 12. 2026 (`HOME_TILES`, `homeTiles()`): přes celou šířku Balíčky karet (hlavní tahák, první), Nové a doporučené (od 25. 12. 2026), Kurz, Program; pod nimi 8 dlaždic Moje cesta / Moje oblíbené, Cvičení / Přerámování myšlenek, Články / Tělesné příznaky, První pomoc / Důležité kontakty. Otázky k zamyšlení a Citáty jsou uvnitř balíčků a v menu. Bez přihlášení (GitHub Pages) **8 dlaždic** po párech v pořadí registru: Moje cesta / Cvičení, Přerámování / Otázky k zamyšlení, Citáty / Články, Tělesné příznaky / První pomoc. **První pomoc je dole u palce** (pořadí 12. 9. 2026 — lidé appku nepoužívají primárně pro krizi, ale když ji potřebují, má být na dosah). **O appce dlaždici nemá** (`tile:false`), jen řádek v menu — devátá dlaždice by trčela sama. Dlaždice vyplní zbytek výšky okna; pod 700px se samy zúží, aby se vešly bez scrollování.
 - **Menu** (z hamburgeru) — sekce v pořadí registru s oddělovacími linkami (`sep` na položce): Moje cesta, Cvičení | Přerámování, Otázky, Citáty, Články | Tělesné příznaky, První pomoc, Důležité kontakty | Moje oblíbené (s počtem), Tmavý/Světlý režim, O appce.
 
 ### Dnešní citát
@@ -693,7 +693,7 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ---
 
-### Nové a zajímavé (jen ostrá appka, od 25. 12. 2026)
+### Nové a doporučené (jen ostrá appka, od 25. 12. 2026)
 
 Dva bloky: **Nové** (co přibylo ve vydání, `data/releases.json`) a **Mohlo by vás zajímat** (osobní výběr 10 karet, článku a cvičení, počítaný jen v telefonu). Výběr se mění s novým vydáním, s prvním signálem a tlačítkem „Vybrat další“. Čísla novinek na dlaždicích a v menu zhasíná návštěva sekce. Úplná pravidla: `local/poznamky/premium/pravidla_novinky.md`.
 
