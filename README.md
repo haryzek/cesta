@@ -726,6 +726,8 @@ Tyhle sekce existují jen tam, kde build vloží `window.MC_LOGIN` (`app.stestin
 
 ## Provizorní admin (12. 9. 2026)
 
+**Od 26. 12. 2026** je to druhá půlka lokálního adminu: čte balíčky karet ze Skladu a všechny změny posílá jedním souborem do počítače, kde se zapíšou do zdrojů (CLAUDE.md → Admin). Hvězdičky skončily, úprava karty má zvlášť mužský a ženský text, stránka se jmenuje Čtení a export. Starší popis níž platí, kde tomu neodporuje.
+
 Režim škrtání pro Boba na road trip — tři akce nad koncovým obsahem, nic víc. Zapíná se úplně dole v hamburgeru („Admin vypnutý/zapnutý“, drží se v `localStorage`). Vypnutý = appka jako pro uživatele.
 
 - **Co jde označit:** každá koncová položka se `store` + `id` — triplet, hlášky (`hl_NNNN`), přerámování situací (`sitr_NNNN`, pseudo-store `situations`), citáty, otázky, články, cvičení, krizovka, tělo. **Editovat jde všechno** (19. 10. 2026): věty inline na kartě (u citátu i autor), dlouhý obsah po polích v detailu.

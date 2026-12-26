@@ -656,6 +656,7 @@
     font-family:var(--sans); font-size:14px; box-shadow:0 6px 24px rgba(0,0,0,.25); width:max-content; max-width:calc(100% - 40px); line-height:1.4; }
   /* Nad spodními tlačítky (Zrušit / Přerámovat), ať je hláška nezakryje. */
   #mc-root:has(.mc-fab-wrap:not(.static)) .mc-toast{ bottom:calc(92px + env(safe-area-inset-bottom)); }
+  #mc-root:has(.ar-bar) .mc-toast{ bottom:calc(160px + env(safe-area-inset-bottom)); }
   .mc-toast button{ background:none; border:none; color:var(--accent); font-family:var(--sans); font-size:14px; font-weight:700; cursor:pointer; padding:0; }
   .mc-menu-item.adm .mi-label{ color:var(--muted); }
   .mc-menu-item.adm.active .mi-label{ color:var(--accent); }
@@ -670,6 +671,22 @@
   .mc-adm-note{ margin:10px var(--gutter) 0; font-family:var(--sans); font-size:13px; color:var(--muted); line-height:1.5; }
   .mc-adm-h3{ font-family:var(--sans); font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 8px; }
   .mc-card.del .mc-card-text{ color:var(--muted); }
+  .mc-adm-edit label{ display:block; margin:8px 0 0; font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--soft); }
+  .mc-adm-edit label.ch{ display:flex; align-items:center; gap:10px; padding:8px 0; font-size:14px; font-weight:500; color:var(--text); }
+  .mc-adm-edit label.ch input{ width:20px; height:20px; margin:0; flex:none; accent-color:var(--teal); }
+  .mc-adm-edit label textarea{ margin-top:4px; font-size:16px; font-weight:400; }
+  /* Čtení balíčku ze Skladu v telefonu (26. 12. 2026) */
+  .adm-read{ padding:14px var(--gutter) 190px; }
+  .adm-read .ar-top{ display:flex; justify-content:space-between; gap:12px; font-family:var(--sans); font-size:13px; color:var(--muted); }
+  .adm-read .ar-misto{ margin:4px 0 16px; font-family:var(--sans); font-size:14px; font-weight:600; color:var(--teal); }
+  .adm-read .ar-text{ font-family:var(--serif); font-size:23px; line-height:1.42; color:var(--text); font-variation-settings:'opsz' 36; overflow-wrap:anywhere; }
+  .adm-read .ar-text + .ar-kdo, .adm-read .ar-text + .ar-text{ margin-top:22px; }
+  .adm-read .ar-kdo{ margin-bottom:5px; font-family:var(--sans); font-size:12.5px; color:var(--muted); }
+  .adm-read .ar-text.f{ font-size:19px; color:var(--body); }
+  .ar-bar{ position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--bg); border-top:1px solid var(--border); padding:10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .ar-row{ display:flex; gap:8px; max-width:484px; margin:0 auto; } .ar-row + .ar-row{ margin-top:8px; }
+  .ar-row .mc-fab{ flex:1; min-width:0; padding:12px 6px; } .ar-row .mc-fab.big{ padding:18px 8px; font-size:16px; }
+  .ar-row .mc-fab.ok{ background:var(--teal); } .ar-row .mc-fab.kos{ color:var(--accent); } .ar-row .mc-fab:disabled{ opacity:.4; }
 
   /* ===== MOJE CESTA — oddíly ===== */
   .mc-card-eyebrow{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--tone); margin-bottom:6px; }
@@ -1775,11 +1792,11 @@
   };
   var ADM_REQUIRED=["text","name","title","body"];   // tahle pole nesmí zůstat prázdná
   var ADMIN=loadAdmin();
-  function emptyAdmin(){ return { on:false, deleted:{}, edits:{}, top:{}, lastExport:null, dirty:0, cut:true }; }
+  function emptyAdmin(){ return { on:false, deleted:{}, edits:{}, top:{}, meta:{}, lastExport:null, dirty:0, cut:true }; }
   function loadAdmin(){
     var a=emptyAdmin();
     try{ var d=JSON.parse(localStorage.getItem(ADMIN_KEY));
-      if(d&&typeof d==="object"){ a.on=!!d.on; ["deleted","edits","top"].forEach(function(k){ if(d[k]&&typeof d[k]==="object") a[k]=d[k]; }); a.lastExport=d.lastExport||null; a.dirty=d.dirty|0; a.cut=d.cut!==false; }
+      if(d&&typeof d==="object"){ a.on=!!d.on; ["deleted","edits","top","meta"].forEach(function(k){ if(d[k]&&typeof d[k]==="object") a[k]=d[k]; }); a.lastExport=d.lastExport||null; a.dirty=d.dirty|0; a.cut=d.cut!==false; }
     }catch(e){}
     return a;
   }
@@ -1809,33 +1826,72 @@
   // (= pole text) a tak se i dál ukládají, když se mění jen text.
   function admFields(store,id){ var e=admEdit(store,id); return e==null?{}:(typeof e==="string"?{text:e}:e); }
   function admItem(store,id){ var cfg=ADMIN_STORES[store]; return cfg?(itemIndex[cfg.dataKey]||{})[id]:null; }
+  // Text před rozepsáním podle oslovení (applyGender si ho odkládá do _t0 / _pole). Upravuje se vždycky tenhle, ne to, co je zrovna vidět.
+  function admRaw(it,field){ if(field==="text"&&it._t0!=null) return it._t0; return it["_"+field]!=null?it["_"+field]:it[field]; }
+  function admPut(it,field,v){ if(field==="text"&&it._t0!=null) it._t0=v; if(it["_"+field]!=null) it["_"+field]=v; it[field]=v; }
+  // Karta s mužským a ženským textem (triplet, hlášky, věty pod strachy); text_f "" = stejný jako mužský.
+  function admTwo(store){ return RF_STORES.indexOf(store)>-1; }
+  function admSame(a,b){ return String(a==null?"":a).replace(/\s+/g," ").trim()===String(b==null?"":b).replace(/\s+/g," ").trim(); }
+  function admFem(it){ return it.text_f&&!admSame(it.text_f,admRaw(it,"text"))?it.text_f:""; }
+  // Jak věc vypadala, než na ni Bob sáhl. Jde s exportem, počítač podle toho pozná, že ji mezitím změnil i někdo jiný.
+  function admMeta(store,id){ var m=ADMIN.meta[store]=ADMIN.meta[store]||{}; return m[id]=m[id]||{ pred:{} }; }
+  function admPred(store,id,field){
+    var it=admItem(store,id); if(!it) return; var p=admMeta(store,id).pred;
+    (admTwo(store)?["text","text_f"]:[field||"text"]).forEach(function(k){ if(k in p) return; var v=it._o&&k in it._o?it._o[k]:k==="text_f"?admFem(it):admRaw(it,k); p[k]=v==null?"":String(v); });
+  }
+  function admMetaClean(store,id){ if(!isDeleted(store,id)&&admEdit(store,id)==null&&(ADMIN.top[store]||[]).indexOf(id)<0) delete (ADMIN.meta[store]||{})[id]; }
   // Původní hodnoty polí se drží v it._o (jen v paměti).
-  function admOrig(it,field){ it._o=it._o||{}; if(!(field in it._o)) it._o[field]=it[field]; return it._o[field]; }
+  function admOrig(it,field){ it._o=it._o||{}; if(!(field in it._o)) it._o[field]=admRaw(it,field); return it._o[field]; }
   function admSetField(store,id,field,v){
     var it=admItem(store,id); if(!it) return;
     var orig=admOrig(it,field), f=admFields(store,id);
-    if(v===(orig==null?"":String(orig))){ delete f[field]; it[field]=orig; } else { f[field]=v; it[field]=v; }
+    if(v===(orig==null?"":String(orig))){ delete f[field]; admPut(it,field,orig); } else { admPred(store,id,field); f[field]=v; admPut(it,field,v); }
     var keys=Object.keys(f), map=ADMIN.edits[store]=ADMIN.edits[store]||{};
-    if(!keys.length) delete map[id]; else map[id]=(keys.length===1&&keys[0]==="text")?f.text:f;
+    if(!keys.length){ delete map[id]; admMetaClean(store,id); } else map[id]=(keys.length===1&&keys[0]==="text")?f.text:f;
   }
-  function admRestoreItem(store,id){ var it=admItem(store,id); if(it&&it._o) Object.keys(it._o).forEach(function(k){ it[k]=it._o[k]; }); delete (ADMIN.edits[store]||{})[id]; }
+  function admRestoreItem(store,id){ var it=admItem(store,id); if(it&&it._o) Object.keys(it._o).forEach(function(k){ admPut(it,k,it._o[k]); }); delete (ADMIN.edits[store]||{})[id]; admMetaClean(store,id); }
+  // Mužský a ženský text najednou. Uloží se oba, i když se změnil jen jeden, ať je na počítači jasné, co platí.
+  function admSetTwo(store,id,m,f,z){
+    var it=admItem(store,id); if(!it) return; if(admSame(m,f)) f="";
+    var om=admOrig(it,"text"), of=admOrig(it,"text_f")||""; if(admSame(of,om)) of="";
+    if(admSame(m,om)&&admSame(f,of)){ admRestoreItem(store,id); return; }
+    admPred(store,id); (ADMIN.edits[store]=ADMIN.edits[store]||{})[id]={ text:m, text_f:f };
+    var me=admMeta(store,id); if(z) me.z=1; else delete me.z;
+    admPut(it,"text",m); it.text_f=f;
+  }
+  // Co už je v nasazených datech, telefon sám zahodí. Smazané jen po exportu a jen nad celými daty (bez předplatného karta chybí i jinak).
+  function admPrune(){
+    var ch=false, cele=!LOGIN||(!!PREM&&hasPremium());
+    Object.keys(ADMIN.edits).forEach(function(st){ Object.keys(ADMIN.edits[st]).forEach(function(id){
+      var it=admItem(st,id), f=admFields(st,id); if(!it) return;
+      if(Object.keys(f).every(function(k){ return admTwo(st)&&k==="text_f"?admSame(f[k],admFem(it)):admSame(f[k],it[k]); })){ delete ADMIN.edits[st][id]; admMetaClean(st,id); ch=true; }
+    }); });
+    Object.keys(ADMIN.top).forEach(function(st){ ADMIN.top[st]=(ADMIN.top[st]||[]).filter(function(id){ var it=admItem(st,id), pryc=!admTwo(st)||!!(it&&it.approved); if(pryc) ch=true; return !pryc; }); });
+    if(cele&&ADMIN.lastExport&&!ADMIN.dirty) Object.keys(ADMIN.deleted).forEach(function(st){
+      var cfg=ADMIN_STORES[st], ix=cfg&&itemIndex[cfg.dataKey]; if(!ix||!Object.keys(ix).length) return;
+      ADMIN.deleted[st]=ADMIN.deleted[st].filter(function(id){ if(!ix[id]){ ch=true; delete (ADMIN.meta[st]||{})[id]; } return !!ix[id]; });
+    });
+    if(ch) saveAdmin(false);
+  }
   // Upravený text se propisuje přímo do objektů v paměti (položka pak
   // vypadá upraveně všude — seznam, karty, oblíbené, detail).
   function applyEdits(){
     Object.keys(ADMIN.edits).forEach(function(store){
       Object.keys(ADMIN.edits[store]).forEach(function(id){
         var it=admItem(store,id), f=admFields(store,id); if(!it) return;
-        Object.keys(f).forEach(function(k){ admOrig(it,k); it[k]=f[k]; });
+        Object.keys(f).forEach(function(k){ admOrig(it,k); admPut(it,k,f[k]); });
       });
     });
   }
   function admCount(map){ return Object.keys(map).reduce(function(n,k){ return n+(Array.isArray(map[k])?map[k].length:Object.keys(map[k]).length); },0); }
   // Sloučí zálohu adminu (deleted / top / edits) s aktuálním stavem
   function admMerge(s){
-    try{ var d=JSON.parse(String(s).replace(/^﻿/,"")); migrateAdminKeys(d); ["deleted","top"].forEach(function(k){ Object.keys(d[k]||{}).forEach(function(st){ var a=admList(ADMIN[k],st); (d[k][st]||[]).forEach(function(id){ if(a.indexOf(id)<0) a.push(id); }); }); });
+    try{ var d=JSON.parse(String(s).replace(/^﻿/,"")); if(!d||typeof d!=="object") throw 0; if(d.typ==="moje-cesta-balicek"){ packLoad(d); return; } if(!d.deleted&&!d.edits&&!d.top) throw 0;
+      migrateAdminKeys(d); ["deleted","top"].forEach(function(k){ Object.keys(d[k]||{}).forEach(function(st){ var a=admList(ADMIN[k],st); (d[k][st]||[]).forEach(function(id){ if(a.indexOf(id)<0) a.push(id); }); }); });
       Object.keys(d.edits||{}).forEach(function(st){ ADMIN.edits[st]=ADMIN.edits[st]||{}; Object.keys(d.edits[st]).forEach(function(id){ ADMIN.edits[st][id]=d.edits[st][id]; }); });
-      applyEdits(); saveAdmin(true); state.swipe.key=null; state.swipe.ids=[]; toast("Import hotov"); render();
-    }catch(e){ toast("Import selhal — není to JSON"); render(); }
+      Object.keys(d.meta||{}).forEach(function(st){ ADMIN.meta[st]=ADMIN.meta[st]||{}; Object.keys(d.meta[st]).forEach(function(id){ if(!ADMIN.meta[st][id]) ADMIN.meta[st][id]=d.meta[st][id]; }); });
+      applyEdits(); applyGender(); saveAdmin(true); state.swipe.key=null; state.swipe.ids=[]; toast("Nahráno"); render();
+    }catch(e){ toast("Tohle není soubor z adminu"); render(); }
   }
   // Hlášky a věty pod strachy měly do 6. 11. 2026 klíč podle pořadí (pain_id:index,
   // sit_id:index), od té doby trvalé ID. ID se přidělila podle tehdejšího pořadí, takže
@@ -1883,7 +1939,49 @@
     if(chA) saveAdmin(false);
     if(chU) saveUser();
   }
-  function admExportJson(){ return JSON.stringify({ exported:new Date().toISOString(), deleted:ADMIN.deleted, edits:ADMIN.edits, top:ADMIN.top },null,1); }
+  // Soubor pro admin v počítači (čte ho local/admin/mobil.py). Pořadí vět: balíček i změny z běžného listování v jednom.
+  function admExportJson(){ return JSON.stringify({ typ:"moje-cesta-mobil", v:1, exported:new Date().toISOString(), deleted:ADMIN.deleted, edits:ADMIN.edits, top:ADMIN.top, meta:ADMIN.meta, balicek:packExport() },null,1); }
+  function admChanges(){ return admCount(ADMIN.deleted)+admCount(ADMIN.edits)+admCount(ADMIN.top); }
+  function admUnsent(){ return Math.min(ADMIN.dirty,admChanges())+(PACK?Math.min(PACK.dirty,Object.keys(PACK.r).length):0); }
+  function admSent(txt){
+    ADMIN.lastExport=new Date().toISOString(); ADMIN.dirty=0; saveAdmin(false); if(PACK){ PACK.dirty=0; packSave(); }
+    toast(txt); render();
+  }
+  function admFile(){   // co telefon umí poslat dál: někde .json, jinde jen .txt (počítač bere obojí)
+    try{ if(!navigator.canShare||!window.File) return null; var j=admExportJson(), n="cesta_mobil_"+today();
+      var fs=[new File([j],n+".json",{ type:"application/json" }),new File([j],n+".txt",{ type:"text/plain" })].filter(function(f){ return navigator.canShare({ files:[f] }); });
+      return fs[0]||null; }catch(e){ return null; }
+  }
+
+  // Balíček ze Skladu (26. 12. 2026): karty, které v appce ještě nejsou. Soubor udělá admin v počítači, čte se tady
+  // a leží jen v tomhle telefonu. Karty a rozhodnutí mají vlastní klíče, ať se při každém ťuknutí nezapisuje celý balíček.
+  // r[id] = { v: zasoba|nechat|rejected, text, text_f, z }, h = pořadí rozhodnutí kvůli Zpět, dirty = neodeslané.
+  var PACK_KEY="mc_adm_pack", PACK_R="mc_adm_rozh", PACK=packRead();
+  function packRead(){
+    try{ var p=JSON.parse(localStorage.getItem(PACK_KEY)), r=JSON.parse(localStorage.getItem(PACK_R)); if(!p||!Array.isArray(p.karty)) return null;
+      if(!r||r.id!==p.id) r={}; return { id:p.id, karty:p.karty, r:r.r||{}, h:r.h||[], dirty:r.dirty|0 }; }catch(e){ return null; }
+  }
+  function packSave(){
+    try{ localStorage.setItem(PACK_R,JSON.stringify({ id:PACK.id, r:PACK.r, h:PACK.h, dirty:PACK.dirty })); return true; }
+    catch(e){ toast("Telefon nemá místo, rozhodnutí se neuložilo. Vyexportujte, co máte."); return false; }
+  }
+  function packLoad(d){
+    var k=(Array.isArray(d.karty)?d.karty:[]).filter(function(x){ return x&&/^[a-z]+_\d+$/.test(x.id)&&typeof x.text==="string"&&x.text; });
+    if(!d.id||!k.length){ toast("V balíčku nejsou žádné karty"); render(); return; }
+    if(PACK&&PACK.id===String(d.id)){ toast("Tenhle balíček už tu je, čtete dál"); render(); return; }
+    if(PACK&&PACK.dirty){ toast("Ve starém balíčku jsou neodeslaná rozhodnutí. Nejdřív je pošlete do počítače."); render(); return; }
+    var p={ id:String(d.id), karty:k }, old=null; try{ old=localStorage.getItem(PACK_KEY); localStorage.setItem(PACK_KEY,JSON.stringify(p)); }
+    catch(e){ try{ if(old) localStorage.setItem(PACK_KEY,old); }catch(e2){} toast("Balíček se do telefonu nevešel, zkuste menší"); render(); return; }
+    PACK={ id:p.id, karty:k, r:{}, h:[], dirty:0 }; packSave(); toast("Balíček nahrán, karet: "+k.length); render();
+  }
+  function packRest(){ return PACK?PACK.karty.filter(function(k){ return !(PACK.r[k.id]||{}).v; }):[]; }
+  function packCount(v){ return PACK.karty.filter(function(k){ return (PACK.r[k.id]||{}).v===v; }).length; }
+  function packExport(){
+    if(!PACK) return null;
+    return { id:PACK.id, karty:PACK.karty.filter(function(k){ return PACK.r[k.id]; }).map(function(k){
+      var r=PACK.r[k.id], o={ id:k.id, volba:r.v||null, pred:{ text:k.text, text_f:k.text_f||"", stav:k.stav||"sklad" } };
+      if(r.text!=null){ o.text=r.text; if(k.dva) o.text_f=r.text_f||""; if(r.z) o.z=1; } return o; }) };
+  }
 
   // ===================== DNEŠNÍ CITÁT =====================
   // Jeden citát na den, drží se přes celý den (opakované otevření appky ho
@@ -2066,7 +2164,7 @@
   function pickGender(e,store,g){
     if(e._t0==null) e._t0=e.text;
     var edited=store&&ADMIN.edits[store]&&ADMIN.edits[store][e.id];
-    if(edited){ var f=admFields(store,e.id); if(f&&f.text!=null){ e.text=f.text; return; } }
+    if(edited){ var f=admFields(store,e.id); if(f&&f.text!=null){ e.text=(g==="f"&&f.text_f)?f.text_f:f.text; return; } }
     e.text=(g==="f"&&e.text_f)?e.text_f:e._t0;
   }
   function applyGender(){
@@ -2116,7 +2214,7 @@
     itemIndex.sitref={};
     (DB.situations||[]).forEach(function(s){ (s.reframings||[]).forEach(function(r){ itemIndex.sitref[r.id]={ id:r.id, text:r.text, text_f:r.text_f, meta:s.name, sit_id:s.id, approved:r.approved }; }); });
     buildLegacyKeys(); migrateStoredKeys();
-    applyEdits();
+    admPrune(); applyEdits();
     applyGender();
     bySection={}; byChain={};
     (DB.exercises||[]).forEach(function(e){
@@ -3279,6 +3377,7 @@
     else if(state.page==="home"){ h+=viewHome(); }
     else if(state.page==="favorites"){ h+=viewFavorites(); }
     else if(state.page==="admin"){ h+=viewAdmin(); }
+    else if(state.page==="admread"){ h+=viewAdmRead(); }
     else if(state.page==="settings"){ h+=viewSettings(); }
     else if(state.page==="install"&&LOGIN){ h+=viewInstall(); }
     else {
@@ -3366,7 +3465,7 @@
     h+='<button class="mc-menu-item '+(state.page==="settings"?"active":"")+'" onclick="MC.settings()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="mi-label">Nastavení</span></button>';
     h+='<button class="mc-menu-item" onclick="MC.feedback()"><span class="mi-ic">'+FB_ICON+'</span><span class="mi-label">Napište nám</span></button>';
     h+='<button class="mc-menu-item adm '+(ADMIN.on?"active":"")+'" onclick="MC.admin()"><span class="mi-ic">'+IC.admin+'</span><span class="mi-label">Admin '+(ADMIN.on?"zapnutý":"vypnutý")+(VIEW_AS?' · '+viewAsLabel():'')+'</span></button>';
-    if(ADMIN.on) h+='<button class="mc-menu-item adm '+(state.page==="admin"?"active":"")+'" onclick="MC.admPage()"><span class="mi-ic"></span><span class="mi-label">Záloha a koš</span>'+(ADMIN.dirty?'<span class="mi-badge">'+ADMIN.dirty+'</span>':'')+'</button>';
+    if(ADMIN.on) h+='<button class="mc-menu-item adm '+(state.page==="admin"?"active":"")+'" onclick="MC.admPage()"><span class="mi-ic"></span><span class="mi-label">Čtení a export</span>'+(admUnsent()?'<span class="mi-badge">'+admUnsent()+'</span>':'')+'</button>';
     h+='</nav>'; return h;
   }
 
@@ -4574,21 +4673,26 @@
   function viewAdmin(){
     var h='<button class="mc-back" onclick="MC.home()">← Domů</button>';
     h+='<div class="mc-detail-head"><div class="mc-detail-title">Admin</div></div>';
+    // Čtení balíčku ze Skladu
+    h+='<div class="mc-fav-group"><h2>Čtení</h2>';
+    if(PACK){ var zb=packRest().length, nn=packCount("nechat");
+      h+='<div class="mc-adm-stats" style="margin:14px 0 0"><div><b>'+zb+'</b> zbývá</div><div><b>'+packCount("zasoba")+'</b> schváleno</div><div><b>'+packCount("rejected")+'</b> do koše</div></div>';
+      h+='<div class="mc-adm-actions" style="margin:12px 0 0">'+(zb?'<button class="mc-fab" onclick="MC.packOpen()">Číst dál</button>':nn?'<button class="mc-fab ghost" onclick="MC.packAgain()">Projít nechané ('+nn+')</button>':'')+'<button class="mc-fab ghost" onclick="MC.packDrop()">Zahodit balíček</button></div>'; }
+    else h+='<p class="mc-adm-note" style="margin:12px 0 0">Balíček karet uděláte v adminu na počítači: Mobil → Stáhnout balíček.</p>';
+    h+='<div class="mc-adm-actions" style="margin:12px 0 0"><button class="mc-fab'+(PACK?' ghost':'')+'" onclick="MC.admImport()">Nahrát soubor</button></div></div>';
+    // Export: balíček i změny z běžného listování jdou jedním souborem
+    var ns=admUnsent(), nEd=admCount(ADMIN.edits), nTop=admCount(ADMIN.top), nPack=PACK?Object.keys(PACK.r).length:0, dm=DATA_INFO.modified!=null?new Date(DATA_INFO.modified):null, le=ADMIN.lastExport?new Date(ADMIN.lastExport):null;
+    h+='<div class="mc-fav-group"><h2>Do počítače</h2><p class="mc-adm-note" style="margin:12px 0 0">'+[nPack?nPack+' z balíčku':'',nEd?nEd+' upraveno v appce':'',nDel?nDel+' do koše z appky':'',nTop?nTop+' schváleno v appce':''].filter(Boolean).join(' · ')+(nPack+admChanges()?'<br>':'Zatím tu nic není.')+
+      (ns?'<b>Neodeslané změny: '+ns+'.</b>':nPack+admChanges()?'Všechno už odešlo.':'')+(le?' Naposledy '+le.getDate()+'. '+(le.getMonth()+1)+'. v '+le.getHours()+':'+String(le.getMinutes()).padStart(2,"0")+'.':'')+'</p>';
+    if(nPack+admChanges()) h+='<div class="mc-adm-actions" style="margin:12px 0 0">'+(admFile()?'<button class="mc-fab" onclick="MC.admShare()">Poslat</button>':'')+'<button class="mc-fab ghost" onclick="MC.admExport()">Stáhnout soubor</button></div>';
+    h+='<p class="mc-adm-note" style="margin:12px 0 0">V počítači: admin → Mobil → Vybrat soubor. Dokud změny nenahrajete tam, jsou jen v tomhle telefonu.</p></div>';
     if(LOGIN){
       h+='<div class="mc-fav-group"><h2>Vidět appku jako</h2><div class="mc-submenu-triplet" style="padding:0">';
       VIEW_AS_UI.forEach(function(x){ h+='<button class="'+(VIEW_AS===x[0]?"active":"")+'" onclick="MC.viewAs(\''+x[0]+'\')">'+x[1]+'</button>'; });
       h+='</div><p class="mc-adm-note">'+(VIEW_AS==="free"?"Zamčený kurz i předplatné.":VIEW_AS==="buyer"?"Kurz máte, předplatné ne.":"Všechno, co váš účet opravdu má.")+
         ' Platí i s vypnutým adminem. Účet se nemění, jen se to skryje. Tlačítka Předplatit a Koupit ale vedou na skutečné formuláře.</p></div>';
     }
-    var nDel=admCount(ADMIN.deleted), nEd=admCount(ADMIN.edits), nTop=admCount(ADMIN.top);
-    var days=ADMIN.lastExport?Math.floor((Date.now()-new Date(ADMIN.lastExport).getTime())/864e5):null;
-    var warn=ADMIN.dirty>0&&(days==null||days>3);
-    var dm=DATA_INFO.modified!=null?new Date(DATA_INFO.modified):null;
-    h+='<p class="mc-adm-note">Data: '+(dm?dm.getDate()+'. '+(dm.getMonth()+1)+'. '+dm.getFullYear()+' '+dm.getHours()+':'+String(dm.getMinutes()).padStart(2,"0"):'datum neznámé')+(DATA_INFO.cache?' · <b>z offline cache</b> (síť neodpověděla včas)':' · ze sítě')+'</p>';
-    h+='<div class="mc-adm-stats"><div><b>'+nDel+'</b> smazáno</div><div><b>'+nEd+'</b> upraveno</div><div><b>'+nTop+'</b> Top</div></div>';
-    h+='<div class="mc-box '+(warn?"mc-warn":"")+' adm-export"><span class="b-text">'+(ADMIN.lastExport?'Poslední export před '+days+' dny':'Zatím žádný export')+(ADMIN.dirty?' · <b>'+ADMIN.dirty+' nezálohovaných změn</b>':' · vše zálohováno')+'</span></div>';
-    h+='<div class="mc-adm-actions"><button class="mc-fab" onclick="MC.admExport()">Export (stáhnout)</button><button class="mc-fab ghost" onclick="MC.admCopy()">Zkopírovat</button><button class="mc-fab ghost" onclick="MC.admImport()">Import (soubor)</button><button class="mc-fab ghost" onclick="MC.admImportText()">Vložit text</button></div>';
-    h+='<p class="mc-adm-note">Snapshoty se drží automaticky za posledních 7 dní v tomhle prohlížeči. Export je jediná záloha mimo telefon — dělejte ho průběžně.</p>';
+    var nDel=admCount(ADMIN.deleted);
     // Řez tripletu
     var cut=ADMIN.cut!==false;
     if(cutMatters()){   // data se stavy karet řez nepotřebují, sklad v nich není
@@ -4597,7 +4701,7 @@
     h+='<p class="mc-adm-note">Z každého pocitu jen prvních 15 přerámování, 8 otázek a 7 úkolů. Uživatelé řez mají vždycky, vypnout jde jen tady v adminu.</p></div>';
     }
     // Koš
-    h+='<div class="mc-fav-group"><h2>Koš <span class="c">'+nDel+'</span></h2>';
+    h+='<div class="mc-fav-group"><h2>Koš z appky <span class="c">'+nDel+'</span></h2>';
     if(!nDel) h+='<div class="mc-empty">Nic smazaného.</div>';
     Object.keys(ADMIN.deleted).forEach(function(store){
       var cfg=ADMIN_STORES[store]; if(!cfg||!ADMIN.deleted[store].length) return;
@@ -4612,9 +4716,23 @@
     // Reset — testovací fáze: po přečíslování ID visí srdíčka/viděné/edity na cizích položkách.
     h+='<div class="mc-fav-group"><h2>Reset</h2>';
     h+='<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.userReset()">Vymazat oblíbené, viděné a návod</button><button class="mc-fab ghost" onclick="MC.admReset()">Vynulovat admin</button></div>';
+    h+='<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.admCopy()">Zkopírovat export</button><button class="mc-fab ghost" onclick="MC.admImportText()">Vložit text</button></div>';
     h+='<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.firstRun()">Začít jako nový uživatel</button></div>';
-    h+='<p class="mc-adm-note">Maže jen data téhle appky v tomhle prohlížeči. Vynulování adminu zahodí smazané, úpravy i Top — denní snapshoty zůstanou.</p>';
+    h+='<p class="mc-adm-note">Maže jen data téhle appky v tomhle prohlížeči. Vynulování adminu zahodí smazané a úpravy z appky, denní snapshoty a balíček zůstanou.</p>';
+    h+='<p class="mc-adm-note">Data: '+(dm?dm.getDate()+'. '+(dm.getMonth()+1)+'. '+dm.getFullYear()+' '+dm.getHours()+':'+String(dm.getMinutes()).padStart(2,"0"):'datum neznámé')+(DATA_INFO.cache?' · <b>z offline cache</b> (síť neodpověděla včas)':' · ze sítě')+'</p>';
     return h+'</div>';
+  }
+
+  // Čtení balíčku: jedna karta, dole tlačítka na palec, stejné volby jako v adminu na počítači.
+  function viewAdmRead(){
+    var h='<button class="mc-back" onclick="MC.admPage()">← Admin</button>', l=packRest(), k=l[0], zpet=PACK&&PACK.h.length?'':' disabled';
+    if(!k) return h+'<div class="adm-read"><div class="mc-empty">Tady je dočteno. Piňa! 🍍</div></div><div class="ar-bar"><div class="ar-row"><button class="mc-fab ghost" onclick="MC.packBack()"'+zpet+'>Zpět</button><button class="mc-fab ok" onclick="MC.admPage()">Poslat do počítače</button></div></div>';
+    var r=PACK.r[k.id]||{}, m=r.text!=null?r.text:k.text, f=r.text!=null?r.text_f:k.text_f;
+    h+='<div class="adm-read"><div class="ar-top"><span>'+esc(k.druh||"")+(r.text!=null?' · upraveno':'')+'</span><span>'+(PACK.karty.length-l.length+1)+' z '+PACK.karty.length+'</span></div><div class="ar-misto">'+esc(k.misto||"")+'</div>';
+    if(state.adminEdit) return h+admTwoEditor(m,f,!!k.dva,'MC.packEditSave()','')+'</div>';
+    h+=(f?'<div class="ar-kdo">Muž</div>':'')+'<div class="ar-text">'+esc(m)+'</div>'+(f?'<div class="ar-kdo">Žena</div><div class="ar-text f">'+esc(f)+'</div>':'')+'</div>';
+    return h+'<div class="ar-bar"><div class="ar-row"><button class="mc-fab ghost" onclick="MC.packBack()"'+zpet+'>Zpět</button><button class="mc-fab ghost" onclick="MC.packEdit()">Upravit</button><button class="mc-fab ghost kos" onclick="MC.packDo(\'rejected\')">Koš</button></div>'+
+      '<div class="ar-row"><button class="mc-fab ghost big" onclick="MC.packDo(\'nechat\')">Nechat</button><button class="mc-fab ok big" onclick="MC.packDo(\'zasoba\')">Schválit</button></div></div>';
   }
 
   // ===================== RENDER — O appce =====================
@@ -4775,13 +4893,22 @@
     h+='<span class="adm-sp"></span>';
     h+='<button class="adm-btn" onclick="MC.admCopyText(\''+store+'\',\''+id+'\')" aria-label="Zkopírovat text">'+IC.copy+'</button>';
     if(cfg.text||cfg.fields) h+='<button class="adm-btn" onclick="MC.admEditOpen(\''+store+'\',\''+id+'\')" aria-label="Upravit">'+IC.edit+'</button>';
-    h+='<button class="adm-btn '+(top?"on":"")+'" onclick="MC.admTop(\''+store+'\',\''+id+'\')" aria-label="Top">'+IC.star+'</button>';
-    h+='<button class="adm-btn del" onclick="MC.admDel(\''+store+'\',\''+id+'\')" aria-label="Smazat">'+IC.x+'</button>';
+    // Hvězdičky skončily 26. 12. 2026: schvaluje se jen karta, která v datech schválení nemá.
+    if(admTwo(store)&&it&&!it.approved) h+='<button class="adm-btn '+(top?"on":"")+'" onclick="MC.admTop(\''+store+'\',\''+id+'\')" aria-label="Schválit">'+IC.check+'</button>';
+    h+='<button class="adm-btn del" onclick="MC.admDel(\''+store+'\',\''+id+'\')" aria-label="Do koše">'+IC.x+'</button>';
     return h+'</div>';
   }
   function adminEditing(store,id){ var e=state.adminEdit; return !!(e&&e.store===store&&e.id===id); }
+  // Editor karty s mužským a ženským textem. Dokud do ženského Bob nesáhne a byl stejný, píše se sám podle mužského.
+  function admTwoEditor(m,f,dva,save,extra){
+    return '<div class="mc-adm-edit" onclick="event.stopPropagation()"><label>'+(dva?'Muž':'Text')+'<textarea id="mc-adm-ta" rows="5"'+(dva?' oninput="MC.admTyp(this)"':'')+'>'+esc(m)+'</textarea></label>'+
+      (dva?'<label>Žena<textarea id="mc-adm-taf" rows="5" data-sam="'+(f?0:1)+'" oninput="this.setAttribute(\'data-sam\',0)">'+esc(f||m)+'</textarea></label><label class="ch"><input type="checkbox" id="mc-adm-z">Ženská verze sedí</label>':'')+
+      '<div class="adm-row"><button class="mc-fab ghost" onclick="MC.admEditClose()">Zrušit</button>'+extra+'<button class="mc-fab" onclick="'+save+'">Uložit</button></div></div>';
+  }
+  function admTwoRead(){ var g=function(i){ return document.getElementById(i); }, c=function(e){ return e?e.value.replace(/\s+/g," ").trim():""; }, m=c(g("mc-adm-ta")), f=c(g("mc-adm-taf")); return { m:m, f:f===m?"":f, z:!!(g("mc-adm-z")&&g("mc-adm-z").checked) }; }
   function adminEditor(store,id,text){
-    var it=admItem(store,id), more="";
+    var it=admItem(store,id), more=""; if(it) text=admRaw(it,"text");
+    if(it&&admTwo(store)) return admTwoEditor(text,admFem(it),true,"MC.admEditSave('"+store+"','"+id+"')",admEdit(store,id)!=null?'<button class="mc-fab ghost" onclick="MC.admEditReset(\''+store+'\',\''+id+'\')">Původní</button>':'');
     (ADMIN_STORES[store].more||[]).forEach(function(m){ more+='<input id="mc-adm-f-'+m[0]+'" placeholder="'+m[1]+'" value="'+esc(it&&it[m[0]]!=null?String(it[m[0]]):"").replace(/"/g,"&quot;")+'">'; });
     return '<div class="mc-adm-edit" onclick="event.stopPropagation()"><textarea id="mc-adm-ta" rows="5">'+esc(text)+'</textarea>'+more+
       '<div class="adm-row"><button class="mc-fab ghost" onclick="MC.admEditClose()">Zrušit</button>'+(admEdit(store,id)!=null?'<button class="mc-fab ghost" onclick="MC.admEditReset(\''+store+'\',\''+id+'\')">Původní</button>':'')+'<button class="mc-fab" onclick="MC.admEditSave(\''+store+'\',\''+id+'\')">Uložit</button></div></div>';
@@ -4799,7 +4926,7 @@
     targets.forEach(function(t,i){ h+='<button class="adm-pill'+(t===cur?" active":"")+(t.field in admFields(t.store,t.id)?" edited":"")+'" onclick="MC.admFieldPick('+i+')">'+esc(t.label)+'</button>'; });
     h+='</div>';
     if(cur.shared) h+='<div class="adm-shared">'+IC.warn+'<span>'+esc(cur.shared)+'</span></div>';
-    var it=admItem(cur.store,cur.id), v=it&&it[cur.field]!=null?String(it[cur.field]):"", edited=cur.field in admFields(cur.store,cur.id);
+    var it=admItem(cur.store,cur.id), v=it&&admRaw(it,cur.field)!=null?String(admRaw(it,cur.field)):"", edited=cur.field in admFields(cur.store,cur.id);
     h+='<textarea id="mc-adm-ta" class="big" rows="16" spellcheck="true">'+esc(v)+'</textarea>';
     h+='<div class="adm-row"><button class="mc-fab ghost" onclick="MC.admEditClose()">Zavřít</button>'+(edited?'<button class="mc-fab ghost" onclick="MC.admFieldReset()">Původní</button>':'')+'<button class="mc-fab" onclick="MC.admFieldSave()">Uložit</button></div></div>';
     return h;
@@ -5257,13 +5384,13 @@
     // admin
     viewAs:function(v){ setViewAs(v); },
     admin:function(){ ADMIN.on=!ADMIN.on; state.adminEdit=null; saveAdmin(false); render(); },
-    admPage:function(){ state.menuOpen=false; state.detail=null; state.page="admin"; state.section=null; scrollTop(); render(); },
+    admPage:function(){ state.menuOpen=false; state.detail=null; state.page="admin"; state.section=null; state.adminEdit=null; scrollTop(); render(); },
     admTop:function(store,id){
-      if(isApproved(store,id)){ toast("Schváleno v datech ("+admItem(store,id).approved+"), tady nejde odebrat"); return; }
-      var a=admList(ADMIN.top,store), i=a.indexOf(id); if(i>-1) a.splice(i,1); else a.push(id); saveAdmin(true); render(); },
-    admDel:function(store,id){ admList(ADMIN.deleted,store).push(id); saveAdmin(true); toast("Smazáno",{store:store,id:id}); render(); },
+      var it=admItem(store,id); if(!it||it.approved||!admTwo(store)) return;
+      var a=admList(ADMIN.top,store), i=a.indexOf(id); if(i>-1){ a.splice(i,1); admMetaClean(store,id); } else { admPred(store,id); a.push(id); } saveAdmin(true); render(); },
+    admDel:function(store,id){ admPred(store,id); admList(ADMIN.deleted,store).push(id); saveAdmin(true); toast("Do koše",{store:store,id:id}); render(); },
     admUndo:function(){ var u=state.toast&&state.toast.undo; if(!u) return; MC.admRestore(u.store,u.id); state.toast=null; clearTimeout(toastTimer); render(); },
-    admRestore:function(store,id){ var a=admList(ADMIN.deleted,store), i=a.indexOf(id); if(i>-1) a.splice(i,1); saveAdmin(true); render(); },
+    admRestore:function(store,id){ var a=admList(ADMIN.deleted,store), i=a.indexOf(id); if(i>-1) a.splice(i,1); admMetaClean(store,id); saveAdmin(true); render(); },
     // Zkopíruje text položky do schránky — ať se dá rychle vložit do chatu.
     // Clipboard API chce https nebo localhost; jinde padá do window.prompt.
     admCopyText:function(store,id){
@@ -5283,12 +5410,13 @@
     admEditClose:function(){ state.adminEdit=null; render(); },
     admEditSave:function(store,id){
       var ta=document.getElementById("mc-adm-ta"), cfg=ADMIN_STORES[store]; if(!ta||!admItem(store,id)) return;
+      if(admTwo(store)){ var t=admTwoRead(); if(!t.m) return; admSetTwo(store,id,t.m,t.f,t.z); applyGender(); saveAdmin(true); state.adminEdit=null; render(); return; }
       var v=ta.value.trim(); if(!v) return;
       admSetField(store,id,"text",v);
       (cfg.more||[]).forEach(function(m){ var inp=document.getElementById("mc-adm-f-"+m[0]); if(inp) admSetField(store,id,m[0],inp.value.trim()); });
-      saveAdmin(true); state.adminEdit=null; render();
+      applyGender(); saveAdmin(true); state.adminEdit=null; render();
     },
-    admEditReset:function(store,id){ admRestoreItem(store,id); saveAdmin(true); state.adminEdit=null; render(); },
+    admEditReset:function(store,id){ admRestoreItem(store,id); applyGender(); saveAdmin(true); state.adminEdit=null; render(); },
     // Panel polí v detailu: výběr pole, uložení, návrat k původnímu.
     admFieldOpen:function(){ state.adminEdit={panel:true}; render(); },
     admFieldPick:function(i){ var t=admTargets[i]; if(!t) return; state.adminEdit={panel:true,store:t.store,id:t.id,field:t.field}; render(); },
@@ -5296,11 +5424,11 @@
       var e=state.adminEdit, ta=document.getElementById("mc-adm-ta"); if(!e||!e.panel||!ta||!e.field) return;
       var v=ta.value.replace(/\s+$/,"").replace(/^\s*\n/,"");
       if(!v.trim()&&ADM_REQUIRED.indexOf(e.field)>-1){ toast("Tohle pole nesmí být prázdné"); render(); return; }
-      admSetField(e.store,e.id,e.field,v); saveAdmin(true); toast("Uloženo"); render();
+      admSetField(e.store,e.id,e.field,v); applyGender(); saveAdmin(true); toast("Uloženo"); render();
     },
     admFieldReset:function(){
       var e=state.adminEdit; if(!e||!e.field) return; var it=admItem(e.store,e.id); if(!it) return;
-      var o=admOrig(it,e.field); admSetField(e.store,e.id,e.field,o==null?"":String(o)); saveAdmin(true); toast("Vráceno na původní"); render();
+      var o=admOrig(it,e.field); admSetField(e.store,e.id,e.field,o==null?"":String(o)); applyGender(); saveAdmin(true); toast("Vráceno na původní"); render();
     },
     feedback:function(){ state.menuOpen=false; fbGeneral(); render(); },
     settings:function(){ state.menuOpen=false; state.detail=null; state.page="settings"; state.section=null; newsLoad(); scrollTop(); render(); refreshMe(); },
@@ -5309,13 +5437,37 @@
     nagSave:function(){ state.nag=false; backupSave(); },
     nagLater:function(){ var b=loadBackup(); b.snooze=new Date(Date.now()+BACKUP_DAYS*864e5).toISOString(); saveBackupInfo(b); state.nag=false; render(); },
     admExport:function(){
-      var json=admExportJson(), name="cesta_admin_"+today()+".json";
+      var json=admExportJson(), name="cesta_mobil_"+today()+".json";
       try{ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([json],{type:"application/json"})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
-      ADMIN.lastExport=new Date().toISOString(); ADMIN.dirty=0; saveAdmin(false); toast("Export "+name); render();
+      admSent("Stahuje se "+name);
+    },
+    admShare:function(){
+      var f=admFile(); if(!f) return;
+      navigator.share({ files:[f] }).then(function(){ admSent("Odesláno"); },function(e){ if(e&&e.name==="AbortError") return; toast("Poslat se nepovedlo, zkuste Stáhnout soubor"); render(); });
+    },
+    admTyp:function(e){ var f=document.getElementById("mc-adm-taf"); if(f&&f.getAttribute("data-sam")==="1") f.value=e.value; },
+    // Balíček ze Skladu
+    packOpen:function(){ state.menuOpen=false; state.adminEdit=null; state.page="admread"; scrollTop(); render(); },
+    packDo:function(v){
+      var k=packRest()[0]; if(!k||["zasoba","nechat","rejected"].indexOf(v)<0) return; var r=PACK.r[k.id]=PACK.r[k.id]||{};
+      r.v=v; PACK.h.push(k.id); PACK.dirty++; if(!packSave()){ delete r.v; PACK.h.pop(); PACK.dirty--; } scrollTop(); render();
+    },
+    packBack:function(){ if(!PACK) return; var id=PACK.h.pop(); if(!id) return; var r=PACK.r[id]; if(r){ delete r.v; if(r.text==null) delete PACK.r[id]; } PACK.dirty++; packSave(); scrollTop(); render(); },
+    packAgain:function(){ PACK.karty.forEach(function(k){ var r=PACK.r[k.id]; if(r&&r.v==="nechat"){ delete r.v; if(r.text==null) delete PACK.r[k.id]; } }); PACK.h=[]; PACK.dirty++; packSave(); MC.packOpen(); },
+    packEdit:function(){ state.adminEdit={ store:"balicek" }; render(); },
+    packEditSave:function(){
+      var k=packRest()[0], t=admTwoRead(); if(!k||!t.m) return; var r=PACK.r[k.id]=PACK.r[k.id]||{};
+      if(admSame(t.m,k.text)&&admSame(t.f,k.text_f||"")){ delete r.text; delete r.text_f; delete r.z; if(!r.v) delete PACK.r[k.id]; }
+      else { r.text=t.m; r.text_f=k.dva?t.f:""; if(t.z) r.z=1; else delete r.z; }
+      PACK.dirty++; packSave(); state.adminEdit=null; render();
+    },
+    packDrop:function(){
+      if(!window.confirm(PACK.dirty?"V balíčku jsou rozhodnutí, která ještě neodešla do počítače. Opravdu ho zahodit i s nimi?":"Zahodit balíček z telefonu? Na počítači se nic nezmění.")) return;
+      try{ localStorage.removeItem(PACK_KEY); localStorage.removeItem(PACK_R); }catch(e){} PACK=null; render();
     },
     admCopy:function(){
       var json=admExportJson();
-      var done=function(){ ADMIN.lastExport=new Date().toISOString(); ADMIN.dirty=0; saveAdmin(false); toast("Zkopírováno do schránky"); render(); };
+      var done=function(){ admSent("Zkopírováno do schránky"); };
       if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(done,function(){ window.prompt("Zkopírujte ručně:",json); done(); });
       else { window.prompt("Zkopírujte ručně:",json); done(); }
     },
@@ -5347,20 +5499,20 @@
     // (souhlas a oslovení, oblíbené, viděné, výběr pocitů, návody, režim, téma, kraj…) a načte appku znovu.
     // Admin (úpravy, smazané, Top, jeho zálohy) a pojistné snímky mc_pred_id_* zůstávají.
     firstRun:function(){
-      if(!window.confirm("Vrátit appku do stavu prvního spuštění?\n\nSmaže se souhlas a oslovení, oblíbené, viděné, výběr pocitů, návody i nastavení zobrazení. Admin (úpravy, smazané, Top) zůstane.")) return;
+      if(!window.confirm("Vrátit appku do stavu prvního spuštění?\n\nSmaže se souhlas a oslovení, oblíbené, viděné, výběr pocitů, návody i nastavení zobrazení. Admin (úpravy, smazané, balíček) zůstane.")) return;
       try{
-        var keep=/^(mc_admin_v1|mc_admin_bak_|mc_pred_id_)/, ks=[];
+        var keep=/^(mc_admin_v1|mc_admin_bak_|mc_pred_id_|mc_adm_)/, ks=[];
         for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf("mc_")===0&&!keep.test(k)) ks.push(k); }
         ks.forEach(function(k){ localStorage.removeItem(k); });
       }catch(e){}
       try{ window.scrollTo(0,0); location.reload(); }catch(e){}
     },
     admReset:function(){
-      if(!window.confirm("Vynulovat admin? Smazané, úpravy i Top se zahodí. Nejdřív radši Export.")) return;
+      if(!window.confirm("Vynulovat admin? Smazané a úpravy z appky se zahodí. Nejdřív radši Poslat do počítače.")) return;
       Object.keys(ADMIN.edits).forEach(function(store){
         Object.keys(ADMIN.edits[store]).forEach(function(id){ admRestoreItem(store,id); });
       });
-      var on=ADMIN.on; ADMIN=emptyAdmin(); ADMIN.on=on; saveAdmin(false);
+      var on=ADMIN.on; ADMIN=emptyAdmin(); ADMIN.on=on; applyGender(); saveAdmin(false);
       state.swipe.key=null; state.swipe.ids=[]; toast("Admin vynulován"); render();
     },
     // jen nové / proud karet
@@ -5809,6 +5961,7 @@
     if(atCrossEntry()) return function(){ restoreSnap(RET.pop()); };
     if(state.detail) return function(){ MC.detailBack(); };
     if(state.page==="favorites") return state.fav.tile?function(){ MC.favTile(null); }:function(){ MC.home(); };
+    if(state.page==="admread") return function(){ MC.admPage(); };
     if(state.page==="admin"||state.page==="settings"||state.page==="install") return function(){ MC.home(); };
     if(state.page==="section"){
       if(state.section==="reframing"){
