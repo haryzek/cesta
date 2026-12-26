@@ -2481,11 +2481,30 @@
   }
   // „Poslat znovu“ se odemkne po 30 s přímo v DOM — překreslení by smazalo rozepsaný kód.
   function armResend(){ setTimeout(function(){ var b=document.getElementById("mc-login-resend"); if(b&&!state.login.busy) b.disabled=false; },30000); }
+  // Přepínač „Novinky e-mailem“ v Nastavení. Pravdu zná jen server (ptá se SmartEmailingu), proto se stav v telefonu neukládá
+  // a bez odpovědi se přepínač vůbec neukáže. NEWSM.seq zahazuje odpovědi, které mezitím zastaraly (odhlášení, přepnutí).
+  var NEWS_ACCOUNT={ id:"u1", t:"Novinky, články a občas nabídka e-mailem, zhruba jednou týdně." };
+  var NEWSM={ st:"", on:false, busy:false, seq:0 };
+  function newsReset(){ NEWSM={ st:"", on:false, busy:false, seq:NEWSM.seq+1 }; }
+  function newsDraw(){ if(state.page==="settings") render(); }
+  function newsLoad(){
+    if(!LOGIN||!AUTH||!AUTH.token||NEWSM.busy) return;
+    var n=++NEWSM.seq; if(NEWSM.st!=="ok") NEWSM.st="load";
+    api("news").then(function(j){ if(n!==NEWSM.seq) return; NEWSM.st=j.ok?"ok":"err"; NEWSM.on=!!j.on; newsDraw(); },function(){ if(n!==NEWSM.seq) return; NEWSM.st="err"; newsDraw(); });
+  }
+  function newsSettingsHtml(){
+    var h='<div class="mc-fav-group mc-set mc-news-set"><h2>Novinky e-mailem</h2><p class="mc-adm-note">'+esc(NEWS_ACCOUNT.t)+'</p>';
+    if(NEWSM.st==="ok") h+='<div class="pers-row"><button class="mc-switch '+(NEWSM.on?"on":"")+'" role="switch" aria-checked="'+(NEWSM.on?"true":"false")+'" aria-label="Novinky e-mailem" '+(NEWSM.busy?"disabled ":"")+'onclick="MC.newsToggle()"></button><span>'+(NEWSM.busy?"Ukládám…":NEWSM.on?"Zapnuto":"Vypnuto")+'</span></div>'+
+      (NEWSM.on?'<p class="mc-adm-note">Vypnutím zrušíte všechny novinky a nabídky od Štěstí naproti. Kódy k přihlášení a faktury budou chodit dál.</p>':'');
+    else if(NEWSM.st==="err") h+='<p class="mc-adm-note">Stav se teď nepodařilo zjistit.</p><div class="mc-adm-actions"><button class="mc-login-link" onclick="MC.newsLoad()">Zkusit znovu</button></div>';
+    else h+='<p class="mc-adm-note">Zjišťuji…</p>';
+    return h+'</div>';
+  }
   // Po spuštění a v Nastavení: čerstvé balíky a předplatné. 401 = přihlášení vypršelo nebo bylo zrušeno.
   function refreshMe(){
     if(!LOGIN||!AUTH||!AUTH.token) return;
     api("me").then(function(j){
-      if(j._s===401){ saveAuth(null); premOff(); state.login={step:"email"}; render(); return; }
+      if(j._s===401){ saveAuth(null); premOff(); newsReset(); state.login={step:"email"}; render(); return; }
       if(j.ok){
         var before=AUTH.bundles||[], fresh=(j.bundles||[]).filter(function(b){ return before.indexOf(b)<0; });
         var wasPrem=!!AUTH.premium;
@@ -3215,6 +3234,7 @@
     try{ navigator.mediaSession.setPositionState({ duration:a.duration, playbackRate:a.playbackRate||1, position:Math.min(a.currentTime,a.duration) }); }catch(e){}
   }
   // Návrat z objednávky (jiná karta / prohlížeč) → čerstvé balíky.
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&LOGIN&&state.page==="settings") newsLoad(); });   // návrat z mailu po odhlášení odkazem
   document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&LOGIN&&(state.kurz.pending||state.premPending)) refreshMe(); });
 
   function render(){
@@ -4956,9 +4976,20 @@
       api("logout",{}).catch(function(){});
       if(PL.id) plClose(); if(state.kurz.v) kzVideoClose(); state.kurz={ b:null, g:null, lock:null, v:null, pending:false };
       VIEW_AS=""; try{ localStorage.removeItem(VIEW_AS_KEY); }catch(e){}
-      saveAuth(null); premOff(); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
+      saveAuth(null); premOff(); newsReset(); state.login={step:"email",email:""}; RET=[]; state.page="home"; state.section=null; state.detail=null; scrollTop(); render();
     },
     refreshMe:function(){ refreshMe(); },
+    newsLoad:function(){ newsLoad(); newsDraw(); },
+    newsToggle:function(){
+      if(NEWSM.st!=="ok"||NEWSM.busy) return;
+      var want=!NEWSM.on, n=++NEWSM.seq; NEWSM.busy=true; newsDraw();
+      // Bez odpovědi nevíme, jestli to prošlo: hláška a stav se zjistí znovu.
+      var bad=function(msg){ if(n!==NEWSM.seq) return; NEWSM.busy=false; NEWSM.st="load"; toast(msg||"Nepodařilo se to uložit. Zkuste to prosím znovu, až budete online."); newsLoad(); newsDraw(); };
+      api("news",want?{on:true,text_id:NEWS_ACCOUNT.id}:{on:false}).then(function(j){
+        if(n!==NEWSM.seq) return; if(!j.ok){ bad(j._s===429?j.error:""); return; }
+        NEWSM.busy=false; NEWSM.on=!!j.on; toast(j.on?"Novinky e-mailem zapnuté":"Novinky e-mailem vypnuté"); newsDraw();
+      },function(){ bad(); });
+    },
     // Program (V1 F5)
     progStart:function(){ var t=today(); USER.path={ start:t, week:1, weekStart:t, hist:[{w:1,from:t}], done:null }; saveUser(); state.prog.intro=false; state.prog.week=1; scrollTop(); render(); },
     progWeek:function(n){ state.prog.week=n; state.prog.intro=false; scrollTop(); render(); },
@@ -5238,7 +5269,7 @@
       var o=admOrig(it,e.field); admSetField(e.store,e.id,e.field,o==null?"":String(o)); saveAdmin(true); toast("Vráceno na původní"); render();
     },
     feedback:function(){ state.menuOpen=false; fbGeneral(); render(); },
-    settings:function(){ state.menuOpen=false; state.detail=null; state.page="settings"; state.section=null; scrollTop(); render(); refreshMe(); },
+    settings:function(){ state.menuOpen=false; state.detail=null; state.page="settings"; state.section=null; newsLoad(); scrollTop(); render(); refreshMe(); },
     backupSave:function(){ backupSave(); },
     backupRestore:function(){ backupRestore(); },
     nagSave:function(){ state.nag=false; backupSave(); },
@@ -5508,7 +5539,7 @@
           (premCanCancel()?'<button class="mc-login-link mc-acc-cancel" onclick="MC.premCancel(true)">Zrušit předplatné</button>':'')+'</span></p>'+
         withdrawLink('Do 14 dnů od nákupu.'+(premCanCancel()?' Předplatné můžete kdykoli zrušit tlačítkem výše.':''))+
         '<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.logout()">Odhlásit</button></div></div>';
-      h+=pushSettingsHtml();
+      h+=newsSettingsHtml()+pushSettingsHtml();
     }
     h+='<div class="mc-fav-group mc-set"><h2>Oslovení</h2><p class="mc-adm-note">Podle toho vám píšeme v mužském, nebo v ženském rodě.</p>'+genderButtons(genderOf(),"setGender")+'</div>';
     if(LOGIN) h+='<div class="mc-fav-group mc-set mc-pers"><h2>Osobní výběr</h2><p class="mc-adm-note">V části „Mohlo by vás zajímat“ vybírá jen appka ve vašem telefonu podle toho, co si tu ukládáte, přerámováváte a otevíráte. My to nevidíme.</p>'+
