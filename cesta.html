@@ -3318,7 +3318,7 @@
     // Plné jen v Oblíbených — „máš něco uloženo" nikomu nic neříkalo.
     var favOn=state.page==="favorites";
     var h='<div class="mc-topbar">';
-    h+='<button class="mc-icon-btn" onclick="MC.menu(true)" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'+(newAny()?'<span class="mc-topdot" aria-label="Přibylo něco nového"></span>':'')+'</button>';
+    h+='<button class="mc-icon-btn" onclick="MC.menu(true)" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'+(newAny()?'<span class="mc-topdot" aria-label="Čeká na vás něco nového"></span>':'')+'</button>';
     h+='<div class="mc-topbar-title" onclick="MC.home()">Moje <span class="mc-mark">cesta</span></div>';
     h+='<button class="mc-icon-btn mc-heart-top '+(favOn?"on":"")+' '+(state.page==="favorites"?"active":"")+'" onclick="MC.open(\'favorites\')" aria-label="Oblíbené"><svg class="he" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><svg class="hf" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>';
     h+='</div>'; return h;
@@ -3565,7 +3565,7 @@
       if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,sh.fresh?"Nové karty":"Karty z vydání","Projděte si je jednu po druhé.",plKind(n),"MC.newsCards('new')")+'</div>';
       h+=nwList(N.art.map(it),N.ex.map(it));
       if(N.moved&&!n&&!N.art.length&&!N.ex.length) h+='<p class="nw-why">Najdete to hned níž, mezi tím, co by vás mohlo zajímat.</p>';
-      if(N.lock&&freeUser()) h+='<div class="nw-more"><button class="mc-link" onclick="MC.cross(\'open\',\'premium\')">V předplatném přibylo ještě '+N.lock+' '+(N.lock===1?'položka':N.lock<5?'položky':'položek')+' ›</button></div>';
+      if(N.lock&&freeUser()) h+='<div class="nw-more"><button class="mc-link" onclick="MC.cross(\'open\',\'premium\')">V předplatném na vás '+(N.lock>1&&N.lock<5?'čekají':'čeká')+' ještě '+N.lock+' '+(N.lock===1?'položka':N.lock<5?'položky':'položek')+' ›</button></div>';
       h+='</section>';
     }
     h+='<section class="dk-sec nw"><h2>Mohlo by vás zajímat</h2><p class="nw-why">'+(p.p?"Vybírá jen appka ve vašem telefonu podle toho, co si tu ukládáte a otevíráte. My to nevidíme.":USER.persOff?"Od všeho trochu. Osobní výběr máte vypnutý.":"Zatím od všeho trochu. Až si něco uložíte nebo otevřete, appka začne vybírat podle toho. Jen ve vašem telefonu, my to nevidíme.")+'</p>';
@@ -5625,9 +5625,9 @@
   function viewPushAsk(){
     var ios=pushState()==="ios";
     return '<div class="mc-modal-backdrop"></div><div class="mc-modal mc-push-ask" role="dialog" aria-modal="true">'+
-      '<div class="mc-modal-ic">'+IC.news+'</div><h2>Dát vědět, když přibude něco nového?</h2>'+
+      '<div class="mc-modal-ic">'+IC.news+'</div><h2>Chcete vědět, když přibude něco nového?</h2>'+
       (ios?'<p>Na iPhonu chodí upozornění jen do appky přidané na plochu. Ukážeme vám, jak na to.</p><button class="mc-fab" onclick="MC.pushLater();MC.install()">Ukázat jak</button>'
-          :'<p>Nejvýš jednou týdně, pro všechny stejné upozornění. Nic o tom, co tu řešíte.</p><button class="mc-fab" onclick="MC.pushYes()">Ano</button>')+
+          :'<p>Nejvýš jednou týdně. V upozornění nikdy není, co tu řešíte.</p><button class="mc-fab" onclick="MC.pushYes()">Ano</button>')+
       '<button class="mc-fab ghost" onclick="MC.pushLater()">Teď ne</button></div>';
   }
   // Systémový dotaz musí přijít hned z ťuknutí (bez čekání na síť), klíč serveru se stahuje až potom.
@@ -5666,7 +5666,7 @@
   };
   function pushSettingsHtml(){
     var st=pushState(), k=devKind();
-    var h='<div class="mc-fav-group mc-set mc-push"><h2>Upozornění</h2><p class="mc-adm-note">Když v appce přibude něco nového. Nejvýš jednou týdně, pro všechny stejné upozornění. Nic o tom, co tu řešíte.</p>';
+    var h='<div class="mc-fav-group mc-set mc-push"><h2>Upozornění</h2><p class="mc-adm-note">Dáme vám vědět, když v appce přibude něco nového. Nejvýš jednou týdně. V upozornění nikdy není, co tu řešíte.</p>';
     if(st==="on"||st==="off") h+='<div class="pers-row"><button class="mc-switch '+(st==="on"?"on":"")+'" role="switch" aria-checked="'+(st==="on")+'" aria-label="Upozornění na novinky" onclick="MC.pushToggle()"></button><span>'+(st==="on"?"Zapnuto":"Vypnuto")+'</span></div>';
     else if(st==="blocked") h+='<div class="mc-box mc-push-blocked"><span class="b-text"><strong>Upozornění má telefon zakázaná.</strong> '+esc(PUSH_HELP[k]||PUSH_HELP.android)+'</span></div>';
     else if(st==="ios") h+='<p class="mc-adm-note">Na iPhonu chodí upozornění jen do appky přidané na plochu.</p>';
@@ -5681,7 +5681,7 @@
   var INSTALL={
     android:{ t:"Android", h:'<ol><li>Otevřete appku v <strong>Chrome</strong>.</li><li>Vpravo nahoře ťukněte na tři tečky <strong>⋮</strong>.</li><li>Zvolte <strong>Přidat na plochu</strong> (nebo <strong>Instalovat aplikaci</strong>) a potvrďte.</li></ol>'+
       '<p>Pak appku spouštějte z ikony na ploše. Přihlášení i všechno uložené zůstane.</p>' },
-    ios:{ t:"iPhone a iPad", h:'<ol><li>Otevřete appku v <strong>Safari</strong>.</li><li>Dole ťukněte na <strong>Sdílet</strong> (čtvereček se šipkou nahoru).</li><li>Zvolte <strong>Přidat na plochu</strong> a potvrďte <strong>Přidat</strong>.</li></ol>'+
+    ios:{ t:"iPhone a iPad", h:'<ol><li>Otevřete appku v <strong>Safari</strong>.</li><li>Ťukněte na <strong>Sdílet</strong> (čtvereček se šipkou nahoru). Když ho nevidíte, je pod třemi tečkami <strong>⋯</strong>.</li><li>Zvolte <strong>Přidat na plochu</strong> a potvrďte <strong>Přidat</strong>.</li></ol>'+
       '<p>Pak appku otevírejte jen z ikony na ploše. Appka na ploše má na iPhonu vlastní paměť: přihlaste se v ní znovu a uložené věci z prohlížeče si přeneste přes Nastavení → Uložit zálohu a Obnovit ze zálohy.</p>'+
       '<p>Upozornění chodí jen do appky na ploše (iOS 16.4 a novější).</p>' },
     inapp:{ t:"Facebook a Instagram", h:'<p>V prohlížeči uvnitř Facebooku nebo Instagramu se appka nedá přidat na plochu a upozornění tu nejdou.</p>'+
