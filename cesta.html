@@ -4612,7 +4612,7 @@
     return '<button class="mc-back" onclick="MC.home()">← Domů</button>'+
       '<div class="mc-detail-head"><div class="mc-detail-title">Jak na to</div></div>'+
       '<div class="mc-detail-body mc-md">'+md(guideMd())+'</div>'+
-      (LOGIN?'<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.install()">Jak si appku dát na plochu ›</button></div>':'');
+      (LOGIN&&!standalone()?'<div class="mc-adm-actions"><button class="mc-fab ghost" onclick="MC.install()">Jak si appku dát na plochu ›</button></div>':'');
   }
 
   // ===================== DŮLEŽITÉ KONTAKTY (26. 11. 2026) =====================
@@ -5623,7 +5623,7 @@
     else if(st==="ios") h+='<p class="mc-adm-note">Na iPhonu chodí upozornění jen do appky přidané na plochu.</p>';
     else if(st==="inapp") h+='<p class="mc-adm-note">Jste v prohlížeči uvnitř Facebooku nebo Instagramu. Tady upozornění nejdou. Otevřete appku v Chrome nebo Safari.</p>';
     else h+='<p class="mc-adm-note">Tento prohlížeč upozornění neumí.</p>';
-    return h+'<div class="mc-adm-actions"><button class="mc-login-link" onclick="MC.install()">Jak si appku dát na plochu ›</button></div></div>';
+    return h+(standalone()?'':'<div class="mc-adm-actions"><button class="mc-login-link" onclick="MC.install()">Jak si appku dát na plochu ›</button></div>')+'</div>';
   }
   // ---- Návod na instalaci podle zařízení (krok 4 novinek, 25. 12. 2026; jen s MC_LOGIN). Vlastní zařízení je nahoře a rozbalené,
   // ostatní v roletách. Android Chrome nabídne rovnou tlačítko (beforeinstallprompt). Texty jsou návrh k Bobově korektuře.
