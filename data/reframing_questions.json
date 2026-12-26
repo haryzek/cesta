@@ -6205,6 +6205,7 @@
     "state": "app",
     "sort_order": 1,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Kdybys na chvíli přestala řešit, co potřebují ostatní, co bys zjistila, že potřebuješ ty?"
   },
   {
@@ -6214,7 +6215,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 2,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refq_2554",
@@ -6224,7 +6226,8 @@
     "state": "app",
     "sort_order": 3,
     "added_at": "2026-10-16",
-    "text_f": "Čeho se bojíš, že by se stalo, kdybys někdy řekla prosté „ne“ a dál ho nevysvětloval?"
+    "approved": "2026-12-26",
+    "text_f": "Čeho se bojíš, že by se stalo, kdybys někdy řekla prosté „ne“ a dál ho nevysvětlovala?"
   },
   {
     "id": "refq_2556",
@@ -6233,7 +6236,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 4,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refq_2557",
@@ -6242,7 +6246,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 5,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refq_2558",
@@ -6251,7 +6256,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 6,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refq_2559",
@@ -6261,6 +6267,7 @@
     "state": "app",
     "sort_order": 7,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Co by se změnilo ve tvých vztazích, kdybys druhým dovolila poznat tě i jako člověka, který něco chce, odmítá, potřebuje a někdy prostě nemůže?"
   },
   {
@@ -6270,7 +6277,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 8,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refq_2582",

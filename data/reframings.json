@@ -603,7 +603,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 13,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_0274",
@@ -1083,7 +1084,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 14,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_0427",
@@ -7022,11 +7024,12 @@
   {
     "id": "ref_2385",
     "cluster_id": "cl_0045",
-    "text": "Nemusíš věřit všemu, co ti teď strach tvrdí. Můžeš mu říct: „Slyším tě, ale počkám si, co se skutečně stane.“",
+    "text": "Nemusíš věřit všemu, co ti teď strach tvrdí. Můžeš mu říct: „Slyším tě, ale počkám si na to, co se skutečně stane.“",
     "tier": "premium",
     "state": "app",
     "sort_order": 10,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_2387",
@@ -7606,6 +7609,7 @@
     "state": "app",
     "sort_order": 6,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Pod větou „nejsem dost dobrá“ někdy leží mnohem zranitelnější věta: „Bojím se, že když nebudu dost dobrá, nebudu milovaná.“ Právě tahle druhá věta potřebuje víc laskavosti než argumentů."
   },
   {
@@ -11624,7 +11628,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 1,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3645",
@@ -11633,7 +11638,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 2,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3648",
@@ -11642,7 +11648,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 3,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3649",
@@ -11651,7 +11658,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 4,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3650",
@@ -11661,6 +11669,7 @@
     "state": "app",
     "sort_order": 5,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Když řekneš ne, neznamená to, že jsi sobecká. Někdy tím jen říkáš ano něčemu, co potřebuješ ty."
   },
   {
@@ -11670,7 +11679,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 6,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3653",
@@ -11680,6 +11690,7 @@
     "state": "app",
     "sort_order": 7,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Nemusíš být nepostradatelná, abys byla milovaná. Je rozdíl mezi tím, když tě někdo miluje jako člověka, a tím, když tě potřebuje jako nepřetržitou záchrannou službu."
   },
   {
@@ -11690,6 +11701,7 @@
     "state": "app",
     "sort_order": 8,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Nemusíš čekat, až budeš úplně vyčerpaná, abys měla právo přestat. Tvoje hranice platí mnohem dřív."
   },
   {
@@ -11699,16 +11711,18 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 9,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3656",
     "cluster_id": "cl_0075",
-    "text": "Nemusíš svoji obětavou část zničit ani se stát někým chladnějším. Stačí, když vedle jejího „A co potřebují oni?“ začne mít stejné právo zaznít i tvoje „A co potřebuju já?“",
+    "text": "Nemusíš svoji obětavou část zničit ani se stát někým chladnějším. Stačí, když vedle jejího „Co potřebují?“ začne mít stejné právo zaznít i tvoje „A co potřebuju já?“",
     "tier": "premium",
     "state": "app",
     "sort_order": 10,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3657",
@@ -11717,7 +11731,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 11,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3658",
@@ -11726,16 +11741,18 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 12,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3659",
     "cluster_id": "cl_0075",
-    "text": "Nemusíš nést něco jen proto, že vidíš, že to někdo jiný nést nechce nebo neumí. Soucit nemusí znamenat převzetí jeho břemene.",
+    "text": "Nemusíš nést něco za druhého jen proto, že vidíš, že to nést nechce nebo neumí. Soucit nemusí znamenat převzetí břemene.",
     "tier": "premium",
     "state": "app",
     "sort_order": 13,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_3661",
@@ -11745,17 +11762,19 @@
     "state": "app",
     "sort_order": 14,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Nemusíš být pořád ta silná, spolehlivá a chápající. I ty můžeš někdy potřebovat, aby se někdo přizpůsobil tobě."
   },
   {
     "id": "ref_3664",
     "cluster_id": "cl_0075",
-    "text": "Možná tě sebeobětování chrání před něčím těžším: před vinou, odmítnutím, konfliktem nebo strachem, že budeš považovaný za sobce. Pak není divu, že se ho tak těžko pouštíš. Možná ti dlouho pomáhalo držet tyhle obavy dál od těla.",
+    "text": "Možná tě sebeobětování chrání před něčím těžším: před vinou, odmítnutím, konfliktem nebo strachem, že budeš považovaný za sobce. Pak není divu, že se ho tak těžko pouštíš.",
     "tier": "premium",
     "state": "app",
     "sort_order": 15,
     "added_at": "2026-10-16",
-    "text_f": "Možná tě sebeobětování chrání před něčím těžším: před vinou, odmítnutím, konfliktem nebo strachem, že budeš považovaná za sobeckou. Pak není divu, že se ho tak těžko pouštíš. Možná ti dlouho pomáhalo držet tyhle obavy dál od těla."
+    "approved": "2026-12-26",
+    "text_f": "Možná tě sebeobětování chrání před něčím těžším: před vinou, odmítnutím, konfliktem nebo strachem, že budeš považovaná za sobeckou. Pak není divu, že se ho tak těžko pouštíš."
   },
   {
     "id": "ref_3684",
@@ -14923,7 +14942,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 6,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "ref_4524",

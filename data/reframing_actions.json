@@ -5420,7 +5420,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 1,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refa_2410",
@@ -5429,7 +5430,8 @@
     "tier": "free",
     "state": "app",
     "sort_order": 2,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refa_2411",
@@ -5439,6 +5441,7 @@
     "state": "app",
     "sort_order": 3,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Experiment: „Když odmítnu, náš vztah se poškodí.“ Vyber si bezpečného člověka a drobnou žádost, kterou bys obvykle přijala, přestože se ti nechce. Tentokrát zdvořile odmítni. Předem si poznamenej, jakou reakci očekáváš a čeho se obáváš. Potom porovnej předpověď se skutečností. Pokud budeš chtít, postupně zkoušej odmítat i významnější žádosti. Nejde o to dokázat, že odmítnutí nikdy nevadí, ale zjistit, jaké následky skutečně má a co dokážeš zvládnout."
   },
   {
@@ -5449,7 +5452,8 @@
     "state": "app",
     "sort_order": 4,
     "added_at": "2026-10-16",
-    "text_f": "Když se po stanovení hranice objeví pocit viny, zkus s ním několik minut vydržet, aniž bys své rozhodnutí okamžitě měnil. Připomeň si, že pocit viny ještě nemusí znamenat, že děláš něco špatného. Pokud jsi nikomu skutečně neublížila, nemusíš ho napravovat dalším ústupkem."
+    "approved": "2026-12-26",
+    "text_f": "Když se po stanovení hranice objeví pocit viny, zkus s ním několik minut vydržet, aniž bys své rozhodnutí okamžitě měnila. Připomeň si, že pocit viny ještě nemusí znamenat, že děláš něco špatného. Pokud jsi nikomu skutečně neublížila, nemusíš ho napravovat dalším ústupkem."
   },
   {
     "id": "refa_2413",
@@ -5459,6 +5463,7 @@
     "state": "app",
     "sort_order": 5,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Vyber si každý den jednu drobnou vlastní potřebu a zacházej s ní stejně vážně, jako kdyby ti ji sdělil někdo, koho máš ráda. Může to být odpočinek, klid, jídlo, čas o samotě nebo něco, na co máš prostě chuť. Zkus si ji splnit bez pocitu, že si to nejdřív musíš zasloužit."
   },
   {
@@ -5469,6 +5474,7 @@
     "state": "app",
     "sort_order": 6,
     "added_at": "2026-10-16",
+    "approved": "2026-12-26",
     "text_f": "Experiment: „Když řeknu, co potřebuju, budu druhé obtěžovat.“ Začni tím, že bezpečnému člověku sdělíš drobné přání, třeba kam bys chtěla jít nebo co by ti udělalo radost. Předem odhadni jeho reakci i své vlastní nepohodlí. Potom porovnej očekávání se skutečností. Postupně můžeš zkoušet vyjadřovat i důležitější potřeby. Všímej si, zda je možné být ve vztahu otevřená, aniž bys musela své potřeby schovávat."
   },
   {
@@ -5478,7 +5484,8 @@
     "tier": "premium",
     "state": "app",
     "sort_order": 7,
-    "added_at": "2026-10-16"
+    "added_at": "2026-10-16",
+    "approved": "2026-12-26"
   },
   {
     "id": "refa_2444",

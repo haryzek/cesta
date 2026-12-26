@@ -994,9 +994,9 @@
       {
         "id": "hl_0387",
         "text": "Tvá výška pro tebe může být citlivým místem, zvlášť pokud ses kvůli ní někdy cítil přehlížený nebo méně mužný. Nemusíš předstírat, že ti na tom nezáleží. Tvé charisma a přitažlivost ale zdaleka neurčuje jen výška.",
+        "text_f": "Tvá výška pro tebe může být citlivým místem. Nemusíš předstírat, že ti na tom nezáleží. Tvé charisma a přitažlivost ale zdaleka neurčuje jen výška.",
         "source": "k",
         "approved": "2026-11-12",
-        "text_f": "Tvá výška pro tebe může být citlivým místem, zvlášť pokud ses kvůli ní někdy cítila přehlížená nebo jsi měla pocit, že tě neberou vážně. Nemusíš předstírat, že ti na tom nezáleží. Tvé charisma a přitažlivost ale zdaleka neurčuje jen výška.",
         "tier": "free",
         "state": "app",
         "sort_order": 1
@@ -7477,7 +7477,8 @@
     "hlasky": [
       {
         "id": "hl_2889",
-        "text": "Možná ti nevadí ani tak to, že hodně mluví o sobě, ale že při tom jako by úplně mizel tvůj svět. Pokud to tak je, dokázala by ses jí s tím pocitem svěřit?",
+        "text": "Možná ti ani tolik nevadí, že hodně mluví o sobě, ale že při tom jako by úplně mizel tvůj svět. Pokud to tak je, dokázal by ses jí s tím pocitem svěřit?",
+        "text_f": "Možná ti ani tolik nevadí, že hodně mluví o sobě, ale že při tom jako by úplně mizel tvůj svět. Pokud to tak je, dokázala by ses jí s tím pocitem svěřit?",
         "source": "k",
         "approved": "2026-11-12",
         "tier": "free",
