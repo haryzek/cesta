@@ -1057,7 +1057,7 @@
   #mc-root .nw .mc-cards{ padding-top:10px; padding-bottom:0; }
   .nw-why{ margin:4px var(--gutter) 12px; font-size:14px; line-height:1.5; color:var(--soft); }
   .nw-foot{ margin:20px var(--gutter) 0; font-size:13.5px; line-height:1.5; color:var(--soft); }
-  .nw-more{ margin:12px var(--gutter) 0; }
+  .nw-more{ margin:12px var(--gutter) 10px; }
   .pers-row{ display:flex; align-items:center; gap:12px; margin:12px 0 14px; font-size:15px; color:var(--text); }
 
   /* ===== KURZ (V1 F4, 11. 12. 2026) — jen s window.MC_LOGIN ===== */
@@ -2012,19 +2012,29 @@
     if(!isNaN(lm)&&(DATA_INFO.modified==null||lm>DATA_INFO.modified)) DATA_INFO.modified=lm;
     if(r.headers.get("X-MC-Source")==="cache") DATA_INFO.cache=true;
   }
-  function load(){
+  // refresh = tiché načtení nového vydání do běžící appky (freshen): výpadek nechá stará data, před překreslením se zavolá refresh().
+  function load(refresh){
     var keys=Object.keys(FILES).filter(function(k){ return !LOGIN_ONLY[k]||LOGIN; });
-    Promise.all(keys.map(function(k){
+    return Promise.all(keys.map(function(k){
       var f=fetch(MC_BASE+FILES[k],{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(FILES[k]+" → HTTP "+r.status); noteData(r); return r.json(); });
       return OPTIONAL[k]?f.catch(function(){ return null; }):f;
     }).concat([LOGIN&&hasPremium()?premCacheGet():null])).then(function(arrs){
-      DB={}; keys.forEach(function(k,i){ DB[k]=arrs[i]; });
+      DB={}; keys.forEach(function(k,i){ DB[k]=arrs[i]||(refresh&&PUB&&PUB[k])||null; });
       // Předplatné (V1 F6): veřejná data si drží čistou kopii, prémiový balík se vmíchává do kopie (rebuildDB).
-      if(LOGIN){ PUB=JSON.parse(JSON.stringify(DB)); PREM=arrs[keys.length]||null; if(PREM) mergePremium(DB,PREM); }
-      prepare(); restoreSel(); render();
+      if(LOGIN){ PUB=JSON.parse(JSON.stringify(DB)); PREM=arrs[keys.length]||(refresh&&hasPremium()?PREM:null); if(PREM) mergePremium(DB,PREM); }
+      prepare(); restoreSel(); if(refresh) refresh(); render();
       if(ME_DONE) syncPremium();
-      pushAfterLoad();
-    }).catch(showError);
+      if(!refresh) pushAfterLoad();
+    }).catch(refresh?function(){}:showError);
+  }
+  // Appka běžící na pozadí (26. 12. 2026): vyšlo mezitím vydání? Pak načíst data znovu, bez načtení stránky (nahrávka hraje dál).
+  // nv = poslední návštěvy sekcí, od kterých se počítá „Nové“.
+  var FRESH_BUSY=false, FRESH_AT=Date.now();
+  function freshen(nv){
+    if(!LOGIN||!PUB||FRESH_BUSY) return; FRESH_BUSY=true; FRESH_AT=Date.now();
+    fetch(MC_BASE+FILES.releases,{cache:"no-cache"}).then(function(r){ return r.ok?r.json():null; }).then(function(l){
+      if(l&&l.length&&JSON.stringify(l)!==JSON.stringify(PUB.releases||[])) return load(function(){ NV0=nv||JSON.parse(JSON.stringify(USER.nv)); });
+    }).catch(function(){}).then(function(){ FRESH_BUSY=false; });
   }
 
   // ===================== OSLOVENÍ (25. 11. 2026) =====================
@@ -3483,7 +3493,9 @@
   function todayPick(next){
     var old=USER.pick; if(old&&state.news.view&&!next) return old;   // rozečtené karty se pod rukama nemění
     var P=persScore(), rl=rels(), k=[rl.length?rl[rl.length-1].id:"-",P?1:0,freeUser()?1:0].join("|");
-    if(old&&old.k===k&&!next) return old;
+    // Nové prémiové karty dorazí až po otevření stránky (balík se stahuje zvlášť): výběr složený bez nich se jednou přepočítá.
+    var wait=!freeUser()&&newIds(nvOf(NV0,"news")).some(function(id){ var x=nwItem(id); return x&&!x.it; });
+    if(old&&old.k===k&&!next&&!(old.w&&!wait)) return old;
     var R=schRare(), skip={}, had={}; USER.sig.forEach(function(e){ if(e[1]==="open") had[e[2]]=1; });
     var fresh=[], fa=null, fe=null, mine=mineUsed(), hot={};
     if(next&&old) old.c.concat(old.a||[],old.e||[]).forEach(function(id){ skip[id]=1; });
@@ -3524,7 +3536,7 @@
     g=[q,rf,i,d];
     do{ more=false; g.forEach(function(a){ if(a.length){ cards.push(a.shift()); more=true; } }); }while(more);
     used={};
-    USER.pick={ k:k, p:!!P, c:fresh.concat(cards), a:fa||take("articles",1)[0]||null, e:fe||take("exercises",1)[0]||null }; saveUser();
+    USER.pick={ k:k, p:!!P, c:fresh.concat(cards), a:fa||take("articles",1)[0]||null, e:fe||take("exercises",1)[0]||null }; if(wait) USER.pick.w=1; saveUser();
     return USER.pick;
   }
 
@@ -3558,23 +3570,26 @@
   function viewNews(){
     var sh=nwShown(), p=todayPick(), N=nwSplit(sh,p), mine=pickItems(p), it=function(x){ return x.it; };
     if(state.news.view) return newsStream(state.news.view,state.news.view==="new"?N.cards:mine);
-    var h=secHead("news","Nové a zajímavé",""), left=mine.filter(function(x){ return !nwSeen(x); }).length;
+    var h="", left=mine.filter(function(x){ return !nwSeen(x); }).length;
+    // Vydání jen s čerstvým výběrem (notifikace slibuje výběr): výběr je nahoře, starší vydání až pod ním.
+    var all=rels(), lr=all[all.length-1], first=!sh.fresh&&!!lr&&!lr.ids.length&&!lr.article_id;
     if(sh.l.length){
       var r=sh.l[sh.l.length-1], d=r.date.split("-"), n=N.cards.length;
       h+='<section class="dk-sec nw"><h2>'+(sh.fresh?"Nové":"Naposledy přibylo")+'</h2>'+(sh.fresh?'<p class="nw-why">Co jsme právě přidali.</p>':'')+(sh.l.length>1?nwRelMany(sh.l):'<div class="nw-rel"><b>'+esc(r.title)+'</b>'+(r.text?'<p>'+esc(r.text)+'</p>':'')+'<p class="d">'+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</p></div>');
       if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,sh.fresh?"Nové karty":"Karty z vydání","Projděte si je jednu po druhé.",plKind(n),"MC.newsCards('new')")+'</div>';
       h+=nwList(N.art.map(it),N.ex.map(it));
-      if(N.moved&&!n&&!N.art.length&&!N.ex.length) h+='<p class="nw-why">Najdete to hned níž, mezi tím, co by vás mohlo zajímat.</p>';
+      if(N.moved&&!n&&!N.art.length&&!N.ex.length) h+='<p class="nw-why">Najdete to hned '+(first?"výš":"níž")+', mezi tím, co by vás mohlo zajímat.</p>';
       if(N.lock&&freeUser()) h+='<div class="nw-more"><button class="mc-link" onclick="MC.cross(\'open\',\'premium\')">V předplatném na vás '+(N.lock>1&&N.lock<5?'čekají':'čeká')+' ještě '+N.lock+' '+(N.lock===1?'položka':N.lock<5?'položky':'položek')+' ›</button></div>';
       h+='</section>';
     }
-    h+='<section class="dk-sec nw"><h2>Mohlo by vás zajímat</h2><p class="nw-why">'+(p.p?"Vybírá jen appka ve vašem telefonu podle toho, co si tu ukládáte a otevíráte. My to nevidíme.":USER.persOff?"Od všeho trochu. Osobní výběr máte vypnutý.":"Zatím od všeho trochu. Až si něco uložíte nebo otevřete, appka začne vybírat podle toho. Jen ve vašem telefonu, my to nevidíme.")+'</p>';
+    var rel=h; h='<section class="dk-sec nw"><h2>Mohlo by vás zajímat</h2><p class="nw-why">'+(p.p?"Vybírá jen appka ve vašem telefonu podle toho, co si tu ukládáte a otevíráte. My to nevidíme.":USER.persOff?"Od všeho trochu. Osobní výběr máte vypnutý.":"Zatím od všeho trochu. Až si něco uložíte nebo otevřete, appka začne vybírat podle toho. Jen ve vašem telefonu, my to nevidíme.")+'</p>';
     if(mine.length) h+='<div class="dk-list">'+deckRow("teal",IC.cards,"Vybrané karty","Projděte si je jednu po druhé.",
       plKind(mine.length)+(!left?" · hotovo":left<mine.length?" · zbývá "+left:"")+newIn(mine.map(it)),"MC.newsCards('mine')")+'</div>';
     if(mine.length&&!left&&!freeUser()) h+='<button class="mc-more-page nw-next" onclick="MC.newsNext()">Vybrat další</button>';
     h+=nwList([nwItem(p.a||"")].filter(function(x){ return x&&x.it; }).map(it),[nwItem(p.e||"")].filter(function(x){ return x&&x.it; }).map(it));
     if(!mine.length&&!p.a&&!p.e) h+='<div class="mc-empty">Všechno, co tu máme, už jste viděli.</div>';
-    return h+'</section><p class="nw-foot"><button class="mc-link" onclick="MC.cross(\'settings\')">Nastavit výběr ›</button></p>';
+    h+='</section>';
+    return secHead("news","Nové a zajímavé","")+(first?h+rel:rel+h)+'<p class="nw-foot"><button class="mc-link" onclick="MC.cross(\'settings\')">Nastavit výběr ›</button></p>';
   }
   function newsStream(v,list){
     var ents=list.map(function(x){ return cardEntry(x.st,x.it); });
@@ -5713,11 +5728,19 @@
   function pushOpenNews(){
     if(!LOGIN||!authed()||!hasConsent()||!DB) return;
     state.menuOpen=false; state.deep=null; state.nag=false; state.pushAsk=false; state.detail=null; RET=[];
-    MC.open("news");
+    var nv=JSON.parse(JSON.stringify(USER.nv)); MC.open("news"); freshen(nv);
   }
   function pushInit(){
     if(!LOGIN||!pushCan()) return;
     try{ navigator.serviceWorker.addEventListener("message",function(e){ var d=e.data||{}; if(d.mc==="open"&&d.to==="news") pushOpenNews(); }); }catch(e){}
+    pushSync();
+    // Návrat do appky z pozadí je taky otevření (počítá se do ubírání). Na úvodu se rovnou podívat po novém vydání, nejvýš jednou za hodinu.
+    document.addEventListener("visibilitychange",function(){
+      if(document.visibilityState!=="visible") return; pushSync();
+      if(authed()&&state.page==="home"&&!state.menuOpen&&Date.now()-FRESH_AT>36e5) freshen();
+    });
+  }
+  function pushSync(){
     pushGetSub().then(function(sub){
       PUSH_SUB=sub;
       // Jednou za den připomenout serveru odběr (služba ho mohla obnovit, databáze ho mohla smazat jako neplatný).
