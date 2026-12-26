@@ -1065,6 +1065,7 @@
   /* Široká dlaždice Kurz nad ostatními (do F8, pak 10 dlaždic po párech). Nižší než ostatní řady. */
   .mc-tile-wide{ grid-column:1/-1; flex-direction:row; align-items:center; gap:14px; min-height:0; }
   .mc-tile-wide .mc-tile-name{ margin-top:0; }
+  .mc-tile-wide:has(.mc-tile-badge) .mc-tile-name{ padding-right:34px; }   /* podtitul nesmí pod kolečko s číslem */
   .mc-tile-sub{ display:block; font-family:var(--sans); font-weight:400; font-size:13px; color:var(--soft); margin-top:2px; letter-spacing:0; }
   /* S dvěma širokými dlaždicemi se osm dlaždic na výšku displeje nevejde: domov smí scrollovat a běžná dlaždice
      drží výšku z pred-v1 (ikona + dva řádky názvu), místo aby se smrskla a ořízla ikonu (17. 12. 2026). */
