@@ -1093,10 +1093,7 @@
   .mc-card-kind{ margin-bottom:4px; font-family:var(--sans); font-size:12.5px; font-weight:700; line-height:1.3; color:var(--tone); }
   .sc-foot-l .mc-new{ margin-left:6px; }
   .dk-row .n .mc-new{ margin-left:8px; }
-  .nw-rel{ margin:8px var(--gutter) 14px; }
-  .nw-rel p.d{ font-size:13px; color:var(--muted); }
-  .nw-rel b{ display:block; font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.25; color:var(--text); font-variation-settings:'opsz' 24; }
-  .nw-rel p{ margin:5px 0 0; font-size:15px; line-height:1.5; color:var(--soft); }
+  .nw + .nw{ margin-top:32px; } .mc-more-page.nw-next{ width:calc(100% - 2*var(--gutter)); margin-left:var(--gutter); margin-right:var(--gutter); }
   #mc-root .nw .mc-cards{ padding-top:10px; padding-bottom:0; }
   .nw-why{ margin:4px var(--gutter) 12px; font-size:14px; line-height:1.5; color:var(--soft); }
   .nw-foot{ margin:20px var(--gutter) 0; font-size:13.5px; line-height:1.5; color:var(--soft); }
@@ -1729,7 +1726,7 @@
     kurz:{ b:null, g:null, lock:null, v:null, pending:false },
     prog:{ week:null, intro:false, entry:null, fin:false },   // Program: otevřený týden, úvod, zápis relaxace (modal)   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
     decks:{ id:null, sec:null },   // Balíčky karet: otevřený balíček, zapnutá pilulka sekce (cteni | citaty | otazky | hry)
-    news:{ view:null },         // Nové a doporučené: otevřený proud karet (new | mine)
+    news:{ view:null, more:false },         // Nové a doporučené: otevřený proud karet (new | mine)
     deepSel:{},                 // pocity zaškrtnuté na konci Do hloubky („Co s tím?“)
     deep:null,                  // Do hloubky: ID karty, vrstva přes celou obrazovku (i z Oblíbených)
     contacts:{ centers:false, kraj:null, chats:false, last:ctKrajSaved() },
@@ -1756,7 +1753,7 @@
 
   // ===================== UŽIVATELSKÁ DATA =====================
   var USER=loadUser();
-  function emptyUser(){ var u={favorites:{},read:[],last_seen:{},profile:{},daily:null,seen:{},onlyNew:true,rfSel:[],since:null,path:null,relax:[],favText:{},deckLevel:{},sig:[],nv:{},pick:null,persOff:false,favCat:null}; FAV_STORES.forEach(function(s){u.favorites[s]=[];}); return u; }
+  function emptyUser(){ var u={favorites:{},read:[],last_seen:{},profile:{},daily:null,seen:{},onlyNew:true,rfSel:[],since:null,path:null,relax:[],favText:{},deckLevel:{},sig:[],nv:{},pick:null,nwAt:{},persOff:false,favCat:null}; FAV_STORES.forEach(function(s){u.favorites[s]=[];}); return u; }
   function loadUser(){
     var u=emptyUser();
     try{ var d=JSON.parse(localStorage.getItem(STORE_KEY));
@@ -1771,6 +1768,7 @@
         if(Array.isArray(d.rfSel)) u.rfSel=d.rfSel;
         if(typeof d.since==="string") u.since=d.since;
         if(d.path&&typeof d.path==="object") u.path=d.path;       // program (V1 F5)
+        if(d.nwAt&&typeof d.nwAt==="object") u.nwAt=d.nwAt;   // kdy člověk vydání poprvé viděl na stránce Nové a doporučené
         if(d.nv&&typeof d.nv==="object") u.nv=d.nv;             // do kterého vydání má sekci prohlédnutou (badges)
         if(d.pick&&typeof d.pick==="object") u.pick=d.pick;     // výběr „Mohlo by vás zajímat“
         u.persOff=!!d.persOff;
@@ -3533,7 +3531,7 @@
   // Vydání (DB.releases) = seznam ID, co ten den přibylo; ID, které v datech není, je zamčené (v předplatném).
   // Badge = položky z vydání po poslední návštěvě sekce (USER.nv[sekce] = datum vydání, výchozí USER.since,
   // takže nový uživatel začíná na nule), jen co jde otevřít a co člověk ještě neviděl. Návštěva sekce ho zhasne;
-  // štítek „Nové“ u položky drží do konce návštěvy appky (NV0 = stav při startu).
+  // štítek „Nové“ u položky v sekci drží do konce návštěvy appky (NV0 = stav při startu), na stránce novinek podle nwFresh.
   var NV0=JSON.parse(JSON.stringify(USER.nv));
   var NW_PFX={ ref:["reframings","reframings","reframing"], refq:["reframing_questions","questions_rf","reframing"], refa:["reframing_actions","actions","reframing"],
     hl:["pains","hlasky","reframing"], sitr:["situations","sitref","reframing"], quest:["questions","questions","questions"], inspir:["inspirations","inspirations","inspirations"],
@@ -3549,23 +3547,23 @@
     var cls=(USER.rfSel||[]).map(function(id){ var f=state.rf.selected[id]; return f&&f.cluster_id; }).concat(USER.sig.filter(function(e){ return e[1]==="rf"; }).map(function(e){ return e[2]; }).reverse(),contentClusters)
       .filter(function(c,i,a){ return c&&!ALERT_MAP[c]&&a.indexOf(c)===i; }).slice(0,2);
     add("questions",3); add("inspirations",3);
-    add("deck_cards",3,function(c){ return !PICK_NO[(deckById(c.deck_id)||{}).kind]; });
+    (DB.decks||[]).forEach(function(d){ if(d.section!=="otazky"||d.kind==="pair") add("deck_cards",d.kind==="pair"?1:2,function(c){ return c.deck_id===d.id; }); });
     cls.forEach(function(c){ [["reframings",3],["questions_rf",1],["actions",1]].forEach(function(a){ rfList(a[0],c).slice(-a[1]).forEach(function(x){ out.push(x.id); }); }); });
-    add("exercises",1); add("articles",1); return out;
+    add("exercises",4); add("articles",6); return out;
   }
   function demoFresh(){
     var ids=demoIds(), art=ids.filter(function(id){ return pfx(id)==="art"; })[0]||null, m={}; ids.forEach(function(id){ m[id]=1; });
-    DEMO.rel={ id:"rel_demo_"+Date.now(), date:today(), title:"Ukázkové vydání", text:"Takhle vypadá appka v den, kdy vyjde něco nového.", article_id:art, ids:ids };
+    DEMO.rel={ id:"rel_demo_"+Date.now(), date:today(), article_id:art, ids:ids };
     try{ localStorage.setItem(DEMO_KEY,JSON.stringify(DEMO)); }catch(e){ DEMO=null; toast("V telefonu není dost místa"); return false; }
     Object.keys(USER.seen).forEach(function(s){ USER.seen[s]=USER.seen[s].filter(function(id){ return !m[id]; }); });
-    USER.read=USER.read.filter(function(id){ return !m[id]; }); USER.pick=null; USER.nv={};
+    USER.read=USER.read.filter(function(id){ return !m[id]; }); USER.pick=null; USER.nv={}; USER.nwAt={}; NWF=null;
     ["news","exercises","reframing","decks","questions","inspirations","articles"].forEach(function(k){ USER.nv[k]="0"; });
     NV0=JSON.parse(JSON.stringify(USER.nv)); saveUser(); state.swipe.key=null; state.swipe.ids=[]; return true;
   }
-  function demoOn(){ DEMO={ keep:JSON.parse(JSON.stringify({ seen:USER.seen, read:USER.read, nv:USER.nv, nv0:NV0, pick:USER.pick })) }; return demoFresh(); }
+  function demoOn(){ DEMO={ keep:JSON.parse(JSON.stringify({ seen:USER.seen, read:USER.read, nv:USER.nv, nv0:NV0, pick:USER.pick, nwAt:USER.nwAt })) }; return demoFresh(); }
   function demoOff(){
     var k=DEMO&&DEMO.keep; demoDrop(); if(!k) return;
-    USER.seen=k.seen; USER.read=k.read; USER.nv=k.nv; USER.pick=k.pick; NV0=k.nv0; saveUser(); state.swipe.key=null; state.swipe.ids=[];
+    USER.seen=k.seen; USER.read=k.read; USER.nv=k.nv; USER.pick=k.pick; USER.nwAt=k.nwAt||{}; NV0=k.nv0; NWF=null; saveUser(); state.swipe.key=null; state.swipe.ids=[];
   }
   // Data se vyměnila pod rukama (vymazání, obnova zálohy): ukázka končí a nic nevrací.
   function demoDrop(){ DEMO=null; try{ localStorage.removeItem(DEMO_KEY); }catch(e){} }
@@ -3599,10 +3597,33 @@
   }
   function newBadge(key,cls){ var n=newCount(key); return n?'<span class="'+cls+'" aria-label="'+n+' nového">'+(n>9?"9+":n)+'</span>':""; }
   function newAny(){ return LOGIN&&["news","exercises","reframing","decks","questions","inspirations","articles"].some(function(k){ return newCount(k)>0; }); }
-  function nvVisit(key){ var r=rels(), d=r.length?r[r.length-1].date:""; if(d&&d>nvOf(USER.nv,key)){ USER.nv[key]=d; saveUser(); } }
+  // ---- Co je na stránce „Nové“ (Bob, 27. 12. 2026): vydání, které vyšlo od poslední návštěvy, a pak drží, dokud ho člověk neprojde,
+  // nejdéle NW_HOLD dní od chvíle, kdy ho na stránce poprvé viděl (USER.nwAt). Skládá se jednou za návštěvu appky (NWF),
+  // ať stránka při čtení nemizí pod rukama; `seen` = co bylo viděné už na začátku (bez štítku Nové, články až za nepřečtenými).
+  var NW_HOLD=30, NW_LIST=3, NWF=null;
+  function nwFresh(){
+    var all=rels().filter(function(r){ return r.ids.length||r.article_id; }), k=all.map(function(r){ return r.id; }).join()+"|"+NV0.news+"|"+freeUser();
+    if(NWF&&NWF.k===k) return NWF;
+    var a=nvOf(NV0,"news"), used=mineUsed(), f={ k:k, l:[], ids:{}, seen:{} };
+    f.l=all.filter(function(r){
+      if(r.date>a) return true;
+      return USER.nwAt[r.id]&&dayDiff(USER.nwAt[r.id],today())<=NW_HOLD&&r.ids.concat(r.article_id||[]).some(function(id){
+        var x=nwItem(id); if(!x||nwSeen(x)) return false;
+        return x.it?!nwRisky(x)||!!used[nwHome(x)]:!freeUser();   // bez textu a s předplatným = balík se teprve stahuje
+      });
+    });
+    f.l.forEach(function(r){ r.ids.concat(r.article_id||[]).forEach(function(id){ f.ids[id]=1; var x=nwItem(id); if(x&&nwSeen(x)) f.seen[id]=1; }); });
+    return NWF=f;
+  }
+  function nwVisit(){
+    var m={}; rels().forEach(function(r){ if(USER.nwAt[r.id]) m[r.id]=USER.nwAt[r.id]; });
+    nwFresh().l.forEach(function(r){ m[r.id]=m[r.id]||today(); }); if(JSON.stringify(m)!==JSON.stringify(USER.nwAt)){ USER.nwAt=m; saveUser(); }
+  }
+  function nvVisit(key){ if(key==="news") nwVisit(); var r=rels(), d=r.length?r[r.length-1].date:""; if(d&&d>nvOf(USER.nv,key)){ USER.nv[key]=d; saveUser(); } }
   function isNew(id){
     var p=NW_PFX[pfx(id)]; if(!p||!rels().length) return false;
-    var a=nvOf(NV0,state.page==="section"&&state.section==="news"?"news":p[2]); return rels().some(function(r){ return r.date>a&&r.ids.indexOf(id)>-1; });
+    if(state.page==="section"&&state.section==="news"){ var f=nwFresh(); return !!f.ids[id]&&!f.seen[id]; }
+    var a=nvOf(NV0,p[2]); return rels().some(function(r){ return r.date>a&&r.ids.indexOf(id)>-1; });
   }
   function newTag(id){ return isNew(id)?'<span class="mc-new">Nové</span>':""; }
   function newIn(list){ var n=rels().length?list.filter(function(x){ return isNew(x.id); }).length:0; return n?'<span class="mc-new">'+(n>1?n+' '+plNove(n):'Nové')+'</span>':""; }
@@ -3671,12 +3692,12 @@
     var old=USER.pick; if(old&&state.news.view&&!next) return old;   // rozečtené karty se pod rukama nemění
     var P=persScore(), rl=rels(), k=[rl.length?rl[rl.length-1].id:"-",P?1:0,freeUser()?1:0].join("|");
     // Nové prémiové karty dorazí až po otevření stránky (balík se stahuje zvlášť): výběr složený bez nich se jednou přepočítá.
-    var wait=!freeUser()&&newIds(nvOf(NV0,"news")).some(function(id){ var x=nwItem(id); return x&&!x.it; });
+    var wait=!freeUser()&&Object.keys(nwFresh().ids).some(function(id){ var x=nwItem(id); return x&&!x.it; });
     if(old&&old.k===k&&!next&&!(old.w&&!wait)) return old;
     var R=schRare(), skip={}, had={}; USER.sig.forEach(function(e){ if(e[1]==="open") had[e[2]]=1; });
     var fresh=[], fa=null, fe=null, mine=mineUsed(), hot={};
     if(next&&old) old.c.concat(old.a||[],old.e||[]).forEach(function(id){ skip[id]=1; });
-    newIds(nvOf(NV0,"news")).forEach(function(id){
+    Object.keys(nwFresh().ids).forEach(function(id){
       var x=nwItem(id), was=skip[id]; skip[id]=1; if(was||!x||!x.it||nwSeen(x)||had[id]||!nwFits(x,P,mine)) return;
       if(x.st==="articles") fa=fa||id; else if(x.st==="exercises") fe=fe||id;
       else if(fresh.length<PICK_N){ fresh.push(id); if(x.it.cluster_id) hot[x.it.cluster_id]=1; }
@@ -3718,9 +3739,9 @@
   }
 
   // ---- Stránka
-  // Co je na ní nové: vydání od poslední návštěvy; když žádné, tak to poslední (do 30 dní) pod nadpisem „Naposledy přibylo“.
+  // Neprojitá vydání (nwFresh); když žádné, tak to poslední (do 30 dní) pod nadpisem „Naposledy přibylo“.
   function nwShown(){
-    var a=nvOf(NV0,"news"), all=rels().filter(function(r){ return r.ids.length||r.article_id; }), l=all.filter(function(r){ return r.date>a; }), last=all[all.length-1];
+    var l=nwFresh().l, all=rels().filter(function(r){ return r.ids.length||r.article_id; }), last=all[all.length-1];
     return l.length?{ fresh:true, l:l }:{ fresh:false, l:last&&dayDiff(last.date,today())<=30?[last]:[] };
   }
   function nwSplit(sh,p){
@@ -3732,18 +3753,18 @@
       x.own=!!used[nwHome(x)]; if(nwRisky(x)&&!x.own) return;
       (x.st==="articles"?o.art:x.st==="exercises"?o.ex:o.cards).push(x);
     }); });
-    o.cards.sort(function(a,b){ return (b.own?1:0)-(a.own?1:0); });   // napřed k pocitům, které používá
+    // Karty po druzích jako Všechny karty v Oblíbených, uvnitř napřed k pocitům, které používá. Články a cvičení: nepřečtené napřed.
+    var ord={}, S=nwFresh().seen; favCats().forEach(function(c,i){ ord[c[0]]=i; });
+    o.cards.forEach(function(x){ x.cat=favCatOf({ _st:x.st, set:x.it.set, deck_id:x.it.deck_id }); });
+    o.cards.sort(function(a,b){ return ord[a.cat]-ord[b.cat]||(b.own?1:0)-(a.own?1:0); });
+    [o.art,o.ex].forEach(function(l){ l.sort(function(a,b){ return (S[a.id]||0)-(S[b.id]||0); }); });
     return o;
-  }
-  // Víc vydání od poslední návštěvy (kdo dlouho nepřišel): jeden nadpis „N vydání od …“, pod ním jejich názvy, karty jsou slité dohromady.
-  function nwRelMany(l){
-    var d=l[0].date.split("-");
-    return '<div class="nw-rel"><b>'+l.length+' vydání od '+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</b><p>'+l.map(function(r){ return esc(r.title); }).join(' · ')+'</p></div>';
   }
   function nwList(arr,ex){
     return (arr.length||ex.length)?'<ul class="mc-cards">'+arr.map(function(it){ return contentCard("articles",CONTENT.articles,it,"Článek"); }).join("")+ex.map(function(it){ return contentCard("exercises",CONTENT.exercises,it,"Cvičení"); }).join("")+'</ul>':"";
   }
   function pickItems(p){ return p.c.map(nwItem).filter(function(x){ return x&&x.it; }); }
+  function nwLeft(l){ var n=l.filter(function(x){ return !nwSeen(x); }).length; return plKind(l.length)+(!n?" · hotovo":n<l.length?" · zbývá "+n:""); }
   function viewNews(){
     var sh=nwShown(), p=todayPick(), N=nwSplit(sh,p), mine=pickItems(p), it=function(x){ return x.it; };
     if(state.news.view) return newsStream(state.news.view,state.news.view==="new"?N.cards:mine);
@@ -3751,17 +3772,18 @@
     // Vydání jen s čerstvým výběrem (notifikace slibuje výběr): výběr je nahoře, starší vydání až pod ním.
     var all=rels(), lr=all[all.length-1], first=!sh.fresh&&!!lr&&!lr.ids.length&&!lr.article_id;
     if(sh.l.length){
-      var r=sh.l[sh.l.length-1], d=r.date.split("-"), n=N.cards.length;
-      h+='<section class="dk-sec nw"><h2>'+(sh.fresh?"Nové":"Naposledy přibylo")+'</h2>'+(sh.fresh?'<p class="nw-why">Co jsme právě přidali.</p>':'')+(sh.l.length>1?nwRelMany(sh.l):'<div class="nw-rel"><b>'+esc(r.title)+'</b>'+(r.text?'<p>'+esc(r.text)+'</p>':'')+'<p class="d">'+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</p></div>');
-      if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,"Nové karty","Projděte si je jednu po druhé.",plKind(n),"MC.newsCards('new')")+'</div>';
-      h+=nwList(N.art.map(it),N.ex.map(it));
+      var d=sh.l[sh.l.length-1].date.split("-"), n=N.cards.length, M=state.news.more?1e9:NW_LIST, rest=Math.max(0,N.art.length-M)+Math.max(0,N.ex.length-M);
+      h+='<section class="dk-sec nw"><h2>'+(sh.fresh?"Nové":"Naposledy přibylo")+'</h2><p class="nw-why">Aktualizace '+(+d[2])+'. '+(+d[1])+'. '+d[0]+'</p>';
+      if(n) h+='<div class="dk-list">'+deckRow("teal",IC.news,"Nové karty","Projděte si je jednu po druhé.",nwLeft(N.cards),"MC.newsCards('new')")+'</div>';
+      h+=nwList(N.art.slice(0,M).map(it),N.ex.slice(0,M).map(it));
+      if(rest) h+='<button class="mc-more-page nw-next" onclick="MC.newsMore()">Zobrazit další ('+rest+')</button>';
       if(N.moved&&!n&&!N.art.length&&!N.ex.length) h+='<p class="nw-why">Najdete to hned '+(first?"výš":"níž")+', mezi tím, co by vás mohlo zajímat.</p>';
       if(N.lock&&freeUser()) h+='<div class="nw-more"><button class="mc-link" onclick="MC.cross(\'open\',\'premium\')">V předplatném na vás '+(N.lock>1&&N.lock<5?'čekají':'čeká')+' ještě '+N.lock+' '+(N.lock===1?'položka':N.lock<5?'položky':'položek')+' ›</button></div>';
       h+='</section>';
     }
     var rel=h; h='<section class="dk-sec nw"><h2>Mohlo by vás zajímat</h2><p class="nw-why">'+(p.p?"Vybírá jen appka ve vašem telefonu podle toho, co si tu ukládáte a otevíráte. My to nevidíme.":USER.persOff?"Od všeho trochu. Osobní výběr máte vypnutý.":"Zatím od všeho trochu. Až si něco uložíte nebo otevřete, appka začne vybírat podle toho. Jen ve vašem telefonu, my to nevidíme.")+'</p>';
     if(mine.length) h+='<div class="dk-list">'+deckRow("teal",IC.cards,"Vybrané karty","Projděte si je jednu po druhé.",
-      plKind(mine.length)+(!left?" · hotovo":left<mine.length?" · zbývá "+left:"")+newIn(mine.map(it)),"MC.newsCards('mine')")+'</div>';
+      nwLeft(mine)+newIn(mine.map(it)),"MC.newsCards('mine')")+'</div>';
     if(mine.length&&!left&&!freeUser()) h+='<button class="mc-more-page nw-next" onclick="MC.newsNext()">Vybrat další</button>';
     h+=nwList([nwItem(p.a||"")].filter(function(x){ return x&&x.it; }).map(it),[nwItem(p.e||"")].filter(function(x){ return x&&x.it; }).map(it));
     if(!mine.length&&!p.a&&!p.e) h+='<div class="mc-empty">Všechno, co tu máme, už jste viděli.</div>';
@@ -3769,15 +3791,19 @@
     return secHead("news","Nové a doporučené","")+(first?h+rel:rel+h)+'<p class="nw-foot"><button class="mc-link" onclick="MC.cross(\'settings\')">Nastavit výběr ›</button></p>';
   }
   function newsStream(v,list){
-    var ents=list.map(function(x){ return cardEntry(x.st,x.it); });
+    var ents=list.map(function(x){ return cardEntry(x.st,x.it); }), cats=[];
+    // Nové karty se můžou nahromadit (kdo dlouho nepřišel) → pilulky druhů. Vybraných je deset a střídají se schválně, ty je nemají.
+    if(v==="new") cats=favCats().filter(function(c){ return list.some(function(x){ return x.cat===c[0]; }); });
     if(viewMode()==="swipe"){
-      var h='<div class="mc-folder'+(ents.some(function(e){ return e._st==="deck_cards"; })?' dkf':'')+'">'+folderTabs([],"","",["newsBack()","Nové a doporučené"]);
+      var h='<div class="mc-folder'+(ents.some(function(e){ return e._st==="deck_cards"; })?' dkf':'')+(cats.length>1?' fvn':'')+'">'+folderTabs([],"","",["newsBack()","Nové a doporučené"])+catNav(cats);
+      if(state.swipe.key!=="news:"+v) state.swipe.goId=(list.filter(function(x){ return !nwSeen(x); })[0]||{}).id;   // pokračovat tam, kde skončil
       SWIPE_FAV=true; h+=swipeView("news","news:"+v,ents,function(it){ return esc(favLabel(it,true)); },function(it){ return favLabel(it,true); }); SWIPE_FAV=false;
       return h+swipeFoot(null)+'</div>';
     }
     var fv={}; FAV_VIEW.forEach(function(f){ fv[f.store]=f; });
-    return '<button class="mc-back" onclick="MC.newsBack()">← Nové a doporučené</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+(v==="new"?"Nové karty":"Vybrané karty")+'</h1>'+viewToggle()+'</div></div><ul class="mc-cards">'+
-      list.map(function(x){ return favLi(fv[x.st],x.it); }).join("")+'</ul>';
+    var ul=function(l){ return '<ul class="mc-cards" style="padding-left:0;padding-right:0">'+l.map(function(x){ return favLi(fv[x.st],x.it); }).join("")+'</ul>'; };
+    return '<button class="mc-back" onclick="MC.newsBack()">← Nové a doporučené</button><div class="mc-sec-head"><div class="mc-sec-row"><h1>'+(v==="new"?"Nové karty":"Vybrané karty")+'</h1>'+viewToggle()+'</div></div>'+
+      (cats.length>1?cats.map(function(c){ var l=list.filter(function(x){ return x.cat===c[0]; }); return '<div class="mc-fav-group"><h2>'+esc(c[1])+' <span class="c">'+l.length+'</span></h2>'+ul(l)+'</div>'; }).join(""):'<div class="mc-fav-group">'+ul(list)+'</div>');
   }
 
   // ===================== RENDER — Přerámování =====================
@@ -4699,6 +4725,10 @@
     (DB.decks||[]).forEach(function(d){ if(by[d.id]) h+=deckRow(d.tone||"teal",IC[d.icon]||IC.deck,d.name,d.perex,plKind(by[d.id],"deck_cards"),"MC.favTile('"+d.id+"')"); });
     return h+'</div>'+(Object.keys(by).length?'':'<div class="mc-empty">Nic tu není.</div>');
   }
+  // Posuvné pilulky druhů nad kartami (Všechny karty v Oblíbených, Nové karty). mem = pamatovat si místo do příště.
+  function catNav(cats,mem){
+    return cats.length<2?"":'<nav class="dp-nav fv-nav"'+(mem?' data-mem="1"':'')+' aria-label="Druhy karet">'+cats.map(function(c){ return '<button data-k="'+c[0]+'" onclick="MC.favTo(\''+c[0]+'\')">'+esc(c[1])+'</button>'; }).join("")+'</nav>';
+  }
   function favBackKey(){ return favSelf(state.fav.tile)?"self":null; }
   function favStream(t){
     if(t==="self") return viewFavSelf();
@@ -4718,7 +4748,7 @@
       if(state.swipe.key===key){ var have={}; entries.forEach(function(e){ have[e.id]=1; }); state.swipe.ids.forEach(function(id){ if(!have[id]&&FAV_ENTRY[id]) entries.push(FAV_ENTRY[id]); }); }
       var nav=cats.length>1;
       var h='<div class="mc-folder'+(entries.some(function(e){ return e._st==="deck_cards"&&!e.set; })?' dkf':'')+(nav?' fvn':'')+'">'+folderTabs(rf?TYPES:[],type,"favType",back);
-      if(nav) h+='<nav class="dp-nav fv-nav" aria-label="Druhy karet">'+cats.map(function(c){ return '<button data-k="'+c[0]+'" onclick="MC.favTo(\''+c[0]+'\')">'+esc(c[1])+'</button>'; }).join("")+'</nav>';
+      h+=catNav(cats,true);
       if(!entries.length) h+='<div class="mc-empty">Nic tu není.</div>';
       else { SWIPE_FAV=true; h+=swipeView("fav",key,entries,function(it){ return esc(favLabel(it,t==="all")); },function(it){ return favLabel(it,true); }); SWIPE_FAV=false; }
       return h+'<div class="mc-sfoot"><span class="sp"></span><button class="mc-fbf" onclick="MC.fbCurrent()" aria-label="Napsat k téhle větě">'+FB_ICON+'</button></div></div>';
@@ -5184,7 +5214,7 @@
       if(!nav) return; while(i>0&&cards[i]&&!cards[i].getAttribute("data-cat")) i--;   // předěl patří ke kartě před ním
       var c=cards[i]&&cards[i].getAttribute("data-cat"); if(!c||c===catOn) return; catOn=c;
       for(var k=0;k<nav.children.length;k++){ var b=nav.children[k], on=b.getAttribute("data-k")===c; b.classList.toggle("on",on); if(on) nav.scrollLeft=b.offsetLeft-nav.offsetLeft-(nav.clientWidth-b.offsetWidth)/2; }
-      if(USER.favCat!==c){ USER.favCat=c; saveUser(); }
+      if(nav.hasAttribute("data-mem")&&USER.favCat!==c){ USER.favCat=c; saveUser(); }
     }
     function update(){
       var i=idx();
@@ -5196,6 +5226,7 @@
       var tb=document.querySelector(".mc-ftabs .mc-submenu-triplet"); if(tb) tb.classList.toggle("pulse",!!(c&&c.classList.contains("tutor2")));
       var sb=document.querySelector(".mc-sfoot .mc-switch"); if(sb) sb.classList.toggle("pulse",!!(c&&c.classList.contains("tutor3")));
     }
+    if(state.swipe.goId){ for(var g0=0;g0<el.children.length;g0++) if(el.children[g0].getAttribute("data-id")===state.swipe.goId){ state.swipe.index=g0; break; } state.swipe.goId=null; }
     if(state.swipe.goCat){ var gi=catIndex(el,state.swipe.goCat); if(gi>0) state.swipe.index=gi; state.swipe.goCat=null; }
     el.scrollLeft=state.swipe.index*w();
     var t; el.addEventListener("scroll",function(){ see(idx()); clearTimeout(t); t=setTimeout(update,80); });
@@ -5323,7 +5354,7 @@
     open:function(key){
       RET=[]; state.menuOpen=false; state.detail=null; state.deep=null;
       if(key==="favorites"){ state.page="favorites"; state.section=null; state.fav.tile=null; }
-      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="decks") state.decks={ id:null, sec:null }; if(key==="news") state.news.view=null; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } if(key==="program"){ state.prog.week=pgOn()?USER.path.week:null; state.prog.intro=false; state.prog.fin=false; } }
+      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="decks") state.decks={ id:null, sec:null }; if(key==="news") state.news={ view:null, more:false }; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } if(key==="program"){ state.prog.week=pgOn()?USER.path.week:null; state.prog.intro=false; state.prog.fin=false; } }
       scrollTop(); render();
     },
     // Přerámování
@@ -5462,6 +5493,7 @@
     },
     newsCards:function(v){ state.news.view=v; state.swipe.key=null; state.swipe.ids=[]; scrollTop(); render(); },
     newsBack:function(){ state.news.view=null; scrollTop(); render(); },
+    newsMore:function(){ state.news.more=true; render(); },
     newsNext:function(){ if(freeUser()) return; todayPick(true); scrollTop(); render(); },
     pushYes:function(){ state.pushAsk=false; render(); pushEnable(); },
     pushLater:function(){ (PUSH.no=PUSH.no||[]).push(new Date().toISOString()); pushSave(); state.pushAsk=false; render(); },
@@ -5613,7 +5645,7 @@
     },
     userReset:function(){
       if(!window.confirm("Vymazat všechna oblíbená a paměť viděného?")) return;
-      demoDrop(); USER=emptyUser(); USER.since=today(); NV0={}; saveUser(); state.swipe.key=null; state.swipe.ids=[];
+      demoDrop(); USER=emptyUser(); USER.since=today(); NV0={}; NWF=null; saveUser(); state.swipe.key=null; state.swipe.ids=[];
       // Čistý start i pro návod a výzvu ke swipování (ať jde návod znovu vyzkoušet).
       try{ localStorage.removeItem(TUTOR_KEY); localStorage.removeItem("mc_swipe_visits"); Object.keys(TUTOR_SEC).forEach(function(k){ localStorage.removeItem(TUTOR_SEC[k]); }); }catch(e){} HINTED={};
       toast("Oblíbené, viděné a návod vynulovány"); render();
@@ -5828,7 +5860,7 @@
         var dt=d.exported?new Date(d.exported):null;
         if(!window.confirm("Obnovit zálohu"+(dt?" z "+dt.getDate()+". "+(dt.getMonth()+1)+". "+dt.getFullYear():"")+"?\n\nOblíbené a přečtené v tomto telefonu se nahradí zálohou.")) return;
         try{ localStorage.setItem(STORE_KEY,JSON.stringify(d.user)); if(d.theme) localStorage.setItem(THEME_KEY,d.theme); if(d.view) localStorage.setItem(VIEW_KEY,d.view); }catch(e){}
-        demoDrop(); USER=loadUser(); if(DB) applyGender(); applyTheme(); backupDone(); toast("Záloha obnovena"); render();
+        demoDrop(); USER=loadUser(); NWF=null; if(DB) applyGender(); applyTheme(); backupDone(); toast("Záloha obnovena"); render();
       };
       rd.readAsText(f);
     };

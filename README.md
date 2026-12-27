@@ -695,7 +695,7 @@ Karta v oblíbených vypadá stejně jako ve své sekci (`kind` v `FAV_VIEW` mus
 
 ### Nové a doporučené (jen ostrá appka, od 25. 12. 2026)
 
-Dva bloky: **Nové** (co přibylo ve vydání, `data/releases.json`) a **Mohlo by vás zajímat** (osobní výběr 10 karet, článku a cvičení, počítaný jen v telefonu). Výběr se mění s novým vydáním, s prvním signálem a tlačítkem „Vybrat další“. Čísla novinek na dlaždicích a v menu zhasíná návštěva sekce. Úplná pravidla: `local/poznamky/premium/pravidla_novinky.md`.
+Dva bloky: **Nové** (co přibylo ve vydání, `data/releases.json`) a **Mohlo by vás zajímat** (osobní výběr 10 karet, článku a cvičení, počítaný jen v telefonu). Pod „Nové“ stojí jen „Aktualizace“ a datum posledního vydání (název vydání je interní). Blok drží, dokud člověk všechno neprojde, nejdéle 30 dní od první návštěvy (`nwFresh`, `USER.nwAt`), pak se jmenuje „Naposledy přibylo“. **Nové karty** jsou seřazené po druzích s posuvnými pilulkami jako Všechny karty v Oblíbených (`catNav`) a otevřou se na první neviděné; **Vybrané karty** pilulky nemají. Články a cvičení po třech, zbytek pod „Zobrazit další“. Výběr se mění s novým vydáním, s prvním signálem a tlačítkem „Vybrat další“. Čísla novinek na dlaždicích a v menu zhasíná návštěva sekce. Úplná pravidla: `local/poznamky/premium/pravidla_novinky.md`.
 
 ### Balíčky karet (jen ostrá appka, od 21. 12. 2026)
 
