@@ -1,4 +1,4 @@
-/* Moje cesta — service worker.
+/* Štěstí naproti — service worker.
    Cíl: appka přidaná na plochu funguje bez signálu (hotel, letadlo, metro).
 
    Strategie:
@@ -9,7 +9,7 @@
    - Assety a fonty (Google Fonts): cache-first, na pozadí se obnoví.
    VERSION bumpni, když měníš tenhle soubor nebo seznam PRECACHE. */
 
-var VERSION  = "mc-v9";
+var VERSION  = "mc-v10";
 var SHELL    = "mc-shell-" + VERSION;
 var RUNTIME  = "mc-runtime-" + VERSION;
 var NET_TIMEOUT = 4000;

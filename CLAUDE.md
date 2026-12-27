@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Pracovní brífink pro práci na projektu **Moje cesta** v Claude Code. Čti tohle první. Detailní specifikaci datového modelu, sekcí a algoritmů má `README.md` — sem se dává jen to, co potřebuješ vědět, abys mohl hned makat, plus pasti, na které se dá naletět.
+Pracovní brífink pro práci na projektu **Štěstí naproti** (do 27. 12. 2026 Moje cesta) v Claude Code. Čti tohle první. Detailní specifikaci datového modelu, sekcí a algoritmů má `README.md` — sem se dává jen to, co potřebuješ vědět, abys mohl hned makat, plus pasti, na které se dá naletět.
 
 ---
 
@@ -19,7 +19,7 @@ Frontend: HTML + CSS + JS + JSON, uživatelská data v `localStorage`. **Dvě po
 
 **Úkoly, nápady a poznámky** (včetně strategie, biznisu a proma) žijí v jediném souboru **`local/TODO-napadnik.md`** — soukromý, ve veřejném repu není. Od 23. 12. 2026 tři části podle toho, kdy se co řeší: **Do spuštění** (v ní panel „Čeká na Boba“), **Dál** (nápady a směr, není to závazek), **Zázemí** (admin, technika, přehledy); nová věc jde do panelu podle tématu. Novou Bobovu poznámku: doptat se, čemu nerozumíš, pak zařadit do kategorie se zdrojem a datem. Žádný druhý seznam úkolů nezakládej. **Nápadník drž štíhlý** (zeštíhleno 14. 12. 2026, aby šel v čisté konverzaci přečíst celý): hotové, ze kterého nic nezbývá, se stěhuje do `local/archiv/napadnik_hotove_*.md`, zbytek zůstává jako vlastní položka; deník výroby V1 do `local/poznamky/premium/v1_denik.md`, stav do oddílu 0 v `v1_co_plati.md`. **Dashboard** (od 27. 11. 2026 společný pro všechny projekty v `E:\_dev\_dashboard`, projekty v `projekty.json`; Bob ho spouští přes `local/dashboard/Dashboard.bat`, běží na `127.0.0.1:8790/?p=cesta`) je jen pohled a editor nad `TODO-napadnik.md` — zdroj pravdy je pořád ten markdown. Edituj rovnou `.md`, dashboard si změnu sám načte do 2 s. Drž formát, který parser čte: položka = řádek `- ` v nultém odsazení se stavem `⬜ 🔶 ⏳ ✅ 🔁 ❌ ❓` (⏳ = future, daleká budoucnost, filtrem jde skrýt; 🔁 = splněno, ale opakuje se) a tučným heslem, pokračování odsazené, sekce `##`, podskupiny `###`; pořadí v souboru = priorita; podsekce `### Other` na konci sekce = šuplík na ostatní (dashboard ho sbaluje do lišty, Bob tam úkoly přetahuje; do 26. 11. 2026 se jmenoval Future, dalekou budoucnost dnes nese stav ⏳). Bob v dashboardu mění stavy, pořadí a maže — před úpravou souboru ho vždycky přečti znovu. **Tlačítko Data v dashboardu** (od 24. 12. 2026) = přehled, kolik čeho máme, počítaný přímo ze souborů skriptem `local/dashboard/prehled_dat.py`; **přesun zdrojů nebo nový druh obsahu = upravit i ten skript** (popis `local/dashboard/prehled_dat.md`). **Mapa soukromé složky `local/`** (co kde je, co je živé, co archiv) je v `local/README.md` — od 19. 11. 2026 je všechno překonané v `local/archiv/`.
 
-Projekt se jmenuje **Moje cesta**. Nikam nedávej žádný jiný název značky ani kurzu — do repa, kódu ani dokumentů. Náhoda je blbec, drž se „Moje cesta".
+**Appka se od 27. 12. 2026 jmenuje Štěstí naproti** (Bob; „Štěstí“ černě, „naproti“ červeně). „Moje cesta“ je už jen název sekce s oddíly cvičení. Technické klíče se nemění (repo `cesta`, `mc_…`, `app:"moje-cesta"` v záloze, `moje-cesta-balicek`), jinak by přestaly platit staré zálohy a data v telefonech. Jiný název značky ani kurzu nikam nedávej.
 
 ---
 
@@ -221,6 +221,20 @@ Kdo má co:
 
 14. **Opravy z telefonu jdou jen přes lokální admin** (Mobil → Vybrat soubor, od 26. 12. 2026). Soubor nese jen změny podle ID a jak věc vypadala předtím; co se mezitím změnilo i na počítači, rozhodne Bob v náhledu. **`apply_admin.py` a `mark_approved.py` už nepouštět**, stavy karet neznají. Dokud úprava není nasazená, vidí ji Bob jen ve svém telefonu a **přebíjí data** (`applyEdits`): když Bob hlásí starý text, může to být jeho neodeslaná úprava. Smazat z appky otázku k zamyšlení, citát, článek nebo dlouhý text admin neumí, dá Bobovi větu pro osla (visí na nich balíčky, počty zdarma a mapa). Vedlejší věc: přepis starých klíčů `pain_id:index` (`buildLegacyKeys`) neplatí pro zařízení neotevřená od 6. 11. 2026 (`tests/old/test_id.js` to hlásí jako ERR).
 
+
+---
+
+## Průchod UX 27. 12. 2026 (platí před staršími zmínkami výš)
+
+- **Menu a úvod:** pořadí menu = pořadí v `SECTIONS`, blok = pole `g` (už ne `sep`, `tile`). První pomoc je v menu první. Úvod: široké Nové a doporučené, Balíčky karet, Kurz, Program, pod nimi 10 dlaždic `HOME_TILES`; Pages 8 (bez Oblíbených a Kontaktů). Dlaždic musí být sudý počet.
+- **Vedlejší tlačítko** (`.mc-fab.ghost`) na pozadí stránky a na předělových kartách = světle červené jako „Zrušit“ (`--accent-dim`); bílé s obrysem zůstává jen uvnitř oken a karet. Zelená karta má obě tlačítka zelená.
+- **Pauzy v proudu:** „Stačí pro dnes?“ po každých 10, zelená karta místo jedné z nich po `SOFT_CUT` 40 / 20 / 20.
+- **Jen nové:** ruční vypnutí platí všude do nového otevření nebo ~4 h bez používání (`ONLY_OFF`), „Projít znovu“ jen pro ten proud. Číst dál jen přes `onlyNewOn()`.
+- **Srdíčko nepřekresluje stránku:** `MC.fav` přepne třídu v DOM podle `data-h` (`store:id`), jinak by karta po rychlém swipu ujela. Nové srdíčko = přes `heart()`. Před vynuceným překreslením si proud polohu srovná `swipeSync()`. Dotyk během úvodní animace ji zruší (`unhint`).
+- **Oblíbené** po druzích, balíčky Čtení / Citáty / Otázky / Sebepoznání: popis v README. Nový balíček slovních karet se v Oblíbených objeví sám (sekce `hry` / `cteni`).
+- **Admin jen pro adminy** (`canAdmin()`, `admin:true` z `/api/me`), v něm **Ukázka novinek** (`DEMO`): popis v README „Admin v telefonu“. `USER.nv`, `seen`, `read`, `pick` se při ukázce odkládají; co je mění hromadně (vymazání, obnova), musí volat `demoDrop()`.
+- **Dlouhý stisk a ťuknutí na text:** `#mc-root` má `user-select:none` (Chrome jinak vysouvá „Hledání klepnutím“), kopírovat jde jen delší text (`.mc-md` a spol.).
+- Testy: `local/tests/test_ux.js`, v opravdovém Chromu `chrome_ux.mjs 390|360` (odstupy, srdíčko po swipu, plavání Oblíbených), snímky `shoot.mjs … '^ux_'`.
 
 ---
 
