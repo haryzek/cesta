@@ -4164,7 +4164,7 @@
       h+='<div class="mc-card-eyebrow jnum">'+("0"+s.sort_order).slice(-2)+'</div>';
       h+='<div class="mc-card-title">'+esc(s.title)+'</div>';
       if(s.perex) h+='<div class="mc-card-text">'+esc(s.perex)+'</div>';
-      h+='<div class="mc-card-meta">'+(n?'<span class="m jcount">'+n+' cvičení</span>':'<span class="m">text</span>')+'</div>';
+      if(n) h+='<div class="mc-card-meta"><span class="m jcount">'+n+' cvičení</span></div>';
       h+='<span class="mc-card-go">›</span></li>';
     });
     return h+'</ul>';
