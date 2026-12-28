@@ -743,6 +743,8 @@ Přepínač „Admin“ úplně dole v menu. Vypnutý = appka jako pro uživatel
 - **Stránka Čtení a export:** dál „Vidět appku jako“ (Zdarma / Kupec kurzu / Všechno), Koš z appky a Reset: vymazat oblíbené a viděné · Vynulovat admin (zahodí úpravy, balíček nechá) · Začít jako nový uživatel (`firstRun`, admin zůstane). Dole datum dat a jestli jsou ze sítě, nebo z offline cache.
 - **Řez 15 / 8 / 7 / 5** (`RF_CUT`, `PAIN_CUT`) platí už jen pro data bez stavů karet (starší data v telefonu). Jinak rozhoduje `state` a smazaná karta se nedoplňuje.
 
+**Vzhled na zkoušku** (od 28. 12. 2026, jen ostrá `app.` a jen admini): Admin → Vzhled přepíná Původní / Svítání v tom jednom telefonu (`mc_vzhled`). Nový vzhled je jen vrstva CSS a malý skript ze složky `vzhledy/<klíč>/`, kterou přidává build ostré appky (`window.MC_VZHLEDY`); na Pages nic není.
+
 ## Doporučování obsahu
 
 > **V appce je od 25. 12. 2026 jiný, novější systém** (jen ostrá appka, nasazený 26. 12. 2026): signály `USER.sig` → skóre 21 schémat `persScore()` → blok „Mohlo by vás zajímat“ na stránce Nové a doporučené. Platí pravidla `local/poznamky/premium/pravidla_novinky.md`, váhy `local/data_wip/schemata_wip/mapa.json`. Text níž je původní návrh (nenapsaný), nech ho jako zdůvodnění.

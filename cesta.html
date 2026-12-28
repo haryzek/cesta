@@ -2047,6 +2047,26 @@
     var m=document.querySelector('meta[name="theme-color"]');
     if(m) m.setAttribute("content", t==="light"?"#F6F1E7":"#1C1914");
   }
+  // ===================== VZHLEDY NA ZKOUŠKU (28. 12. 2026) =====================
+  // Přepínač v Adminu, platí jen pro adminy a jen v tomhle telefonu. Seznam window.MC_VZHLEDY = [[klíč, název]] a soubory
+  // vzhledy/<klíč>/ (vzhled.css + vzhled.js) přidává až build ostré appky; bez nich a pro ostatní se tu nic neděje.
+  var VZ_KEY="mc_vzhled", VZ=(function(){ try{ return localStorage.getItem(VZ_KEY)||""; }catch(e){ return ""; } })(), VZ_ON="";
+  function vzList(){ return window.MC_VZHLEDY||[]; }
+  function vzWant(){ return LOGIN&&canAdmin()&&vzList().some(function(x){ return x[0]===VZ; })?VZ:""; }
+  function vzPaint(root){
+    var w=vzWant();
+    if(w!==VZ_ON){
+      ["mc-vz-css","mc-vz-js"].forEach(function(id){ var e=document.getElementById(id); if(e) e.parentNode.removeChild(e); });
+      window.MC_VZHLED=null; VZ_ON=w; applyTheme();
+      if(w){
+        var l=document.createElement("link"), j=document.createElement("script"), b="/vzhledy/"+w+"/";
+        l.id="mc-vz-css"; l.rel="stylesheet"; l.href=b+"vzhled.css"; j.id="mc-vz-js"; j.src=b+"vzhled.js";
+        j.onload=function(){ if(VZ_ON===w) vzPaint(document.getElementById("mc-root")); };
+        document.body.appendChild(l); document.head.appendChild(j);
+      }
+    }
+    if(VZ_ON&&window.MC_VZHLED){ try{ window.MC_VZHLED.paint(root,state); }catch(e){} }
+  }
   function favCount(){ return FAV_STORES.reduce(function(n,s){ return n+USER.favorites[s].length; },0); }
   function isFav(store,id){ return USER.favorites[store].indexOf(id)>-1; }
   function toggleFav(store,id){ var a=USER.favorites[store],i=a.indexOf(id); if(i>-1){ a.splice(i,1); sigDrop("fav",id); } else { a.push(id); markSeen(store,id); sig("fav",id); if(favCount()>=3) pushNudge(); } favKeep(); saveUser(); }
@@ -3405,7 +3425,7 @@
     swipeSync(); onlyOffTick();
     var root=document.getElementById("mc-root");
     if(!hasConsent()){ root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewConsent(); return; }
-    if(!authed()){ root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewLogin()+viewToast(); syncBack(); return; }
+    if(!authed()){ vzPaint(root); root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewLogin()+viewToast(); syncBack(); return; }
     // Tón podle otevřené sekce; na home a v detailu se drží tón té sekce,
     // odkud se přišlo. Home sama je neutrální (accent).
     var cur=sectionByKey(state.page==="favorites"?"favorites":state.section);
@@ -3471,7 +3491,7 @@
     fitTags(); quietText(root);
     syncBack();
     var ta=document.getElementById("mc-adm-ta"); if(ta&&!ta.value.length) ta.focus();
-    bindSwipe(); bindDeep();
+    vzPaint(root); bindSwipe(); bindDeep();
     var s=document.getElementById("mc-search");
     if(s){ var v=(state.section==="reframing")?state.rf.search:(secState(state.section||"").search); if(v){ s.value=v; } }
   }
@@ -4836,6 +4856,11 @@
         (DEMO?'<div class="mc-adm-actions" style="margin:0 0 12px"><button class="mc-fab" onclick="MC.open(\'news\')">Nové a doporučené ›</button><button class="mc-fab ghost" onclick="MC.demoAgain()">Znovu nepřečtené</button></div>':'')+
         '<p class="mc-adm-note" style="margin:0">Čísla u sekcí, štítky Nové a naplněná stránka, jen v tomhle telefonu. Po vypnutí je všechno jako předtím, i to, co jste viděli.</p></div>';
     }
+    if(LOGIN&&vzList().length){
+      h+='<div class="mc-fav-group"><h2>Vzhled</h2><div class="mc-submenu-triplet" style="padding:0">';
+      [["","Původní"]].concat(vzList()).forEach(function(x){ h+='<button class="'+(vzWant()===x[0]?"active":"")+'" onclick="MC.vzhled(\''+x[0]+'\')">'+esc(x[1])+'</button>'; });
+      h+='</div><p class="mc-adm-note">Jen v tomhle telefonu, ostatní vidí původní. Noc a den se přepíná v menu.</p></div>';
+    }
     // Řez tripletu
     var cut=ADMIN.cut!==false;
     if(cutMatters()){   // data se stavy karet řez nepotřebují, sklad v nich není
@@ -5537,6 +5562,7 @@
       rf.detailTitle=o.name; rf.origin="deck"; enterRfDetail();
     },
     deepClose:function(){ state.deep=null; render(); },
+    vzhled:function(k){ VZ=k||""; try{ if(VZ) localStorage.setItem(VZ_KEY,VZ); else localStorage.removeItem(VZ_KEY); }catch(e){} render(); },
     deepTo:function(k){ var b=document.querySelector(".mc-ponor .fs-body"), e=document.getElementById("dp-"+k); if(b&&e) b.scrollTo({ top:k==="o"?0:e.offsetTop-4, behavior:"smooth" }); },
     // oblíbené
     fav:function(store,id){
