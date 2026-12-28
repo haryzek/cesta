@@ -1247,9 +1247,9 @@
   .pg-nav{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; margin:16px var(--gutter) 0; }
   .pg-nb, .pg-nc{ min-height:50px; display:flex; align-items:center; justify-content:center; text-align:center; padding:6px 8px;
     font-family:var(--sans); font-size:13.5px; font-weight:600; line-height:1.2; }
-  .pg-nb{ background:var(--surface); border:1px solid var(--border); color:var(--tone); cursor:pointer; }
+  .pg-nb{ padding:6px 4px; font-size:13px; white-space:nowrap; background:var(--surface); border:1px solid var(--border); color:var(--tone); cursor:pointer; }
   .pg-nav > :first-child{ border-radius:14px 4px 4px 14px; } .pg-nav > :last-child{ border-radius:4px 14px 14px 4px; }
-  .pg-nb.lbl{ cursor:default; background:transparent; border-style:dashed; color:var(--soft); font-weight:400; }
+  .pg-nb.lbl{ cursor:default; background:transparent; border-color:transparent; color:var(--soft); font-weight:400; }
   .pg-nc{ border-radius:4px; background:var(--tone); color:var(--on-accent);
     font-family:var(--serif); font-size:17px; font-variation-settings:'opsz' 24; }
   .pg-nc.view{ background:var(--tone-soft); color:var(--tone); }
@@ -1521,7 +1521,7 @@
     #mc-root .mc-ponor .dp-hero h2{ font-size:27px; } #mc-root .mc-ponor .dp-s > h3{ font-size:21px; } .dp-pairs span{ padding:8px 9px; font-size:14px; } .dp-feel span{ font-size:14.5px; }
     .kz-th{ width:72px; height:41px; }
     #mc-root .mc-sec-head.pg-wh h1{ font-size:20px; }
-    .pg-nb{ font-size:12.5px; padding:6px 5px; } .pg-nc{ font-size:16px; }
+    .pg-nb{ font-size:12.5px; padding:6px 3px; } .pg-nc{ font-size:16px; }
     .kz-th.cover{ width:40px; height:57px; }
     .kz-covers .kz-ic{ margin:0 3px; }
     .ct-c{ padding:14px 14px 16px; }
@@ -1724,7 +1724,7 @@
     page:"home", section:null, menuOpen:false,
     login:{ step:"email", email:"" },   // přihlášení (jen s window.MC_LOGIN): email | code
     kurz:{ b:null, g:null, lock:null, v:null, pending:false },
-    prog:{ week:null, intro:false, entry:null, fin:false },   // Program: otevřený týden, úvod, zápis relaxace (modal)   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
+    prog:{ week:null, intro:false, plan:false, y:0, entry:null, fin:false },   // Program: otevřený týden, úvod, zápis relaxace (modal)   // Kurz: otevřený balík / skupina, karta zámku, video (vrstva kina), čeká se na nákup
     decks:{ id:null, sec:null },   // Balíčky karet: otevřený balíček, zapnutá pilulka sekce (cteni | citaty | otazky | hry)
     news:{ view:null, more:false },         // Nové a doporučené: otevřený proud karet (new | mine)
     deepSel:{},                 // pocity zaškrtnuté na konci Do hloubky („Co s tím?“)
@@ -2939,6 +2939,7 @@
     var P=pgIndex(), ps=state.prog;
     if(!P||!P.path) return '<button class="mc-back" onclick="MC.home()">← Domů</button>'+secHead("program","Program",null)+'<div class="mc-empty">Program se nenačetl. Zkuste to prosím s internetem.</div>';
     if(ps.week) return viewProgWeek(ps.week);
+    if(ps.plan&&!(USER.path&&USER.path.start)) return viewProgPlan();
     if(ps.intro||!(USER.path&&USER.path.start)) return viewProgIntro();
     return viewProgOverview();
   }
@@ -2947,9 +2948,24 @@
     var h=started?'<button class="mc-back" onclick="MC.progIntro(false)">← Program</button>':'<button class="mc-back" onclick="MC.home()">← Domů</button>';
     h+='<div class="mc-sec-head"><h1>'+esc(p.title)+'</h1><p>'+esc(p.subtitle)+'</p></div>';
     h+='<div class="mc-detail-body mc-md">'+md(p.intro)+'</div>';
-    if(!started) h+='<div class="mc-fab-wrap static"><button class="mc-fab" onclick="MC.progStart()">Začít program ›</button></div>'+
-      '<p class="pg-note">Program si můžete nejdřív jen prohlédnout: '+'<button class="mc-link" onclick="MC.progWeek(1)">harmonogram po týdnech ›</button></p>';
+    if(!started) h+='<div class="mc-fab-wrap static"><div class="mc-fab-row"><button class="mc-fab ghost" onclick="MC.progPlan(true)">Harmonogram</button><button class="mc-fab" onclick="MC.progStart()">Začít program ›</button></div></div>';
     return h;
+  }
+  // Harmonogram před startem (Bob, 28. 12. 2026): jen k prohlížení, týdny se otevírají jako náhled a vracejí sem.
+  // Program spouští jedině tlačítko Začít program.
+  function viewProgPlan(){
+    return '<button class="mc-back" onclick="MC.progPlan(false)">← Úvod</button><div class="mc-sec-head"><h1>Harmonogram po týdnech</h1><p>Zatím si jen prohlížíte, program ještě neběží. Ťukněte na týden a podívejte se, co vás v něm čeká.</p></div>'+
+      pgWeekList()+'<div class="mc-fab-wrap static"><button class="mc-fab" onclick="MC.progStart()">Začít program ›</button></div>';
+  }
+  function pgWeekList(){
+    var u=USER.path||{}, on=!!u.start, h='<div class="mc-namelist pg-weeks">';
+    pgIndex().weeks.forEach(function(w){
+      var past=on&&(!!u.done||w.week<u.week), now=on&&!u.done&&w.week===u.week, avg=past?pgAvg(w.week):null;
+      var st=now?'<span class="kz-st own">teď</span>':past?'<span class="kz-st own">'+IC.check+(avg!=null?avg+' %':'')+'</span>':'';
+      h+='<button class="mc-name-item mc-in pg-wk'+(now?" now":"")+(past?" past":"")+'" onclick="MC.progWeek('+w.week+')"><span class="kz-ic num pg-wn'+(past||now?"":" off")+'">'+w.week+'</span>'+
+        '<span class="nb"><span class="n">'+esc(w.what)+'</span><span class="sub">stupeň '+esc(w.step)+' · '+esc(w.freq)+'</span></span>'+st+'</button>';
+    });
+    return h+'</div>';
   }
   function viewProgOverview(){
     var P=pgIndex(), u=USER.path, cur=u.done?null:pgWeek(u.week);
@@ -2962,14 +2978,7 @@
         '<div class="pg-now-t">'+esc(cur.what)+'</div><div class="pg-now-f">'+esc(cur.freq)+' · '+esc(pgTodayState())+'</div>'+
         '<div class="pg-now-a"><button class="mc-fab" onclick="MC.progWeek('+cur.week+')">Otevřít týden ›</button><button class="mc-fab ghost" onclick="MC.relaxNew(null)">Zapsat</button></div></div>';
     }
-    h+='<div class="mc-under"><h2>Harmonogram po týdnech</h2><p>Týden si posouváte sami tlačítkem „Další týden“ na jeho stránce. Na ostatní týdny se tady můžete podívat předem.</p></div><div class="mc-namelist pg-weeks">';
-    P.weeks.forEach(function(w){
-      var past=u.done||w.week<u.week, now=!u.done&&w.week===u.week, avg=pgAvg(w.week);
-      var st=now?'<span class="kz-st own">teď</span>':past?'<span class="kz-st own">'+IC.check+(avg!=null?avg+' %':'')+'</span>':'';
-      h+='<button class="mc-name-item mc-in pg-wk'+(now?" now":"")+(past?" past":"")+'" onclick="MC.progWeek('+w.week+')"><span class="kz-ic num pg-wn'+(past||now?"":" off")+'">'+w.week+'</span>'+
-        '<span class="nb"><span class="n">'+esc(w.what)+'</span><span class="sub">stupeň '+esc(w.step)+' · '+esc(w.freq)+'</span></span>'+st+'</button>';
-    });
-    h+='</div>'+viewProgChart();
+    h+='<div class="mc-under"><h2>Harmonogram po týdnech</h2><p>Týden si posouváte sami tlačítkem „Další týden“ na jeho stránce. Na ostatní týdny se tady můžete podívat předem.</p></div>'+pgWeekList()+viewProgChart();
     h+='<div class="pg-foot"><button class="mc-link" onclick="MC.progIntro(true)">O programu ›</button>'+
       '<button class="mc-link pg-reset" onclick="MC.progReset()">Začít program od začátku</button></div>';
     return h;
@@ -3002,15 +3011,15 @@
     if(box) h+='<button class="mc-name-item" onclick="MC.progCourse(\''+box.id+'\')"><span class="nb"><span class="n">'+esc(box.title)+'</span><span class="sub">videolekce v kurzu</span></span><span class="go">›</span></button>';
     return h+'</div>';
   }
-  // Stránka týdne (přestavba 18. 12. 2026, Bob). Nahoře lišta tří stejně širokých dílů: zpět na přehled · který týden
+  // Stránka týdne (přestavba 18. 12. 2026, Bob). Nahoře lišta tří stejně širokých dílů: zpět na harmonogram · který týden
   // (přesně na středu) · další týden. Boční tlačítka mají stejný vzhled (jemný rámeček, teal text).
   // Mezi týdny se tu nelistuje: jiný týden než ten, který cvičím, je jen náhled otevřený z harmonogramu (bez zapisování),
   // a program posouvá jen „Dokončit týden“ přes okno viewProgFin. Prostřední díl svítí plně jen u mého týdne.
   function pgNav(n,mode){
-    var P=pgIndex(), started=!!(USER.path&&USER.path.start), last=n>=P.weeks.length;
+    var P=pgIndex(), last=n>=P.weeks.length;
     var right=mode==="now"?'<button class="pg-nb go" onclick="MC.progFin(true)">'+(last?"Dokončit":"Další týden")+' ›</button>'
       :'<span class="pg-nb lbl">'+(mode==="past"?"hotovo ✓":"náhled")+'</span>';
-    return '<div class="pg-nav"><button class="pg-nb" onclick="MC.progWeek(null)">‹ '+(started?"Přehled":"Úvod")+'</button>'+
+    return '<div class="pg-nav"><button class="pg-nb" onclick="MC.progWeek(null)">‹ Harmonogram</button>'+
       '<span class="pg-nc'+(mode==="now"?"":" view")+'">Týden '+n+'</span>'+right+'</div>';
   }
   // Karta nahrávky týdne: proužek se stupněm, pod ním název a velké tlačítko play (jediná hlavní akce stránky).
@@ -3449,7 +3458,7 @@
     // dřív každé ťuknutí (pilulka, zaškrtnutí pocitu) přehrálo najetí položek i fade panelu = problikávání.
     var sig=[state.page,state.section,state.rf.view,state.rf.activeType,state.rf.situation,state.rf.pain,
       state.detail?state.detail.type+":"+state.detail.id+":"+state.detail.tab:"",state.fav.tile,state.fav.type,
-      state.journey.sectionId,state.journey.tab,viewMode(),state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.decks.id,state.decks.sec,state.news.view].join("|");
+      state.journey.sectionId,state.journey.tab,viewMode(),state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.prog.plan,state.decks.id,state.decks.sec,state.news.view].join("|");
     var fsOpen=h.indexOf('class="mc-fsheet')>-1;
     setStill(root,"data-still",sig===STILL.sig);
     setStill(root,"data-fs-still",fsOpen&&STILL.fs);
@@ -5300,8 +5309,11 @@
       },function(){ bad(); });
     },
     // Program (V1 F5)
-    progStart:function(){ var t=today(); USER.path={ start:t, week:1, weekStart:t, hist:[{w:1,from:t}], done:null }; saveUser(); state.prog.intro=false; state.prog.week=1; scrollTop(); render(); },
-    progWeek:function(n){ state.prog.week=n; state.prog.intro=false; scrollTop(); render(); },
+    progStart:function(){ var t=today(); USER.path={ start:t, week:1, weekStart:t, hist:[{w:1,from:t}], done:null }; saveUser(); state.prog.intro=false; state.prog.plan=false; state.prog.y=0; state.prog.week=1; scrollTop(); render(); },
+    // Z týdne vždycky zpátky na harmonogram, na místo, odkud se otevřel.
+    progWeek:function(n){ var ps=state.prog, y=ps.y||0; if(n&&!ps.week) ps.y=window.scrollY||0; ps.week=n; ps.intro=false; if(!n&&!(USER.path&&USER.path.start)) ps.plan=true;
+      scrollTop(); render(); if(!n&&y) window.scrollTo(0,y); },
+    progPlan:function(on){ state.prog.plan=!!on; state.prog.week=null; state.prog.y=0; scrollTop(); render(); },
     progIntro:function(on){ state.prog.intro=!!on; state.prog.week=null; scrollTop(); render(); },
     progNext:function(){
       var u=USER.path, P=pgIndex(), t=today(); if(!pgOn()) return; state.prog.fin=false;
@@ -5314,7 +5326,7 @@
     },
     progFin:function(on){ state.prog.fin=!!on&&pgOn(); render(); },
     progStay:function(){ var u=USER.path; if(!pgOn()) return; state.prog.fin=false; u.weekStart=today(); (u.hist=u.hist||[]).push({w:u.week,from:u.weekStart}); saveUser(); toast("Zůstáváte v týdnu "+u.week); render(); },
-    progReset:function(){ if(!window.confirm("Začít program od začátku?\n\nZápisy v deníku relaxací zůstanou.")) return; USER.path=null; saveUser(); state.prog.week=null; state.prog.intro=false; scrollTop(); render(); },
+    progReset:function(){ if(!window.confirm("Začít program od začátku?\n\nZápisy v deníku relaxací zůstanou.")) return; USER.path=null; saveUser(); state.prog.week=null; state.prog.intro=false; state.prog.plan=false; scrollTop(); render(); },
     progCourse:function(id){ var n=kzIndex().byId[id]; if(!n) return; MC.cross("open","kurz"); state.kurz.b=n.type==="bundle"?id:(kzIndex().byId[n.parent]?n.parent:null); state.kurz.g=n.type==="group"?id:null; if(RET.length) RET[RET.length-1].entry=navSig(); render(); },
     relaxNew:function(src){ state.prog.entry={ src:src||null, slot:relaxSlotNow(), v:50, note:"" }; render(); },
     relaxCell:function(d,slot){ var old=null; (USER.relax||[]).forEach(function(x){ if(x.d===d&&x.slot===slot) old=x; }); state.prog.entry={ src:null, slot:slot, v:old?old.v:50, note:old?(old.note||""):"", d:d }; render(); },
@@ -5354,7 +5366,7 @@
     open:function(key){
       RET=[]; state.menuOpen=false; state.detail=null; state.deep=null;
       if(key==="favorites"){ state.page="favorites"; state.section=null; state.fav.tile=null; }
-      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="decks") state.decks={ id:null, sec:null }; if(key==="news") state.news={ view:null, more:false }; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } if(key==="program"){ state.prog.week=pgOn()?USER.path.week:null; state.prog.intro=false; state.prog.fin=false; } }
+      else { state.page="section"; state.section=key; if(key==="reframing") state.rf.view="gates"; if(key==="journey") state.journey.sectionId=null; if(key==="contacts") state.contacts.kraj=null; if(key==="decks") state.decks={ id:null, sec:null }; if(key==="news") state.news={ view:null, more:false }; if(key==="kurz"){ state.kurz.b=null; state.kurz.g=null; } if(key==="program"){ state.prog.week=pgOn()?USER.path.week:null; state.prog.intro=false; state.prog.plan=false; state.prog.y=0; state.prog.fin=false; } }
       scrollTop(); render();
     },
     // Přerámování
@@ -6091,7 +6103,7 @@
   // Návraty po skoku do jiné sekce (MC.cross): {snap, entry}; entry = podpis cílové stránky.
   var RET=[];
   function navSig(){ return [state.page,state.section,state.rf.view,state.rf.situation,state.rf.pain,
-    state.detail?state.detail.type+":"+state.detail.id:"",state.fav.tile,state.journey.sectionId,state.contacts.kraj,state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.decks.id,state.deep,state.news.view].join("|"); }
+    state.detail?state.detail.type+":"+state.detail.id:"",state.fav.tile,state.journey.sectionId,state.contacts.kraj,state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.prog.plan,state.decks.id,state.deep,state.news.view].join("|"); }
   function restoreSnap(r){
     var n=r.snap.nav; state.page=n.page; state.section=n.section; state.detail=n.detail; state.rf=n.rf; state.journey=n.journey; state.fav=n.fav; if(n.kurz) state.kurz=n.kurz; if(n.prog){ state.prog=n.prog; state.prog.entry=null; state.prog.fin=false; } if(n.decks) state.decks=n.decks; state.news=n.news||{ view:null }; state.deep=n.deep||null;
     state.menuOpen=false; state.swipe.key=null; state.swipe.ids=[];
@@ -6135,6 +6147,7 @@
       if(state.section==="decks"&&state.decks.id) return function(){ MC.deckBack(); };
       if(state.section==="kurz"&&state.kurz.b) return function(){ MC.kzBack(); };
       if(state.section==="program"&&state.prog.week) return function(){ MC.progWeek(null); };
+      if(state.section==="program"&&state.prog.plan&&!(USER.path&&USER.path.start)) return function(){ MC.progPlan(false); };
       if(state.section==="program"&&state.prog.intro&&USER.path&&USER.path.start) return function(){ MC.progIntro(false); };
       return function(){ MC.home(); };
     }
