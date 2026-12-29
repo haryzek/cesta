@@ -3370,9 +3370,11 @@
     var a=PL.el; if(!a||a.src===SILENT) return;
     if(a.currentTime) PL.lastPos=a.currentTime;
     var r=document.getElementById("mc-pl-seek"), t=document.getElementById("mc-pl-t");
-    if(r&&!PL.drag&&isFinite(a.duration)){ r.max=Math.floor(a.duration); r.value=Math.floor(a.currentTime); }
+    if(r&&!PL.drag&&isFinite(a.duration)){ r.max=Math.floor(a.duration); r.value=Math.floor(a.currentTime); plFill(r); }
     if(t) t.textContent=plFmt(a.currentTime)+" / "+(isFinite(a.duration)?plFmt(a.duration):"–:––");
   }
+  // podíl přehraného pro kreslení linky (vzhled ji může kreslit sám místo prohlížeče)
+  function plFill(r){ r.style.setProperty("--p",(+r.max?Math.min(1,r.value/r.max):0).toFixed(4)); }
   function plInner(){
     var it=kzIndex()&&kzIndex().byId[PL.id]; if(!it) return "";
     var a=PL.el, dur=a&&isFinite(a.duration)?a.duration:0, cur=a?a.currentTime:0;
@@ -3381,7 +3383,7 @@
       '<div class="pl-tt"><div class="pl-title">'+esc(it.title)+'</div><div class="pl-sub">'+esc(PL.err||(parent&&parent.title)||"")+'</div></div>'+
       '<button class="pl-x" onclick="MC.plClose()" aria-label="Zavřít přehrávač">'+IC.x+'</button></div>'+
       '<div class="pl-row pl-seekrow"><button class="pl-skip" onclick="MC.plSkip(-15)" aria-label="O 15 sekund zpět">−15</button>'+
-      '<input id="mc-pl-seek" class="pl-seek" type="range" min="0" step="1" max="'+Math.floor(dur||it.duration*60||1)+'" value="'+Math.floor(cur)+'" aria-label="Posun v nahrávce" '+
+      '<input id="mc-pl-seek" class="pl-seek" type="range" min="0" step="1" max="'+Math.floor(dur||it.duration*60||1)+'" value="'+Math.floor(cur)+'" style="--p:'+Math.min(1,cur/(dur||it.duration*60||1)).toFixed(4)+'" aria-label="Posun v nahrávce" '+
         'oninput="MC.plDrag(this.value)" onchange="MC.plSeekTo(this.value)">'+
       '<button class="pl-skip" onclick="MC.plSkip(15)" aria-label="O 15 sekund dál">+15</button>'+
       '<span id="mc-pl-t" class="pl-t">'+plFmt(cur)+' / '+(dur?plFmt(dur):kzDur(it.duration)||"–:––")+'</span></div>';
@@ -5389,7 +5391,7 @@
     plToggle:function(){ plToggle(); },
     plClose:function(){ plClose(); },
     plSkip:function(d){ plSeek(plEl().currentTime+d); },
-    plDrag:function(v){ PL.drag=true; var a=PL.el, t=document.getElementById("mc-pl-t"); if(t&&a) t.textContent=plFmt(+v)+" / "+(isFinite(a.duration)?plFmt(a.duration):"–:––"); },
+    plDrag:function(v){ PL.drag=true; var a=PL.el, t=document.getElementById("mc-pl-t"), r=document.getElementById("mc-pl-seek"); if(r) plFill(r); if(t&&a) t.textContent=plFmt(+v)+" / "+(isFinite(a.duration)?plFmt(a.duration):"–:––"); },
     plSeekTo:function(v){ PL.drag=false; plSeek(+v); },
     setGender:function(g){ setGender(g); toast(g==="f"?"Budeme vás oslovovat v ženském rodě":"Budeme vás oslovovat v mužském rodě"); render(); },
     consentAccept:function(){
