@@ -874,6 +874,20 @@
   .mc-detail-heart.on .he{ display:none; }
   .mc-detail-heart.on .hf{ display:block; }
   .mc-detail-meta{ padding:10px var(--gutter) 0; }
+  /* Obrázky článků (29. 12. 2026), jen kde je build vložil (window.MC_OBR). Seznam: čtvereček vlevo, vedle něj název a čas. */
+  .mc-card.cl{ padding:14px 16px 16px 14px; }
+  .mc-card.cl .cl-h{ display:flex; gap:14px; align-items:center; margin-bottom:11px; }
+  .mc-card.cl .cl-n{ flex:1; min-width:0; padding-right:30px; }
+  .mc-card.cl .mc-card-title{ margin-bottom:0; }
+  .mc-card.cl .mc-card-meta{ margin-top:6px; margin-right:-30px; }
+  .cl-m{ flex:none; width:84px; height:84px; object-fit:cover; border-radius:12px; display:block; background:var(--surface-2); }
+  /* Článek: obrázek přes celou šířku, rovně říznutý, pilulky visí v jeho spodní části. */
+  .cl-o{ position:relative; margin-top:14px; }
+  .cl-v{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:var(--surface-2); }
+  .cl-o:not(.err) > .mc-detail-meta{ position:absolute; left:0; right:0; bottom:16px; padding-top:0; }
+  #mc-root .cl-o + .mc-detail-head{ padding-top:20px; }
+  .cl-o.err .cl-v{ display:none; }
+  #mc-root[data-theme="dark"] :is(.cl-m,.cl-v){ filter:brightness(.88) saturate(.92); }
   .mc-detail-body{ padding:18px var(--gutter) 0; }
 
   .mc-submenu-triplet{ display:flex; gap:5px; padding:14px var(--gutter) 4px; flex-wrap:wrap; }
@@ -4386,14 +4400,20 @@
 
 
   // kind = popisek nad názvem, když jsou články a cvičení ve společném seznamu (Nové a doporučené), jinak nejsou k rozeznání.
+  // Obrázky článků: window.MC_OBR = { art_NNNN: otisk } vkládá build ostré appky, na GitHub Pages nejsou.
+  // Otisk v adrese: vyměněný obrázek se stáhne znovu, i když starý drží offline cache.
+  function artImg(id,small){ var o=window.MC_OBR&&window.MC_OBR[id]; return o?'./nahledy/clanky/'+id+(small?'_m':'')+'.webp?v='+o:""; }
   function contentCard(key,cfg,it,kind){
     var title=it[cfg.titleField]||"";
     var store=cfg.store, on=isFav(store,it.id), read=cfg.readable&&isRead(it.id);
     var h='<li class="mc-card clickable mc-in '+(read?"read":"")+(key==="exercises"&&exLocked(it)?" locked":"")+'" onclick="MC.detail(\''+cfg.dataKey+'\',\''+it.id+'\')">';
+    var img=cfg.dataKey==="articles"?artImg(it.id,true):"", text="", meta;
+    if(img) h=h.replace('class="mc-card ','class="mc-card cl ')+'<div class="cl-h"><img class="cl-m" src="'+img+'" alt="" width="84" height="84" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"><div class="cl-n">';
     if(kind) h+='<div class="mc-card-kind">'+kind+'</div>';
     h+='<div class="mc-card-title">'+esc(title)+'</div>';
-    if(it.perex) h+='<div class="mc-card-text">'+esc(it.perex)+'</div>';
-    if(it.tags&&it.tags.length) h+=tagRow(it.tags,2);
+    if(it.perex) text+='<div class="mc-card-text">'+esc(it.perex)+'</div>';
+    if(it.tags&&it.tags.length) text+=tagRow(it.tags,2);
+    if(!img) h+=text;
     h+='<div class="mc-card-meta">';
     h+=newTag(it.id);
     if(cfg.timeField) h+=minutes(it[cfg.timeField]);
@@ -4402,6 +4422,7 @@
     if(cfg.redakceStar&&it.quality===5&&secState(key).mode!=="edit") h+='<span class="m" style="color:var(--accent)">'+IC.star+'Výběr redakce</span>';
     if(isTop(store,it.id)) h+='<span class="m mc-top">'+IC.star+'Top</span>';
     h+='</div>';
+    if(img) h+='</div></div>'+text;
     h+=adminBar(store,it.id)+heartBtn(store,it.id,on,true)+'</li>';
     return h;
   }
@@ -4468,7 +4489,10 @@
     var pills=[];
     if(cfg.timeField&&item[cfg.timeField]&&!isEx) pills.push(timeTag(item[cfg.timeField]));
     if(item.tags&&item.tags.length&&!isEx) item.tags.forEach(function(t){ pills.push('<span class="mc-tag">'+esc(t)+'</span>'); });
+    var img=d.type==="articles"?artImg(d.id):"";
+    if(img) h+='<div class="cl-o"><img class="cl-v" src="'+img+'" alt="" width="1000" height="750" draggable="false" onerror="this.parentNode.classList.add(\'err\')">';
     if(pills.length) h+='<div class="mc-detail-meta"><div class="mc-tag-row">'+pills.join("")+'</div></div>';
+    if(img) h+='</div>';
 
     h+='<div class="mc-detail-head"><div class="mc-detail-title">'+esc(title)+'</div>';
     h+='<button class="mc-detail-heart '+(on?"on":"")+'" onclick="MC.fav(\''+store+'\',\''+d.id+'\')" aria-label="Uložit"><svg class="he" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><svg class="hf" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>';
