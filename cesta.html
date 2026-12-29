@@ -3423,11 +3423,18 @@
   }
   // Delší čtení: ťuknutí na zaměřitelný prvek nevyvolá v Chromu „Hledání klepnutím“.
   function quietText(root){ root.querySelectorAll(".mc-md,.mc-about,.mc-ct,.dp-s").forEach(function(e){ e.setAttribute("tabindex","-1"); }); }
+  // Jednopísmenné předložky a spojky (v, k, s, z, o, u, a, i) nesmí zůstat viset na konci řádku: drží je pevná mezera u dalšího slova.
+  // Mění se jen text na obrazovce, ne data, a pole k psaní se vynechávají.
+  function tieShort(root){
+    var w=document.createTreeWalker(root,4,null,false), n, t, z;
+    while((n=w.nextNode())){ t=n.nodeValue; if(t.indexOf(" ")<0||/^(TEXTAREA|SCRIPT|STYLE|OPTION)$/.test(n.parentNode.nodeName)) continue;
+      z=t.replace(/(^|[\s(\[„‚“"'–—\/])((?:[ksvzouai] +)+)/gi,function(m,a,b){ return a+b.replace(/ +/g,"\u00a0"); }); if(z!==t) n.nodeValue=z; }
+  }
   function render(){
     swipeSync(); onlyOffTick();
     var root=document.getElementById("mc-root");
-    if(!hasConsent()){ root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewConsent(); return; }
-    if(!authed()){ vzPaint(root); root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewLogin()+viewToast(); syncBack(); return; }
+    if(!hasConsent()){ root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewConsent(); tieShort(root); return; }
+    if(!authed()){ vzPaint(root); root.setAttribute("data-tone","accent"); root.setAttribute("data-page","consent"); root.innerHTML=viewLogin()+viewToast(); tieShort(root); syncBack(); return; }
     // Tón podle otevřené sekce; na home a v detailu se drží tón té sekce,
     // odkud se přišlo. Home sama je neutrální (accent).
     var cur=sectionByKey(state.page==="favorites"?"favorites":state.section);
@@ -3490,7 +3497,7 @@
     root.innerHTML=h;
     fsb=document.querySelector(".mc-fsheet .fs-body"); if(fsb) fsb.scrollTop=fsTop;
     if(atCrossEntry()){ var bb=root.querySelector(".mc-back,.mc-fback"); if(bb){ bb.textContent="← Zpět"; bb.setAttribute("onclick","MC.goBack()"); } }
-    fitTags(); quietText(root);
+    tieShort(root); fitTags(); quietText(root);
     syncBack();
     var ta=document.getElementById("mc-adm-ta"); if(ta&&!ta.value.length) ta.focus();
     vzPaint(root); bindSwipe(); bindDeep();
