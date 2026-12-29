@@ -1287,6 +1287,8 @@
   .pg-burst i:nth-child(10){ --dx:100px; --dy:-35px; } .pg-burst i:nth-child(11){ --dx:-10px; --dy:100px; } .pg-burst i:nth-child(12){ --dx:20px; --dy:-40px; }
   @keyframes pgBurst{ 0%{ opacity:1; transform:translate(0,0) rotate(0); } 100%{ opacity:0; transform:translate(var(--dx),var(--dy)) rotate(240deg); } }
   #mc-root[data-still] .pg-burst i{ animation:none; }
+  .pg-hint{ text-align:center; } .pg-hint h2{ padding:0 30px; text-wrap:balance; }
+  .pg-hx{ position:absolute; top:8px; right:8px; width:40px; height:40px; padding:10px; border:0; background:none; color:var(--soft); cursor:pointer; } .pg-hx svg{ width:20px; height:20px; display:block; }
   .mc-modal.pg-entry{ max-height:calc(100dvh - 40px); overflow:auto; }
   .pg-entry h2{ text-align:center; } .pg-entry .pg-src{ text-align:center; font-size:13px; margin:-6px 0 12px; }
   .pg-slot{ display:flex; justify-content:center; gap:8px; } .pg-slot .mc-pill{ font-size:13px; padding:6px 16px; }
@@ -3054,7 +3056,7 @@
     var p=String(it.title||"").split(" · "), t=p.length>2&&/^Týden/.test(p[0])?p.slice(2).join(" · "):it.title;
     var has=kzHas(it), on=PL.id===it.id, playing=on&&!PL.paused;
     var btn=has?'<span class="pg-pb" data-id="'+it.id+'">'+(playing?IC.pause:IC.play)+'</span>':'<span class="pg-pb lock">'+IC.lock+'</span>';
-    return '<button class="pg-play'+(has?"":" locked")+'" onclick="MC.kzItem(\''+it.id+'\')" aria-label="'+esc((has?"Přehrát: ":"Zamčeno: ")+t)+'">'+
+    return '<button class="pg-play'+(has?"":" locked")+'" onclick="MC.progPlay(\''+it.id+'\')" aria-label="'+esc((has?"Přehrát: ":"Zamčeno: ")+t)+'">'+
       pgStrip(w,freq,it.free&&!kzOwned(it))+
       '<span class="pg-play-r"><span class="kz-ic">'+IC.kaudio+'</span><span class="nb"><span class="n">'+esc(t)+'</span>'+
       '<span class="sub">'+kzSub(kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):""))+'</span></span>'+btn+'</span></button>';
@@ -3072,7 +3074,6 @@
     var h=pgNav(n,now?"now":past?"past":"view");
     if(now&&pgAdvDue()) h+=viewProgAdv();
     h+='<div class="mc-sec-head pg-wh"><h1>'+esc(w.what)+'</h1></div>';
-    if(!now&&!past&&pgOn()) h+='<p class="pg-note pg-peek">Jen si prohlížíte. Cvičíte týden '+u.week+'.</p>';
     if(past) h+='<p class="pg-note pg-peek">Hotovo ✓ Tento týden už máte za sebou.</p>';
     if(w.note) h+='<p class="pg-note">'+esc(w.note)+'</p>';
     var cards="", dv=/^ráno .+, večer /.test(w.freq)&&w.audio.length===2?w.freq.split(", "):null;   // ráno a večer jiná nahrávka: každé kartě její díl
@@ -3088,6 +3089,24 @@
   }
   // Okno „Dokončit týden“: kolik je odcvičeno a doporučení. Přejít jde vždycky (appka ví jen o zápisech, ne o cvičení),
   // jen když je brzo nebo málo zápisů, je hlavní tlačítko „Zůstat“ a pokračování vedlejší. Texty = návrh k Bobově korektuře.
+  // Okno po play v týdnu, který člověk necvičí (Bob, 29. 12. 2026): nahrávka hraje dál, okno jen nabídne správný týden.
+  // Jednou za spuštění appky pro každou situaci; dřívější týden, dokončený program a nahrávka z mého týdne = nic.
+  var PG_HINTED={};
+  function pgHintFor(n,id){
+    var u=USER.path||{}, on=pgOn(); if(u.done||!n) return null;
+    if(on&&(n<=u.week||(pgWeek(u.week).audio||[]).indexOf(id)>=0)) return null;
+    var k=on?"on"+u.week:n===1?"first":"later"; if(PG_HINTED[k]) return null;
+    PG_HINTED[k]=1; return { n:n, to:on?u.week:1, k:on?"on":k };
+  }
+  function pgHintOpen(){ var x=state.prog.hint; return !!x&&state.section==="program"&&state.prog.week===x.n; }
+  function viewProgHint(){
+    var x=state.prog.hint, T={
+      later:["Nejlépe to funguje od začátku","Každý týden staví na tom předchozím.","Začít program ›"],
+      first:["Tady program začíná","Chcete ho rovnou spustit a zapisovat si relaxace?","Začít program ›"],
+      on:["Teď cvičíte týden "+x.to,"Tento týden na vás ještě počká.","Přejít na týden "+x.to+" ›"] }[x.k];
+    return '<div class="mc-modal-backdrop" onclick="MC.progHint()"></div><div class="mc-modal pg-hint" role="dialog" aria-modal="true" aria-label="'+esc(T[0])+'">'+
+      '<button class="pg-hx" onclick="MC.progHint()" aria-label="Zavřít">'+IC.x+'</button><h2>'+esc(T[0])+'</h2><p>'+esc(T[1])+'</p><button class="mc-fab" onclick="MC.progHintGo()">'+esc(T[2])+'</button></div>';
+  }
   function viewProgFin(){
     var u=USER.path, P=pgIndex(), n=pgDone(u.weekStart), day=Math.min(7,dayDiff(u.weekStart,today())+1), last=u.week>=P.weeks.length;
     var early=day<7, ok=!early&&n>=10;
@@ -3488,6 +3507,7 @@
     if(state.premCancel) h+=viewPremCancel();
     if(state.prog.entry) h+=viewRelaxEntry();
     else if(state.prog.fin&&pgOn()&&state.section==="program") h+=viewProgFin();
+    else if(pgHintOpen()) h+=viewProgHint();
     h+=viewPlayer(); setStill(root,"data-player",!!PL.id);
     h+=viewToast();
     var fsb=document.querySelector(".mc-fsheet .fs-body"), fsTop=fsb?fsb.scrollTop:0;
@@ -5370,6 +5390,14 @@
       toast(nw.stage_id!==prev.stage_id?"Stupeň "+stageNum(prev)+" hotový.":u.week===4?"3 týdny za vámi.":"Týden "+u.week+". Jedeme dál.");
       scrollTop(); render();
     },
+    progPlay:function(id){
+      var it=kzIndex().byId[id], same=PL.id===id, plays=same&&!PL.paused, x=it&&kzHas(it)&&!plays?pgHintFor(state.prog.week,id):null;
+      if(x) state.prog.hint=x; MC.kzItem(id); if(x&&same) render(); },
+    progHint:function(){ state.prog.hint=null; render(); },
+    progHintGo:function(){
+      var x=state.prog.hint; if(!x) return; state.prog.hint=null;
+      if(PL.id&&(pgWeek(x.to).audio||[]).indexOf(PL.id)<0) plClose();   // nahrávka z jiného týdne nemá hrát dál
+      if(!pgOn()) return MC.progStart(); state.prog.week=x.to; scrollTop(); render(); },
     progFin:function(on){ state.prog.fin=!!on&&pgOn(); render(); },
     progStay:function(){ var u=USER.path; if(!pgOn()) return; state.prog.fin=false; u.weekStart=today(); (u.hist=u.hist||[]).push({w:u.week,from:u.weekStart}); saveUser(); toast("Zůstáváte v týdnu "+u.week); render(); },
     progReset:function(){ if(!window.confirm("Začít program od začátku?\n\nZápisy v deníku relaxací zůstanou.")) return; USER.path=null; saveUser(); state.prog.week=null; state.prog.intro=false; state.prog.plan=false; scrollTop(); render(); },
@@ -6153,7 +6181,7 @@
   function navSig(){ return [state.page,state.section,state.rf.view,state.rf.situation,state.rf.pain,
     state.detail?state.detail.type+":"+state.detail.id:"",state.fav.tile,state.journey.sectionId,state.contacts.kraj,state.kurz.b,state.kurz.g,state.prog.week,state.prog.intro,state.prog.plan,state.decks.id,state.deep,state.news.view].join("|"); }
   function restoreSnap(r){
-    var n=r.snap.nav; state.page=n.page; state.section=n.section; state.detail=n.detail; state.rf=n.rf; state.journey=n.journey; state.fav=n.fav; if(n.kurz) state.kurz=n.kurz; if(n.prog){ state.prog=n.prog; state.prog.entry=null; state.prog.fin=false; } if(n.decks) state.decks=n.decks; state.news=n.news||{ view:null }; state.deep=n.deep||null;
+    var n=r.snap.nav; state.page=n.page; state.section=n.section; state.detail=n.detail; state.rf=n.rf; state.journey=n.journey; state.fav=n.fav; if(n.kurz) state.kurz=n.kurz; if(n.prog){ state.prog=n.prog; state.prog.entry=null; state.prog.fin=false; state.prog.hint=null; } if(n.decks) state.decks=n.decks; state.news=n.news||{ view:null }; state.deep=n.deep||null;
     state.menuOpen=false; state.swipe.key=null; state.swipe.ids=[];
     if(r.snap.swipe){ state.swipe.key=r.snap.swipe.key; state.swipe.ids=r.snap.swipe.ids; state.swipe.index=r.snap.swipe.index; }
     render();
@@ -6171,6 +6199,7 @@
     if(state.kurz.v) return function(){ kzVideoClose(); };
     if(state.prog.entry) return function(){ MC.relaxClose(); };
     if(state.prog.fin) return function(){ MC.progFin(false); };
+    if(pgHintOpen()) return function(){ MC.progHint(); };
     if(state.kurz.lock) return function(){ MC.kzLock(null); };
     if(state.premCancel) return function(){ if(!state.premCancel.busy) MC.premCancel(false); };
     if(state.deep) return function(){ MC.deepClose(); };
