@@ -550,6 +550,7 @@
   #mc-root[data-page="fill"] .mc-sfoot{ padding:16px var(--gutter); }
   .mc-ftabs{ display:flex; align-items:center; gap:8px; padding:16px var(--gutter); }
   .mc-qfold .mc-sec-head{ padding:16px var(--gutter); }
+  .mc-sec-row .mc-fback{ min-width:0; overflow:hidden; text-overflow:ellipsis; padding:6px 0; }
   .mc-fback{ margin-right:auto; background:none; border:none; padding:0; cursor:pointer;
     color:var(--accent); font-family:var(--sans); font-size:13px; font-weight:600; white-space:nowrap; }
   .mc-submenu-triplet.in{ padding:0; flex-wrap:nowrap; }
@@ -3526,7 +3527,7 @@
     STILL={ sig:sig, fs:fsOpen, menu:state.menuOpen, nag:!!state.nag };
     root.innerHTML=h;
     fsb=document.querySelector(".mc-fsheet .fs-body"); if(fsb) fsb.scrollTop=fsTop;
-    if(atCrossEntry()){ var bb=root.querySelector(".mc-back,.mc-fback"); if(bb){ bb.textContent="← Zpět"; bb.setAttribute("onclick","MC.goBack()"); } }
+    if(atCrossEntry()){ var bb=root.querySelector(".mc-back,.mc-fback"); if(bb){ if(!bb.dataset.n) bb.textContent="← Zpět"; bb.setAttribute("onclick","MC.goBack()"); } }
     tieShort(root); fitTags(); quietText(root);
     syncBack();
     var ta=document.getElementById("mc-adm-ta"); if(ta&&!ta.value.length) ta.focus();
@@ -4328,9 +4329,10 @@
   // Otázky a Citáty (od 24. 11. 2026): Filtr a přepínač karty / seznam v řádku s nadpisem,
   // přicvaknuté vpravo. „Nejnovější“ tu nebylo z čeho vybírat (jediný režim), tak zmizelo.
   // Karty jako zápisník přerámování: bez scrollu stránky, srdíčko pod textem, dole „Jen nové“.
+  // V kartách místo nadpisu „← název předchozí stránky“ (Bob, 29. 12. 2026), v seznamu nadpis zůstává.
   function viewQuotes(key){
     var cfg=CONTENT[key], s=secState(key), fc=activeFilterCount(key), all=contentList(key);
-    var h='<div class="mc-sec-head"><div class="mc-sec-row"><h1'+(cfg.label.length>12?' class="long"':"")+'>'+esc(cfg.label)+'</h1><div class="mc-submenu mc-head-tools">'+
+    var h='<div class="mc-sec-head"><div class="mc-sec-row">'+(viewMode()==="swipe"?'<button class="mc-fback" data-n="1" onclick="MC.goBack()">← '+esc(prevName())+'</button>':'<h1'+(cfg.label.length>12?' class="long"':"")+'>'+esc(cfg.label)+'</h1>')+'<div class="mc-submenu mc-head-tools">'+
       '<button class="mc-filter-btn '+(s.filterOpen?"active":"")+'" onclick="MC.secFilter(\''+key+'\')">'+IC.filter+'Filtr'+(fc>0?'<span class="fc">'+fc+'</span>':'')+'</button>'+viewToggle()+'</div></div></div>';
     if(viewMode()==="swipe"){
       var qKey=key+":"+s.mode+":"+s.kw+":"+s.tags.join(",");
@@ -5852,7 +5854,7 @@
   function quoteTutorCard(k){
     var t=k==="questions"
       ?'<div class="sc-tutor-t">Otázky k zamyšlení</div><p class="sc-tutor-p">Nemají správné odpovědi. Vyberte si jednu, která vás zaujme, a chvíli s ní zůstaňte. Klidně celý den.</p>'
-      :'<div class="sc-tutor-t">Jak číst</div><p class="sc-tutor-p">Pomalu, klidně nahlas. Stačí pár vět, které necháte doznít.</p>';
+      :'<div class="sc-tutor-t">Jak číst citáty</div><p class="sc-tutor-p">Pomalu, klidně nahlas. Stačí pár vět, které necháte doznít.</p>';
     return '<div class="mc-swipe-card tutor" data-tkey="'+TUTOR_SEC[k]+'"><div class="sc-body">'+t+'<p class="sc-tutor-p">Posuňte prstem doleva a přijde další. Co vás osloví, uložte srdíčkem.</p><span class="sc-hand" aria-hidden="true">'+HAND_SVG+'</span></div></div>';
   }
   function preCards(alertIds,withTypes){
@@ -6191,6 +6193,15 @@
     if(r.snap.deepY){ var db=document.querySelector(".mc-ponor .fs-body"); if(db) db.scrollTop=r.snap.deepY; }
   }
   function atCrossEntry(){ return RET.length&&navSig()===RET[RET.length-1].entry; }
+  // Název stránky, na kterou vede Zpět z karet Otázek a Citátů: odkud člověk skočil (MC.cross), jinak Úvod.
+  function prevName(){
+    if(!atCrossEntry()) return "Úvod";
+    var n=RET[RET.length-1].snap.nav, s, d;
+    if(n.page==="favorites") return "Moje oblíbené";
+    if(n.page!=="section") return "Úvod";
+    if(n.section==="decks"&&n.decks&&n.decks.id&&(d=deckById(n.decks.id))) return d.name;
+    s=sectionByKey(n.section); return s?s.label:"Zpět";
+  }
   function backTarget(){
     if(!authed()) return state.login.step==="code"?function(){ MC.loginFix(); }:null;
     if(state.menuOpen) return function(){ MC.menu(false); };

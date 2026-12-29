@@ -234,6 +234,7 @@ Kdo má co:
 - **Srdíčko nepřekresluje stránku:** `MC.fav` přepne třídu v DOM podle `data-h` (`store:id`), jinak by karta po rychlém swipu ujela. Nové srdíčko = přes `heart()`. Před vynuceným překreslením si proud polohu srovná `swipeSync()`. Dotyk během úvodní animace ji zruší (`unhint`).
 - **Oblíbené** po druzích, balíčky Čtení / Citáty / Otázky / Sebepoznání: popis v README. Nový balíček slovních karet se v Oblíbených objeví sám (sekce `hry` / `cteni`).
 - **Admin jen pro adminy** (`canAdmin()`, `admin:true` z `/api/me`), v něm **Ukázka novinek** (`DEMO`): popis v README „Admin v telefonu“. `USER.nv`, `seen`, `read`, `pick` se při ukázce odkládají; co je mění hromadně (vymazání, obnova), musí volat `demoDrop()`.
+- **Otázky a Citáty v kartách nemají nadpis** (29. 12. 2026): vlevo je „← název předchozí stránky“ (`prevName()`: odkud vedl `MC.cross`, jinak Úvod), vede jako gesto zpět. V seznamu nadpis zůstává, Přerámování má dál „← Zpět“.
 - **Dlouhý stisk a ťuknutí na text:** `#mc-root` má `user-select:none` (Chrome jinak vysouvá „Hledání klepnutím“), kopírovat jde jen delší text (`.mc-md` a spol.).
 - **Jednopísmenné předložky a spojky** nevisí na konci řádku (29. 12. 2026): `tieShort()` po každém `render()` dává za v, k, s, z, o, u, a, i pevnou mezeru, jen na obrazovce, do dat ji nepsat. Nové testy proto berou jsdom přes `./mezery` (vrací obyčejné mezery), pravidlo hlídá `test_mezery.js`.
 - Testy: `local/tests/test_ux.js`, v opravdovém Chromu `chrome_ux.mjs 390|360` (odstupy, srdíčko po swipu, plavání Oblíbených), snímky `shoot.mjs … '^ux_'`.
