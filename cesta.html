@@ -1422,8 +1422,6 @@
   /* Do hloubky: celá obrazovka, hlavička s křížkem, pilulky kapitol, pod nimi všechno o jedné kartě. */
   .mc-ponor .fs-head{ gap:10px; padding-bottom:10px; border-bottom:0; }
   .mc-ponor .fs-head .t{ flex:1; min-width:0; font-family:var(--serif); font-weight:600; font-size:17px; line-height:1.2; color:var(--tone); font-variation-settings:'opsz' 24; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .mc-ponor .fs-head .mc-heart{ position:static; flex:0 0 auto; padding:8px; }
-  .mc-ponor .fs-head .mc-heart svg{ width:23px; height:23px; }
   .dp-nav{ display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; padding:0 var(--gutter) 12px; border-bottom:1px solid var(--border); flex-shrink:0; }
   .dp-nav::-webkit-scrollbar{ display:none; }
   .dp-nav button{ flex:0 0 auto; padding:7px 13px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--soft); font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
@@ -4641,7 +4639,7 @@
   function viewDeep(){
     var c=(itemIndex.deck_cards||{})[state.deep], D=c&&(c.depth||c.full); if(!D){ state.deep=null; return ""; }
     var sec=function(k,title,body){ return '<section class="dp-s" id="dp-'+k+'"><h3>'+title+'</h3>'+body+'</section>'; };
-    var h='<div class="mc-fsheet mc-ponor dk" role="dialog" aria-label="'+esc(c.name)+'"><div class="fs-head"><span class="t">'+esc(c.name)+'</span>'+heartBtn("deck_cards",c.id,isFav("deck_cards",c.id))+
+    var h='<div class="mc-fsheet mc-ponor dk" role="dialog" aria-label="'+esc(c.name)+'"><div class="fs-head"><span class="t">'+esc(c.name)+'</span>'+
       '<button class="mc-icon-btn" onclick="MC.deepClose()" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>';
     h+='<nav class="dp-nav">'+(c.full?IMAG_NAV:DEEP_NAV).map(function(n,i){ return '<button data-k="'+n[0]+'"'+(i?'':' class="on"')+' onclick="MC.deepTo(\''+n[0]+'\')">'+n[1]+'</button>'; }).join("")+'</nav><div class="fs-body">';
     if(c.full) return h+imagBody(c)+'<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div></div>';
