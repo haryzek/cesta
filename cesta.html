@@ -1249,7 +1249,7 @@
     font-family:var(--sans); font-size:13.5px; font-weight:600; line-height:1.2; }
   .pg-nb{ padding:6px 4px; font-size:13px; white-space:nowrap; background:var(--surface); border:1px solid var(--border); color:var(--tone); cursor:pointer; }
   .pg-nav > :first-child{ border-radius:14px 4px 4px 14px; } .pg-nav > :last-child{ border-radius:4px 14px 14px 4px; }
-  .pg-nb.lbl{ cursor:default; background:transparent; border-color:transparent; color:var(--soft); font-weight:400; }
+  .pg-nb:disabled{ cursor:default; opacity:.5; }
   .pg-nc{ border-radius:4px; background:var(--tone); color:var(--on-accent);
     font-family:var(--serif); font-size:17px; font-variation-settings:'opsz' 24; }
   .pg-nc.view{ background:var(--tone-soft); color:var(--tone); }
@@ -3033,12 +3033,12 @@
   }
   // Stránka týdne (přestavba 18. 12. 2026, Bob). Nahoře lišta tří stejně širokých dílů: zpět na harmonogram · který týden
   // (přesně na středu) · další týden. Boční tlačítka mají stejný vzhled (jemný rámeček, teal text).
-  // Mezi týdny se tu nelistuje: jiný týden než ten, který cvičím, je jen náhled otevřený z harmonogramu (bez zapisování),
+  // Jiný týden než ten, který cvičím, je jen náhled (bez zapisování); „Náhled ›“ v něm listuje o týden dál (Bob, 29. 12. 2026),
   // a program posouvá jen „Dokončit týden“ přes okno viewProgFin. Prostřední díl svítí plně jen u mého týdne.
   function pgNav(n,mode){
     var P=pgIndex(), last=n>=P.weeks.length;
     var right=mode==="now"?'<button class="pg-nb go" onclick="MC.progFin(true)">'+(last?"Dokončit":"Další týden")+' ›</button>'
-      :'<span class="pg-nb lbl">'+(mode==="past"?"hotovo ✓":"náhled")+'</span>';
+      :'<button class="pg-nb pv" '+(last?'disabled':'onclick="MC.progWeek('+(n+1)+')"')+' aria-label="Náhled dalšího týdne">Náhled ›</button>';
     return '<div class="pg-nav"><button class="pg-nb" onclick="MC.progWeek(null)">‹ Harmonogram</button>'+
       '<span class="pg-nc'+(mode==="now"?"":" view")+'">Týden '+n+'</span>'+right+'</div>';
   }
@@ -3067,6 +3067,7 @@
     if(now&&pgAdvDue()) h+=viewProgAdv();
     h+='<div class="mc-sec-head pg-wh"><h1>'+esc(w.what)+'</h1><p>Tento týden: '+esc(w.freq)+'</p></div>';
     if(!now&&!past) h+='<p class="pg-note pg-peek">'+(pgOn()?"Jen si prohlížíte. Cvičíte týden "+u.week+".":"Jen si prohlížíte, program jste ještě nezačali.")+'</p>';
+    if(past) h+='<p class="pg-note pg-peek">Hotovo ✓ Tento týden už máte za sebou.</p>';
     if(w.note) h+='<p class="pg-note">'+esc(w.note)+'</p>';
     var cards=""; w.audio.forEach(function(id){ var it=kzIndex().byId[id]; if(it) cards+=pgPlayCard(it,w); });
     h+='<div class="pg-plays">'+(cards||pgExCard(w,s))+'</div>';
