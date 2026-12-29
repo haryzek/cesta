@@ -2970,9 +2970,11 @@
     var h=started?'<button class="mc-back" onclick="MC.progIntro(false)">← Program</button>':'<button class="mc-back" onclick="MC.home()">← Domů</button>';
     h+='<div class="mc-sec-head"><h1>'+esc(p.title)+'</h1><p>'+esc(p.subtitle)+'</p></div>';
     h+='<div class="mc-detail-body mc-md">'+md(p.intro)+'</div>';
-    if(!started) h+='<div class="mc-fab-wrap static"><div class="mc-fab-row"><button class="mc-fab ghost" onclick="MC.progPlan(true)">Harmonogram</button><button class="mc-fab" onclick="MC.progStart()">Začít program ›</button></div></div>';
+    if(!started) h+=pgStartRow("MC.progPlan(true)");
     return h;
   }
+  // Dvojice tlačítek před startem: úvod Programu a náhled týdne (Bob, 29. 12. 2026).
+  function pgStartRow(plan){ return '<div class="mc-fab-wrap static"><div class="mc-fab-row"><button class="mc-fab ghost" onclick="'+plan+'">Harmonogram</button><button class="mc-fab" onclick="MC.progStart()">Začít program ›</button></div></div>'; }
   // Harmonogram před startem (Bob, 28. 12. 2026): jen k prohlížení, týdny se otevírají jako náhled a vracejí sem.
   // Program spouští jedině tlačítko Začít program.
   function viewProgPlan(){
@@ -3082,7 +3084,7 @@
     h+='<div class="mc-under"><h2>Ve cvičení a v kurzu</h2></div><div class="mc-namelist">';
     s.ex_ids.forEach(function(id){ var e=itemIndex.exercises&&itemIndex.exercises[id]; if(e) h+='<button class="mc-name-item" onclick="MC.cross(\'detail\',\'exercises\',\''+id+'\')"><span class="nb"><span class="n">'+esc(e.name)+'</span><span class="sub">cvičení · celý postup</span></span><span class="go">›</span></button>'; });
     s.videos.concat(s.extras).forEach(function(id){ var it=kzIndex().byId[id]; if(it) h+=kzItemRow(it); });
-    return h+'</div>';
+    return h+'</div>'+(started?'':pgStartRow("MC.progWeek(null)"));
   }
   // Okno „Dokončit týden“: kolik je odcvičeno a doporučení. Přejít jde vždycky (appka ví jen o zápisech, ne o cvičení),
   // jen když je brzo nebo málo zápisů, je hlavní tlačítko „Zůstat“ a pokračování vedlejší. Texty = návrh k Bobově korektuře.
