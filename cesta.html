@@ -2523,7 +2523,8 @@
         items.sort(function(a,b){ return s.shuf[a.id]-s.shuf[b.id]; });
       }
     }
-    else { items.sort(function(a,b){ return String(b.added_at||"").localeCompare(String(a.added_at||"")) || b.sort_order-a.sort_order; }); }
+    // Nejnovější: články podle data vydání na blogu (do appky přišly skoro všechny v jeden den), ostatní podle přidání.
+    else { var dt=function(it){ return String(it.published_at||it.added_at||""); }; items.sort(function(a,b){ return dt(b).localeCompare(dt(a)) || (a.published_at?a.sort_order-b.sort_order:b.sort_order-a.sort_order); }); }
     if(s.kw.trim()){
       var q=deburr(s.kw);
       // Hledá v obsahu: název / titulek, text věty, perex, autor citátu a štítky (od 25. 11. 2026 i autor
