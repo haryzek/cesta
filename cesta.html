@@ -1264,6 +1264,8 @@
     border:1px solid var(--border); border-radius:14px; background:var(--surface); color:var(--text); }
   .pg-play-s{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; padding:5px 14px; background:var(--tone-soft); color:var(--tone);
     font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .pg-play-s .fq{ text-transform:none; letter-spacing:0; font-size:13px; font-weight:600; text-align:right; }
+  .pg-play-s .st{ white-space:nowrap; } .pg-play-s .st .kz-st{ margin-left:6px; }
   .pg-play-s .kz-st{ text-transform:none; letter-spacing:0; font-weight:400; background:var(--surface); }
   .pg-play-r{ display:flex; align-items:center; gap:12px; padding:14px; }
   .pg-play .nb{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
@@ -3044,19 +3046,21 @@
   }
   // Karta nahrávky týdne: proužek se stupněm, pod ním název a velké tlačítko play (jediná hlavní akce stránky).
   // Název nahrávky v kurzu začíná „Týden N · Stupeň X · …“ — to už říká lišta a proužek, tady jen zbytek.
-  function pgPlayCard(it,w){
+  // Lišta karty: vlevo stupeň, vpravo jak často tento týden (Bob, 29. 12. 2026; dřív řádek pod nadpisem).
+  function pgStrip(w,freq,free){ return '<span class="pg-play-s"><span class="st">Stupeň '+esc(w.step)+(free?' <span class="kz-st free">zdarma</span>':'')+'</span><span class="fq">'+esc(freq)+'</span></span>'; }
+  function pgPlayCard(it,w,freq){
     var p=String(it.title||"").split(" · "), t=p.length>2&&/^Týden/.test(p[0])?p.slice(2).join(" · "):it.title;
     var has=kzHas(it), on=PL.id===it.id, playing=on&&!PL.paused;
     var btn=has?'<span class="pg-pb" data-id="'+it.id+'">'+(playing?IC.pause:IC.play)+'</span>':'<span class="pg-pb lock">'+IC.lock+'</span>';
     return '<button class="pg-play'+(has?"":" locked")+'" onclick="MC.kzItem(\''+it.id+'\')" aria-label="'+esc((has?"Přehrát: ":"Zamčeno: ")+t)+'">'+
-      '<span class="pg-play-s"><span>Stupeň '+esc(w.step)+'</span>'+(it.free&&!kzOwned(it)?'<span class="kz-st free">zdarma</span>':'')+'</span>'+
+      pgStrip(w,freq,it.free&&!kzOwned(it))+
       '<span class="pg-play-r"><span class="kz-ic">'+IC.kaudio+'</span><span class="nb"><span class="n">'+esc(t)+'</span>'+
       '<span class="sub">'+kzSub(kzTypeLabel(it)+(it.duration?" · "+kzDur(it.duration):""))+'</span></span>'+btn+'</span></button>';
   }
   // Týden bez nahrávky (9–13): stejná karta, místo play vede na postup ve cvičení.
   function pgExCard(w,s){
     var id=(s.ex_ids||[])[0], e=id&&itemIndex.exercises&&itemIndex.exercises[id]; if(!e) return "";
-    return '<button class="pg-play" onclick="MC.cross(\'detail\',\'exercises\',\''+id+'\')"><span class="pg-play-s"><span>Stupeň '+esc(w.step)+'</span></span>'+
+    return '<button class="pg-play" onclick="MC.cross(\'detail\',\'exercises\',\''+id+'\')">'+pgStrip(w,w.freq)+
       '<span class="pg-play-r"><span class="kz-ic">'+IC.guide+'</span><span class="nb"><span class="n">'+esc(e.name)+'</span>'+
       '<span class="sub"><span>bez nahrávky</span><span>postup ve cvičení</span></span></span><span class="pg-pb go">›</span></span></button>';
   }
@@ -3065,11 +3069,12 @@
     var s=P.stages[w.stage_id], u=USER.path||{}, started=!!u.start, now=pgOn()&&u.week===n, past=started&&!now&&(!!u.done||n<u.week);
     var h=pgNav(n,now?"now":past?"past":"view");
     if(now&&pgAdvDue()) h+=viewProgAdv();
-    h+='<div class="mc-sec-head pg-wh"><h1>'+esc(w.what)+'</h1><p>Tento týden: '+esc(w.freq)+'</p></div>';
-    if(!now&&!past) h+='<p class="pg-note pg-peek">'+(pgOn()?"Jen si prohlížíte. Cvičíte týden "+u.week+".":"Jen si prohlížíte, program jste ještě nezačali.")+'</p>';
+    h+='<div class="mc-sec-head pg-wh"><h1>'+esc(w.what)+'</h1></div>';
+    if(!now&&!past&&pgOn()) h+='<p class="pg-note pg-peek">Jen si prohlížíte. Cvičíte týden '+u.week+'.</p>';
     if(past) h+='<p class="pg-note pg-peek">Hotovo ✓ Tento týden už máte za sebou.</p>';
     if(w.note) h+='<p class="pg-note">'+esc(w.note)+'</p>';
-    var cards=""; w.audio.forEach(function(id){ var it=kzIndex().byId[id]; if(it) cards+=pgPlayCard(it,w); });
+    var cards="", dv=/^ráno .+, večer /.test(w.freq)&&w.audio.length===2?w.freq.split(", "):null;   // ráno a večer jiná nahrávka: každé kartě její díl
+    w.audio.forEach(function(id,i){ var it=kzIndex().byId[id]; if(it) cards+=pgPlayCard(it,w,dv?dv[i]:w.freq); });
     h+='<div class="pg-plays">'+(cards||pgExCard(w,s))+'</div>';
     var from=pgWeekFrom(n);
     if(from&&(now||past)) h+=viewRelaxGrid(from,now);
