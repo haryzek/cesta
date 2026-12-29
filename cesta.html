@@ -2071,7 +2071,7 @@
   // vzhledy/<klíč>/ (vzhled.css + vzhled.js) přidává až build ostré appky; bez nich a pro ostatní se tu nic neděje.
   var VZ_KEY="mc_vzhled", VZ=(function(){ try{ return localStorage.getItem(VZ_KEY)||""; }catch(e){ return ""; } })(), VZ_ON="";
   // Denní verze vzhledu (28. 12. 2026): seznam dává vzhled sám (MC_VZHLED.DV), "" = ta, se kterou byl nasazený.
-  var VZ_DEN_KEY="mc_vzhled_den", VZ_DEN=(function(){ try{ return localStorage.getItem(VZ_DEN_KEY)||""; }catch(e){ return ""; } })();
+  var VZ_DEN_KEY="mc_vzhled_den2", VZ_DEN=(function(){ try{ return localStorage.getItem(VZ_DEN_KEY)||""; }catch(e){ return ""; } })();
   function vzList(){ return window.MC_VZHLEDY||[]; }
   function vzWant(){ return LOGIN&&canAdmin()&&vzList().some(function(x){ return x[0]===VZ; })?VZ:""; }
   function vzPaint(root){
@@ -4928,8 +4928,9 @@
       h+='</div>';
       var vz=VZ_ON&&VZ_ON===vzWant()&&window.MC_VZHLED;
       if(vz&&vz.DV&&vz.den){ var vd=vz.den(VZ_DEN);
-        h+='<div class="mc-submenu-triplet" style="padding:0;margin-top:10px" aria-label="Denní verze">'; Object.keys(vz.DV).forEach(function(k){ h+='<button class="'+(vd===k?"active":"")+'" onclick="MC.vzDen(\''+k+'\')">'+esc(vz.DV[k])+'</button>'; }); h+='</div>'; }
-      h+='<p class="mc-adm-note">Jen v tomhle telefonu, ostatní vidí původní. Noc a den se přepíná v menu'+(vz&&vz.den?', ťuknutí na denní verzi zapne den':'')+'.</p></div>';
+        if(theme()==="dark") vd="noc";
+        h+='<div class="mc-submenu-triplet" style="padding:0;margin-top:10px;display:grid;grid-template-columns:1fr 1fr" aria-label="Barevná verze">'; ["noc"].concat(Object.keys(vz.DV)).forEach(function(k){ h+='<button class="'+(vd===k?"active":"")+'" onclick="MC.vzDen(\''+k+'\')">'+esc(vz.DV[k]||"Noc")+'</button>'; }); h+='</div>'; }
+      h+='<p class="mc-adm-note">Jen v tomhle telefonu, ostatní vidí původní. Přepínač v menu střídá Noc a naposledy vybranou světlou verzi.</p></div>';
     }
     // Řez tripletu
     var cut=ADMIN.cut!==false;
@@ -5640,7 +5641,7 @@
       rf.detailTitle=o.name; rf.origin="deck"; enterRfDetail();
     },
     deepClose:function(){ state.deep=null; render(); },
-    vzDen:function(k){ VZ_DEN=k; try{ localStorage.setItem(VZ_DEN_KEY,k); localStorage.setItem(THEME_KEY,"light"); }catch(e){} applyTheme(); render(); },
+    vzDen:function(k){ var noc=k==="noc"; if(!noc) VZ_DEN=k; try{ if(!noc) localStorage.setItem(VZ_DEN_KEY,k); localStorage.setItem(THEME_KEY,noc?"dark":"light"); }catch(e){} applyTheme(); render(); },
     vzhled:function(k){ VZ=k||""; try{ if(VZ) localStorage.setItem(VZ_KEY,VZ); else localStorage.removeItem(VZ_KEY); }catch(e){} render(); },
     deepTo:function(k){ var b=document.querySelector(".mc-ponor .fs-body"), e=document.getElementById("dp-"+k); if(b&&e) b.scrollTo({ top:k==="o"?0:e.offsetTop-4, behavior:"smooth" }); },
     // oblíbené
