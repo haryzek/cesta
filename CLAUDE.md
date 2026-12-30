@@ -25,7 +25,7 @@ Frontend: HTML + CSS + JS + JSON, uživatelská data v `localStorage`. **Dvě po
 
 ## Fáze — kde jsme (důležité pro to, jak pracovat)
 
-**Teď (26. 12. 2026): V1 nasazená, před spuštěním.** Obsah je prakticky hotový; notifikace, osobní výběr a novinky e-mailem nasazené 26. 12. 2026 (první ostré vydání čeká na zásobu ~100 schválených karet); zbývá design overhaul, sdílení, čištění a spuštění. **Kde přesně jsme a co je další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`, čti ho na začátku spolu s nápadníkem.**
+**Teď (30. 12. 2026): V1 nasazená, před spuštěním, dolaďuje se nový vzhled Svítání.** Obsah je prakticky hotový; notifikace, osobní výběr a novinky e-mailem nasazené 26. 12. 2026 (první ostré vydání čeká na zásobu ~100 schválených karet); zbývá doladit Svítání a pustit ho lidem, sdílení, čištění a spuštění. **Kde přesně jsme a co je další krok: oddíl 0 v `local/poznamky/premium/v1_co_plati.md`, čti ho na začátku spolu s nápadníkem.**
 
 **Admin běží u Boba na počítači a jeho druhá půlka v telefonu (od 26. 12. 2026):** `local/admin/Admin.bat`, `127.0.0.1:8791`, popis a pravidla `local/admin/README.md`. Čtení a schvalování, pořadí, úpravy textů, skládání vydání. Upravuje zdroje (ne `data/`), buildy pouští sám, nic nenasazuje ani neposílá. **Bob v něm může mít otevřeno: zdroje před úpravou vždycky přečti znovu** a po zápisu pusť build.
 
@@ -244,7 +244,9 @@ Kdo má co:
 
 ## Design
 
-Nasazený 17. 7. 2026, vznikl v konverzaci s Claude Chat. **Zdroj pravdy je `<style>` blok v `cesta.html`** — nic jiného. Původní handoff a mockup jsou překonané: handoff leží jako historie v `local/archiv/design/old/design-handoff.md`, screeny a mockup `exercise.html` už neexistují a nejsou potřeba, nasazený design je lepší než ony. **Není finální** — základ je odladěný, ale barvy čeká „overhaul do veselejší atmosféry" a karty Přerámování doladění.
+**Nový vzhled je Svítání (`local/vzhled/README.md`: rozhodnutí, Bobův vkus, postup, pasti; čti před každou designovou prací).** Zatím ho vidí jen admini na `app.`; tenhle oddíl popisuje původní vzhled, který do spuštění Svítání platí pro všechny ostatní.
+
+Nasazený 17. 7. 2026, vznikl v konverzaci s Claude Chat. **Zdroj pravdy je `<style>` blok v `cesta.html`** — nic jiného. Původní handoff a mockup jsou překonané: handoff leží jako historie v `local/archiv/design/old/design-handoff.md`, screeny a mockup `exercise.html` už neexistují a nejsou potřeba, nasazený design je lepší než ony. Dál se neladí, nahradí ho Svítání.
 
 **Dvě témata, light + dark.** Přepínač je dole v hamburger menu, volba v `localStorage` (`mc_theme`). Dokud si uživatel nevybere, jede se podle systému. `data-theme` se píše na `#mc-root`, **ne na `<html>`** — uvnitř Miowebu nad ním nemáme kontrolu.
 
