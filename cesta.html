@@ -4701,8 +4701,8 @@
     var h='<div class="mc-fsheet mc-ponor dk" role="dialog" aria-label="'+esc(c.name)+'"><div class="fs-head"><span class="t">'+esc(c.name)+'</span>'+
       '<button class="mc-icon-btn" onclick="MC.deepClose()" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>';
     h+='<nav class="dp-nav">'+(c.full?IMAG_NAV:DEEP_NAV).map(function(n,i){ return '<button data-k="'+n[0]+'"'+(i?'':' class="on"')+' onclick="MC.deepTo(\''+n[0]+'\')">'+n[1]+'</button>'; }).join("")+'</nav><div class="fs-body">';
-    if(c.full) return h+imagBody(c)+'<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div></div>';
-    h+=alertBoxes([c.id])+'<div class="dp-hero"><span class="no">'+esc((deckById(c.deck_id)||{}).name||"")+' · '+c.sort_order+' z '+((deckById(c.deck_id)||{}).n||"")+'</span><h2>'+esc(c.name)+'</h2></div>';
+    if(c.full) return h+'<div class="dp-list">'+imagBody(c)+'<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div></div></div>';
+    h+=alertBoxes([c.id])+'<div class="dp-list"><div class="dp-hero"><span class="no">'+esc((deckById(c.deck_id)||{}).name||"")+' · '+c.sort_order+' z '+((deckById(c.deck_id)||{}).n||"")+'</span><h2>'+esc(c.name)+'</h2></div>';
     h+=sec("o","O čem to je",deepP(D.about)+(D.shows?'<div class="dp-shows"><h4>Jak se to projevuje</h4>'+deepP([D.shows])+'</div>':''));
     h+=sec("f","Jádrové pocity",'<div class="dp-feel">'+D.feelings.map(function(f){ return '<span class="l'+f.l+'">'+esc(f.t)+'</span>'; }).join("")+'</div>');
     h+=sec("c","Odkud se to bere",deepP(D.origin)+'<h4>Nenaplněné dětské potřeby</h4>'+deckFlower(D.child_needs));
@@ -4714,7 +4714,7 @@
     // „Co s tím?“ (21. 12. 2026): jádrové pocity karty → Přerámování, Zpět vrátí sem. Výběr drží state.deepSel.
     var sel=state.deepSel, n=Object.keys(sel).length;
     h+='<section class="dp-s dp-what" id="dp-w">'+feelingPicker("Co s tím?","Vyberte pocity, které vám k tomu sedí, a podívejte se na ně jinak.",c.cluster_ids||[],sel,"deepToggle","deepOpen")+'</section>';
-    h+='<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div>';
+    h+='<div class="dp-back"><button class="mc-fab ghost" onclick="MC.deepClose()">Zavřít</button></div></div></div>';
     if(n) h+='<div class="fs-foot"><button class="mc-fab mc-clear sel" onclick="MC.deepReset()">Zrušit</button><button class="mc-fab" onclick="MC.deepOpen()">Přerámovat ('+answersForClusters(Object.keys(sel))+')</button></div>';
     return h+'</div>';
   }
