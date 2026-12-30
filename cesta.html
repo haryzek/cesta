@@ -2078,7 +2078,10 @@
     var w=vzWant();
     if(w!==VZ_ON){
       ["mc-vz-css","mc-vz-js"].forEach(function(id){ var e=document.getElementById(id); if(e) e.parentNode.removeChild(e); });
-      window.MC_VZHLED=null; VZ_ON=w; applyTheme();
+      window.MC_VZHLED=null; VZ_ON=w;
+      // Úklid po předchozím vzhledu: jeho značky a proměnné na kořeni by se míchaly do dalšího.
+      if(root){ root.removeAttribute("style"); [].slice.call(root.attributes).forEach(function(a){ if(/^data-/.test(a.name)&&!/^data-(page|theme|tone|player|nag-still)$/.test(a.name)) root.removeAttribute(a.name); }); }
+      applyTheme();
       if(w){
         var l=document.createElement("link"), j=document.createElement("script"), b="/vzhledy/"+w+"/";
         l.id="mc-vz-css"; l.rel="stylesheet"; l.href=b+"vzhled.css"; j.id="mc-vz-js"; j.src=b+"vzhled.js";
